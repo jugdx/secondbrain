@@ -12,6 +12,8 @@ import { api } from "../../../core/api";
 import { isValidPartialDate } from "../../../lib/format";
 import { CATEGORY } from "../../../lib/labels";
 import { useBrain } from "../../graph/model/BrainProvider";
+import { useSession } from "../../auth/model/SessionProvider";
+import { SharePicker } from "../../sharing/components/SharePicker";
 
 /** What the date means, by category. */
 const DATE_LABEL: Record<string, string> = {
@@ -51,13 +53,18 @@ export function EntityEditor({
   onDeleted,
 }: EntityEditorProps) {
   const { reload } = useBrain();
+  const { others } = useSession();
   const { toast } = useToast();
+  /** An entry another account shared with us: it can be read, not changed. */
+  const readOnly = Boolean(entry?.owner);
+  const ownerName = (id: string) => others.find((a) => a.id === id)?.name ?? id;
   const [name, setName] = useState(entry?.name ?? initial.name);
   const [category, setCategory] = useState(entry?.category ?? initial.category);
   const [aliases, setAliases] = useState<string[]>(entry?.aliases ?? []);
   const [alias, setAlias] = useState("");
   const [description, setDescription] = useState(entry?.description ?? "");
   const [date, setDate] = useState(entry?.date ?? "");
+  const [shared, setShared] = useState<string[]>(entry?.shared_with ?? []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState<{ req: RegistrySaveRequest; preview: RegistryPreview } | null>(null);
@@ -104,7 +111,7 @@ export function EntityEditor({
   const save = async () => {
     setError("");
     const typed = alias.trim() ? addAlias() : aliases; // an alias typed but not confirmed is kept
-    const draft: RegistryDraft = { name: name.trim(), category, aliases: typed, description: description.trim(), date: date.trim() };
+    const draft: RegistryDraft = { name: name.trim(), category, aliases: typed, description: description.trim(), date: date.trim(), shared_with: shared };
     if (!draft.name) return setError("Give it a name.");
     if (draft.date && !isValidPartialDate(draft.date)) return setError("The date must look like 2024, 2024-05 or 2024-05-17.");
     const req: RegistrySaveRequest = { entry: draft, ...(entry ? { previous: entry.name } : {}) };
@@ -207,15 +214,24 @@ export function EntityEditor({
           {entry.notes} note{entry.notes === 1 ? "" : "s"} mention{entry.notes === 1 ? "s" : ""} it.
         </p>
       )}
+      {entry?.owner && (
+        <p className="-mt-2 text-[13px] text-ok" data-testid="shared-by">
+          Shared with you by {ownerName(entry.owner)}. You can read it, only they can change it.
+        </p>
+      )}
+      {entry && !entry.owner && entry.shared_with.length > 0 && (
+        <p className="-mt-2 text-[13px] text-muted">Shared with {entry.shared_with.map(ownerName).join(", ")}.</p>
+      )}
 
       <Field label="Name" htmlFor="e-name" hint={renamed ? "The new name is written in every note. The old one stays as an alias." : undefined}>
-        <Input id="e-name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
+        <Input id="e-name" maxLength={60} disabled={readOnly} value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
 
       <Field label="Category" htmlFor="e-category">
         <Select
           id="e-category"
           value={category}
+          disabled={readOnly}
           options={categories.map((c) => ({ value: c, label: CATEGORY[c] ?? c }))}
           onChange={(e) => setCategory(e.target.value)}
         />
@@ -228,15 +244,15 @@ export function EntityEditor({
       >
         <div className="flex flex-wrap items-center gap-1.5">
           {aliases.map((a) => (
-            <Chip key={a} onToggle={() => setAliases(aliases.filter((x) => x !== a))} aria-label={`Remove ${a}`}>
-              {a} ×
+            <Chip key={a} onToggle={() => !readOnly && setAliases(aliases.filter((x) => x !== a))} aria-label={`Remove ${a}`}>
+              {a}{readOnly ? "" : " ×"}
             </Chip>
           ))}
           <Input
             id="e-alias"
             className={`${small} min-w-[9rem] flex-1 rounded-full px-3`}
             maxLength={60}
-            disabled={aliases.length >= MAX_ALIASES}
+            disabled={readOnly || aliases.length >= MAX_ALIASES}
             placeholder="Add one, then Enter"
             value={alias}
             onChange={(e) => setAlias(e.target.value)}
@@ -249,6 +265,7 @@ export function EntityEditor({
         <Input
           id="e-description"
           maxLength={200}
+          disabled={readOnly}
           placeholder={category === "person" ? "e.g. my son, 5 years old" : "e.g. the family car"}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -259,11 +276,14 @@ export function EntityEditor({
         <Input
           id="e-date"
           maxLength={10}
+          disabled={readOnly}
           placeholder="YYYY, YYYY-MM or YYYY-MM-DD"
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />
       </Field>
+
+      {!readOnly && <SharePicker value={shared} onChange={setShared} what="this entry" />}
 
       {error && (
         <p role="alert" className="text-danger">
@@ -271,17 +291,19 @@ export function EntityEditor({
         </p>
       )}
 
-      <div className="flex gap-2">
-        <Button disabled={busy} onClick={() => void save()}>
-          {busy && <Spinner />}
-          {entry ? "Save" : "Add to the registry"}
-        </Button>
-        <Button variant="quiet" disabled={busy} onClick={onBack}>
-          Cancel
-        </Button>
-      </div>
+      {!readOnly && (
+        <div className="flex gap-2">
+          <Button disabled={busy} onClick={() => void save()}>
+            {busy && <Spinner />}
+            {entry ? "Save" : "Add to the registry"}
+          </Button>
+          <Button variant="quiet" disabled={busy} onClick={onBack}>
+            Cancel
+          </Button>
+        </div>
+      )}
 
-      {entry && (
+      {entry && !readOnly && (
         <div className="border-t border-line pt-3">
           {confirmingDelete ? (
             <div role="alertdialog" aria-label={`Remove ${entry.name}?`}>

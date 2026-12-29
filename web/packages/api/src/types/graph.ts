@@ -19,6 +19,11 @@ export interface RawNode {
   degree: number;
   /** Feeling label of the note. */
   tone: string;
+  /** Account id of the owner when another account shared the note with you (read-only). Null: it is yours. */
+  owner: string | null;
+  owner_name: string | null;
+  /** Account ids you share this note with (your notes only). */
+  shared_with: string[];
 }
 
 /**

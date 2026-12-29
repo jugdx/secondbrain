@@ -167,6 +167,9 @@ function put(id: string, text: string, date: string, card: Card) {
     status: card.status,
     degree: links.length,
     tone: card.feeling.label,
+    owner: null,
+    owner_name: null,
+    shared_with: [],
   };
   const newLinks: RawLink[] = links.map((l) => ({
     source: id,
@@ -217,6 +220,9 @@ function put(id: string, text: string, date: string, card: Card) {
         score: l.score,
         points: l.points,
       })),
+      owner: null,
+      owner_name: null,
+      shared_with: [],
     },
   };
 }
@@ -298,6 +304,16 @@ function requireToken() {
 export const mockApi: BrainApi = {
   auth: {
     hasToken: () => tokenStore.get() !== "",
+    async mode() {
+      return { accounts: false }; // the demo has the access token only
+    },
+    async signIn() {
+      throw new ApiError(400, "The demo has no accounts: use the access token.");
+    },
+    async session() {
+      requireToken();
+      return { accounts: false, user: null, others: [] };
+    },
     async login(token) {
       await wait(300);
       if (token !== MOCK_TOKEN) throw new ApiError(401, `Wrong token (demo mode: use "${MOCK_TOKEN}").`);
@@ -383,7 +399,7 @@ export const mockApi: BrainApi = {
       const e = checkEntry(req);
       const carried = req.previous ?? e.name;
       const gained = gainedNotes(e.name, e.aliases, carried);
-      const entry: RegistryEntry = { ...e, notes: 0 };
+      const entry: RegistryEntry = { ...e, owner: null, notes: 0 };
       const at = registry.entries.findIndex((x) => x.name === req.previous);
       registry = {
         ...registry,

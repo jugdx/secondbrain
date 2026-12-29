@@ -14,7 +14,7 @@ Everything stays on your own machine: the app is served by your server, the mode
 | [`web/`](web/README.md) | React + Vite single-page app (pnpm + Turborepo monorepo): network view, search, "Add" flow, design system |
 | [`deploy/`](deploy/) | Docker Compose stack, deployment scripts and `.env` templates |
 | [`e2e/`](e2e/run.py) | End-to-end test in Chrome (Playwright) against the real server and a fake Ollama |
-| [`docs/`](docs/DEPLOYMENT.md) | Deployment guide, [how links are scored](docs/LINKS.md) |
+| [`docs/`](docs/DEPLOYMENT.md) | Deployment guide, [how links are scored](docs/LINKS.md), [accounts and sharing](docs/ACCOUNTS.md) |
 
 ## Quick start (demo data, nothing to install on a server)
 
@@ -47,7 +47,7 @@ Build the image on your computer, send it to your server, restart the web servic
 ## Tests
 
 ```bash
-cd server && python3 test_graph.py && python3 test_graph_server.py
+cd server && python3 test_graph.py && python3 test_graph_server.py && python3 test_accounts.py
 cd web && pnpm lint && pnpm check-types && pnpm build
 pip install playwright && playwright install chromium && python3 e2e/run.py
 ```

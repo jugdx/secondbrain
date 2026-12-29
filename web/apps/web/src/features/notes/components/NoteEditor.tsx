@@ -22,6 +22,7 @@ const cardOf = (n: RawNote): Card => ({
   keywords: n.keywords,
   feeling: n.feeling,
   status: n.status,
+  shared_with: n.shared_with,
   ...(n.attribute ? { attribute: n.attribute } : {}),
   ...(n.value ? { value: n.value } : {}),
 });
@@ -72,7 +73,7 @@ export function NoteEditor({ note, onCancel, onSaved }: NoteEditorProps) {
       setWarning(r.warning);
       // when the model does not answer, the card is kept as it is rather than replaced by an empty one
       if (!r.warning) {
-        setCard(r.card);
+        setCard((c) => ({ ...r.card, shared_with: c.shared_with ?? [] }));
         setLinks(r.links);
       }
       setText(trimmed);

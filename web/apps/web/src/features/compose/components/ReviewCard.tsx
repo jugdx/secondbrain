@@ -4,6 +4,7 @@ import { Checkbox, Chip, Field, Input, Select, tokenColor } from "@brain/ui";
 import { dateLabel, themeSlug } from "../../../lib/format";
 import { CONFIDENCE, FEELING, STATUS_OPTION, themeLabel } from "../../../lib/labels";
 import { familyOfTheme, familyToken } from "../../graph/families";
+import { SharePicker } from "../../sharing/components/SharePicker";
 
 const MAX_THEMES = 4;
 
@@ -147,6 +148,8 @@ export function ReviewCard({ card: f, vocab, onChange }: ReviewCardProps) {
           />
         </div>
       </Field>
+
+      <SharePicker value={f.shared_with ?? []} onChange={(ids) => onChange({ shared_with: ids })} what="this note" />
 
       <details>
         <summary className="cursor-pointer text-[13px] text-muted hover:text-text">Status, confidence and tone</summary>

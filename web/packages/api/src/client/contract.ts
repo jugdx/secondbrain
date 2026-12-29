@@ -12,13 +12,20 @@ import type { RawGraph } from "../types/graph";
 import type { RawNote } from "../types/note";
 import type { RegistryList, RegistryPreview, RegistrySaveRequest } from "../types/registry";
 import type { SearchResponse } from "../types/search";
+import type { SessionInfo } from "../types/session";
 
 /** What the app expects from a client: `liveApi` (real server) and `mockApi` (demo data) both implement it. */
 export interface BrainApi {
   auth: {
     hasToken(): boolean;
+    /** Does the server have accounts (name and password), or only the access token? Asked before anybody is signed in. */
+    mode(): Promise<{ accounts: boolean }>;
     /** Stores the token once the server has accepted it. Throws ApiError(401) otherwise. */
     login(token: string): Promise<void>;
+    /** Signs in with an account. Stores the session token. Throws ApiError(401) for a wrong name or password. */
+    signIn(username: string, password: string): Promise<void>;
+    /** Who is signed in and who they can share with. */
+    session(): Promise<SessionInfo>;
     logout(): void;
     /** Called when the server rejects the token during a session. Returns the function that unsubscribes. */
     onUnauthorized(handler: (message: string) => void): () => void;

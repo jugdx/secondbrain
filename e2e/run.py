@@ -302,6 +302,84 @@ try:
         page.screenshot(path=str(SHOTS / "8_design_system.png"))
         check("design system page", True)
 
+        # accounts: a second server with two accounts; one shares a note and an entry with the other, who can only read them
+        sys.path.insert(0, str(BACKEND))
+        import accounts as acc
+        acc.ITERATIONS = 1000
+        vault2 = pathlib.Path(tmp) / "vault2"
+        subprocess.run([sys.executable, str(BACKEND / "make_demo_vault.py"), "--out", str(vault2)], check=True, capture_output=True)
+        book = acc.Accounts(vault2)
+        book.add("owner", "Owner", "owner-password-1", admin=True)
+        book.add("alice", "Alice", "alice-password-1")
+        base2 = f"http://127.0.0.1:{PORT + 1}"
+        server2 = subprocess.Popen(
+            [sys.executable, str(BACKEND / "graph_server.py"), "--vault", str(vault2), "--port", str(PORT + 1), "--web", str(DIST),
+             "--ollama-url", f"http://127.0.0.1:{ollama.server_address[1]}"],
+            env=env, cwd=BACKEND, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        time.sleep(1.5)
+
+        def sign_in(pg, name, password):
+            pg.goto(base2 + "/")
+            pg.get_by_label("Name").fill(name)
+            pg.get_by_label("Password").fill(password)
+            pg.get_by_role("button", name="Sign in", exact=True).click()
+
+        owner = browser.new_context(viewport={"width": 1280, "height": 800}).new_page()
+        owner.goto(base2 + "/")
+        expect(owner.get_by_role("heading", name="Sign in")).to_be_visible(timeout=8000)
+        sign_in(owner, "owner", "wrong-password-0")
+        expect(owner.get_by_role("alert")).to_contain_text("Wrong name or password", timeout=8000)
+        sign_in(owner, "owner", "owner-password-1")
+        expect(owner.get_by_role("status").filter(has_text="notes")).to_contain_text("85 notes", timeout=10000)
+        check("an account signs in with a name and a password (the existing notes are its vault)", True)
+
+        alice = browser.new_context(viewport={"width": 1280, "height": 800}).new_page()
+        sign_in(alice, "alice", "alice-password-1")
+        expect(alice.get_by_role("status").filter(has_text="notes")).to_contain_text("0 notes", timeout=10000)
+        check("another account starts with an empty network", True)
+
+        owner.goto(base2 + "/note/A01")
+        o_panel = owner.locator("aside")
+        expect(o_panel.locator("h2")).to_contain_text("forfait", timeout=8000)
+        o_panel.get_by_role("button", name="Edit", exact=True).click()
+        o_panel.get_by_role("group", name="Share with").get_by_role("button", name="Alice").click()
+        o_panel.get_by_role("button", name="Save changes").click()
+        expect(o_panel.get_by_text("Shared with Alice.")).to_be_visible(timeout=8000)
+        check("a note can be shared with another account", True)
+
+        alice.goto(base2 + "/note/owner:A01")
+        a_panel = alice.locator("aside")
+        expect(a_panel.get_by_test_id("shared-by")).to_contain_text("Shared with you by Owner", timeout=8000)
+        check("the other account reads it, with the name of its owner", "forfait" in a_panel.locator("h2").inner_text().lower())
+        check("... and cannot edit or delete it",
+              a_panel.get_by_role("button", name="Edit", exact=True).count() == 0 and a_panel.get_by_role("button", name="Delete", exact=True).count() == 0)
+        expect(alice.get_by_role("status").filter(has_text="notes")).to_contain_text("1 notes")
+        alice.screenshot(path=str(SHOTS / "12_shared_note.png"))
+
+        owner.get_by_role("button", name="People and things").click()
+        o_panel.get_by_role("button", name="Add", exact=True).click()
+        o_panel.get_by_label("Name", exact=True).fill("Tram")
+        o_panel.get_by_label("Category").select_option("object")
+        o_panel.get_by_label("Other ways to write it").fill("le tram")
+        o_panel.get_by_label("Other ways to write it").press("Enter")
+        o_panel.get_by_role("group", name="Share with").get_by_role("button", name="Alice").click()
+        o_panel.get_by_role("button", name="Add to the registry").click()
+        o_panel.get_by_role("button", name="Save and link").click()
+        expect(o_panel.get_by_role("button", name=re.compile("^Tram.*shared"))).to_be_visible(timeout=8000)
+        check("an entry of the registry can be shared", True)
+
+        alice.get_by_role("button", name="People and things").click()
+        a_panel.get_by_role("button", name=re.compile("^Tram.*shared by Owner")).click()
+        expect(a_panel.get_by_test_id("shared-by")).to_contain_text("Shared with you by Owner")
+        check("the shared entry is read-only", a_panel.get_by_role("button", name="Save", exact=True).count() == 0
+              and a_panel.get_by_role("button", name="Remove from the registry").count() == 0)
+        alice.screenshot(path=str(SHOTS / "13_shared_entry.png"))
+
+        alice.get_by_role("button", name="Sign out").click()
+        expect(alice.get_by_role("heading", name="Sign in")).to_be_visible()
+        check("an account can sign out", True)
+        server2.terminate()
+
         # mobile
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
         ctx.add_init_script(f"localStorage.setItem('brain_token','{TOKEN}')")
@@ -323,6 +401,8 @@ try:
         browser.close()
 finally:
     server.terminate()
+    if "server2" in globals():
+        server2.terminate()
     shutil.rmtree(tmp, ignore_errors=True)
 
 check("no request outside the server", external == [] or all(u.startswith(("data:", "blob:")) for u in external))

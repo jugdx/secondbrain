@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Entity } from "@brain/api";
 import { Button, useToast } from "@brain/ui";
+import { useSession } from "./auth/model/SessionProvider";
 import { StatusLine } from "../components/layout/StatusLine";
 import { TopBar } from "../components/layout/TopBar";
 import { ComposePanel } from "./compose/components/ComposePanel";
@@ -19,6 +20,7 @@ export function Explorer() {
   const { graph, loading, error, reload, search, clearSearch, topic, pickTopic, clearTopic } = useBrain();
   const { selectedId, select } = useSelection();
   const { toast } = useToast();
+  const { user, lock } = useSession();
   const [composing, setComposing] = useState(false);
   const [people, setPeople] = useState<PeopleView | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -78,6 +80,14 @@ export function Explorer() {
           <span className="desk:hidden">People</span>
         </Button>
         <Button onClick={() => setComposing(true)}>Add</Button>
+        <Button
+          variant="ghost"
+          onClick={lock}
+          title={user ? `Signed in as ${user.name}: sign out` : "Sign out"}
+          aria-label={user ? `Sign out (${user.name})` : "Sign out"}
+        >
+          Sign out
+        </Button>
       </TopBar>
 
       {graph.nodes.length === 0 && (

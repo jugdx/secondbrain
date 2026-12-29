@@ -70,7 +70,7 @@ export function useCompose(today: string, onSaved: (id: string) => void | Promis
           { text: trimmed, date: writtenOn || undefined, force: forced },
           abort.current.signal,
         );
-        setCard(r.card);
+        setCard((prev) => ({ ...r.card, shared_with: prev?.shared_with ?? [] })); // the model does not choose who sees the note
         setAnalysedText(trimmed);
         setWrittenOn(r.written_on);
         setLinks(r.links);

@@ -50,6 +50,12 @@ async function guarded<T>(run: () => Promise<T>): Promise<T> {
 export const liveApi: BrainApi = {
   auth: {
     hasToken: () => tokenStore.get() !== "",
+    mode: () => request("/api/auth-mode"),
+    async signIn(username, password) {
+      const { token } = await request<{ token: string }>("/api/login", { username, password });
+      tokenStore.set(token);
+    },
+    session: () => guarded(() => request("/api/session")),
     async login(token) {
       const previous = tokenStore.get();
       tokenStore.set(token);

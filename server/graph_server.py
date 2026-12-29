@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """graph_server: the API of the note network (graph, search, add, edit and delete a note), plus the compiled web app if you ask for it.
 
-  BRAIN_TOKEN=...      access token, typed once in the browser (20 characters minimum; openssl rand -hex 24)
+  BRAIN_TOKEN=...      access token, typed once in the browser (20 characters minimum; openssl rand -hex 24).
+                       With accounts (see accounts.py) it stays the admin's master key and signs the session tokens.
   BRAIN_VAULT=...      vault folder: contains notes/ (and, optionally, registry.json and themes.json)
   BRAIN_OLLAMA=...     Ollama address (default http://localhost:11434)
   BRAIN_MODEL=...      extraction model (default gemma4:e4b)
@@ -28,6 +29,7 @@ import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import accounts as acc
 import graph_brain as gb
 import graph_store as gs
 import ollama
@@ -54,17 +56,129 @@ class ApiError(Exception):
 
 class App:
     def __init__(self, vault, token, ollama_url, model, label="personal", planner="rules", today=None, timeout=120,
-                 embed_model="", sem_min=None, embedder=None):
+                 embed_model="", sem_min=None, embedder=None, _root=None, _user=None):
+        """The server of one vault. The first one is the root: it owns the accounts and opens the vault of each account on demand
+        (``view``); those are App objects too (``_root``, ``_user``), so every route works the same for every account."""
         if not isinstance(token, str) or len(token) < 20:
             raise SystemExit("BRAIN_TOKEN is missing or too short (20 characters minimum). Generate one: openssl rand -hex 24")
         themes, registry = gs.load_vault_config(vault)
+        self._embedder_arg, self.embed_model, self.sem_min = embedder, embed_model, sem_min
         if embed_model and not embedder:
             embedder = lambda texts: ollama.embed(ollama_url, texts, embed_model, timeout=120)
-        self.store = gs.Store(vault, themes, registry, embedder if embed_model else None, embed_model, sem_min)
+        self.root, self._user = _root or self, _user
+        if _root is None:
+            self.accounts, self._views, self._vlock, self._fails = acc.Accounts(vault), {}, threading.Lock(), {}
+        self.store = gs.Store(vault, themes, registry, embedder if embed_model else None, embed_model, sem_min,
+                              foreign=self._foreign)
         self.themes_help = schema.load_themes_help()
         self.token, self.ollama_url, self.model = token, ollama_url, model
         self.label, self.planner, self.timeout = label, planner, timeout
         self._today = today
+
+    # ------------------------------------------------------------ accounts: who is who, one vault each
+    @property
+    def user(self):
+        """Account id of this vault's owner (None on a single-user server)."""
+        return self._user if self.root is not self else self.accounts.admin_id()
+
+    def view(self, uid):
+        """The App of an account (the root one for the admin and for the master token)."""
+        root = self.root
+        if uid is None or uid == root.user:
+            return root
+        with root._vlock:
+            v = root._views.get(uid)
+            if v is None:
+                try:
+                    vault = root.accounts.vault_path(uid)
+                    v = App(str(vault), root.token, root.ollama_url, root.model, root.accounts.get(uid)["name"], root.planner,
+                            root._today, root.timeout, root.embed_model, root.sem_min, root._embedder_arg, _root=root, _user=uid)
+                except (acc.AccountError, gs.StoreError) as e:
+                    raise ApiError(500, f"The vault of {uid} cannot be opened: {e}")
+                root._views[uid] = v
+        return v
+
+    def _foreign(self):
+        """What the other accounts share with this one: ``(notes, registry entries)``, read from their vaults."""
+        me, accounts = self.user, self.root.accounts
+        notes, reg = [], {}
+        if me is None or not accounts.enabled():
+            return notes, reg
+        for uid in accounts.ids():
+            if uid == me:
+                continue
+            vault = accounts.vault_path(uid)
+            for nid, written_on, card, text in gs.read_cards(vault / "notes"):
+                if me in gs.clean_shared(card.get("shared_with")):
+                    notes.append((uid, nid, written_on, card, text))
+            try:
+                data = json.loads((vault / "registry.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for name, info in (data.items() if isinstance(data, dict) else []):
+                if isinstance(info, dict) and me in gs.clean_shared(info.get("shared_with")) and name not in reg:
+                    reg[name] = {**info, "owner": uid}
+        return notes, reg
+
+    def _changed(self):
+        """After a write: the accounts that see something of ours read it again."""
+        root = self.root
+        if not root.accounts.enabled():
+            return
+        with root._vlock:
+            others = [v for v in [root, *root._views.values()] if v is not self]
+        for v in others:
+            v.store.reload()
+            if v.store.embedder:
+                threading.Thread(target=v.store.embed_pending, daemon=True).start()
+
+    def _shared(self, value):
+        """The accounts a note or an entry is shared with, checked: they exist and are not us."""
+        ids = [i for i in gs.clean_shared(value) if i != self.user]
+        if not ids:
+            return []
+        accounts = self.root.accounts
+        if not accounts.enabled():
+            raise ApiError(400, "This server has no accounts: there is nobody to share with.")
+        for i in ids:
+            if not accounts.get(i):
+                raise ApiError(400, f"Unknown account: {i}.")
+        return ids
+
+    def login(self, body, fail_delay=1.0):
+        accounts = self.root.accounts
+        uid, password = body.get("username"), body.get("password")
+        if not accounts.enabled():
+            raise ApiError(400, "This server has no accounts: use the access token.")
+        if not isinstance(uid, str) or not isinstance(password, str) or len(password) > 200:
+            raise ApiError(400, "Give a name and a password.")
+        uid = uid.strip().lower()
+        if not accounts.verify(uid, password):
+            n = self.root._fails[uid] = self.root._fails.get(uid, 0) + 1     # each failure in a row waits longer (up to 30 times)
+            time.sleep(fail_delay * min(2 ** (n - 1), 30))
+            raise ApiError(401, "Wrong name or password.")
+        self.root._fails.pop(uid, None)
+        return {"token": accounts.make_token(uid, self.root.token), "user": accounts.public(uid)}
+
+    def session(self):
+        accounts = self.root.accounts
+        me = self.user
+        return {"accounts": accounts.enabled(), "user": accounts.public(me) if me else None,
+                "others": accounts.others(me) if accounts.enabled() else []}
+
+    def _owner_name(self, uid):
+        u = self.root.accounts.public(uid) if uid else None
+        return u["name"] if u else uid
+
+    def _mine(self, note_id):
+        """A note of this vault: the notes that other accounts shared with us are read-only."""
+        notes, _, _ = self.store.snapshot()
+        n = next((n for n in notes if n["id"] == note_id), None)
+        if not n:
+            raise ApiError(404, "Note not found.")
+        if n["owner"]:
+            raise ApiError(403, f"This note is shared with you by {self._owner_name(n['owner'])}: only they can change it.")
+        return n
 
     def today(self):
         return self._today or datetime.date.today().isoformat()
@@ -89,7 +203,8 @@ class App:
             deg[l["b"]] = deg.get(l["b"], 0) + 1
         nodes = [{"id": n["id"], "title": n["title"], "written_on": n["written_on"], "date": n["event_date"] or n["written_on"],
                   "kind": n["kind"], "themes": n["themes"], "entities": [e["name"] for e in n["entities"]],
-                  "status": n["status"], "degree": deg.get(n["id"], 0), "tone": n["feeling"]["label"]} for n in notes]
+                  "status": n["status"], "degree": deg.get(n["id"], 0), "tone": n["feeling"]["label"],
+                  "owner": n["owner"], "owner_name": self._owner_name(n["owner"]), "shared_with": n["shared_with"]} for n in notes]
         return {"label": self.label, "nodes": nodes, "errors": self.store.errors, "today": self.today(),
                 "embeddings": self.store.embedding_status(),
                 "links": [{"source": l["a"], "target": l["b"], "weight": l["weight"], "why": l["why"], "types": l["types"],
@@ -101,8 +216,9 @@ class App:
         if not n:
             raise ApiError(404, "Note not found.")
         keep = ("id", "title", "written_on", "text", "kind", "event_date", "date_uncertain", "confidence", "entities", "themes",
-                "keywords", "feeling", "status", "attribute", "value")
+                "keywords", "feeling", "status", "attribute", "value", "shared_with", "owner")
         out = {k: n[k] for k in keep}
+        out["owner_name"] = self._owner_name(n["owner"])
         out["neighbors"] = self.store.neighbors(note_id)
         return out
 
@@ -151,14 +267,14 @@ class App:
         text, written_on = self._text(body), self._date(body)
         self._check_secrets(text, bool(body.get("force")))
         warning = ""
-        system = schema.build_prompt(self.store.themes, self.store.registry, written_on, self.themes_help)
+        system = schema.build_prompt(self.store.themes, self.store.engine_registry, written_on, self.themes_help)
         try:
             raw = ollama.chat_json(self.ollama_url, self.model, system, text, schema.build_schema(self.store.themes),
                                    self.timeout, retries=1)
         except RuntimeError:
             raw = {}
             warning = "The model is not answering: fill the card by hand, the note will be saved as it is."
-        card = schema.clean(raw, text, written_on, self.store.themes, self.store.registry)
+        card = schema.clean(raw, text, written_on, self.store.themes, self.store.engine_registry)
         card["title"] = gs.one_title(card.get("title"), text)
         replace = body.get("id") if isinstance(body.get("id"), str) else None   # editing: not linked to its own old version
         _, links = self.store.preview_links(card, text, written_on, replace_id=replace)
@@ -171,10 +287,11 @@ class App:
         _, links = self.store.preview_links(card, text, written_on, replace_id=replace)
         return {"links": links}
 
-    def _clean_card(self, body, text, written_on):
+    def _clean_card(self, body, text, written_on, keep_shared=None):
         card = body.get("card") if isinstance(body.get("card"), dict) else {}
-        clean = schema.clean(card, text, written_on, self.store.themes, self.store.registry, custom_themes=True)
+        clean = schema.clean(card, text, written_on, self.store.themes, self.store.engine_registry, custom_themes=True)
         clean["title"] = gs.one_title(card.get("title"), text)
+        clean["shared_with"] = self._shared(card.get("shared_with")) if "shared_with" in card else (keep_shared or [])
         for e in card.get("entities") or []:           # entities typed by hand are kept (to_graph_note picks them up when reading)
             if isinstance(e, dict) and isinstance(e.get("name"), str) and e["name"].strip():
                 if schema.fold(e["name"]) not in {schema.fold(x["name"]) for x in clean["entities"]} and len(clean["entities"]) < 12:
@@ -190,6 +307,7 @@ class App:
             nid = self.store.add(clean, text, written_on)
         except (gs.StoreError, OSError) as e:
             raise ApiError(500, f"Could not write the note: {e}")
+        self._changed()
         return {"id": nid}
 
     # ------------------------------------------------------------ editing and deleting a note
@@ -199,29 +317,29 @@ class App:
             raise ApiError(400, "Missing note id.")
         text = self._text(body)
         self._check_secrets(text, bool(body.get("force")))
-        notes, _, _ = self.store.snapshot()
-        old = next((n for n in notes if n["id"] == note_id), None)
-        if not old:
-            raise ApiError(404, "Note not found.")
-        clean = self._clean_card(body, text, old["written_on"])       # the writing date never changes
+        old = self._mine(note_id)
+        clean = self._clean_card(body, text, old["written_on"], old["shared_with"])       # the writing date never changes
         try:
             self.store.update(note_id, clean, text)
         except gs.NoteNotFound:
             raise ApiError(404, "Note not found.")
         except (gs.StoreError, OSError) as e:
             raise ApiError(500, f"Could not write the note: {e}")
+        self._changed()
         return {"id": note_id}
 
     def delete(self, body):
         note_id = body.get("id")
         if not isinstance(note_id, str) or not note_id:
             raise ApiError(400, "Missing note id.")
+        self._mine(note_id)
         try:
             self.store.delete(note_id)
         except gs.NoteNotFound:
             raise ApiError(404, "Note not found.")
         except (gs.StoreError, OSError) as e:
             raise ApiError(500, f"Could not delete the note: {e}")
+        self._changed()
         return {"id": note_id}
 
     # ------------------------------------------------------------ registry: the people and things, edited in the web app
@@ -237,6 +355,7 @@ class App:
         previous = body.get("previous")
         if previous is not None and not isinstance(previous, str):
             raise ApiError(400, "Invalid previous name.")
+        entry["shared_with"] = self._shared(entry["shared_with"])
         return entry, previous or None
 
     def registry_preview(self, body):
@@ -252,16 +371,21 @@ class App:
             self.store.registry_save(entry, previous)
         except gs.StoreError as e:
             raise ApiError(409, str(e))
+        self._changed()
         return self.registry()
 
     def registry_delete(self, body):
         name = body.get("name")
         if not isinstance(name, str) or not name:
             raise ApiError(400, "Missing name.")
+        theirs = self.store.foreign_registry.get(name)
+        if theirs and name not in self.store.registry:
+            raise ApiError(403, f"This entry is shared with you by {self._owner_name(theirs.get('owner'))}: only they can change it.")
         try:
             self.store.registry_delete(name)
         except gs.StoreError as e:
             raise ApiError(409, str(e))
+        self._changed()
         return self.registry()
 
 
@@ -315,11 +439,17 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
             self._send(status, json.dumps(obj, ensure_ascii=False), "application/json; charset=utf-8")
 
         def _auth(self):
+            """The App of whoever is asking: the master token is the admin, a session token is its account."""
             got = self.headers.get("Authorization", "")
-            ok = got.startswith("Bearer ") and hmac.compare_digest(got[7:].encode(), app.token.encode())
-            if not ok:
-                time.sleep(fail_delay)
-                raise ApiError(401, "Missing or wrong token.")
+            if got.startswith("Bearer "):
+                token = got[7:]
+                if hmac.compare_digest(token.encode(), app.token.encode()):
+                    return app.view(None)
+                uid = app.accounts.check_token(token, app.token) if app.accounts.enabled() else None
+                if uid:
+                    return app.view(uid)
+            time.sleep(fail_delay)
+            raise ApiError(401, "Missing or wrong token.")
 
         # -------------------------------------------------------- routes
         def do_GET(self):
@@ -332,17 +462,21 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                     return self._spa(path)
                 if path in ("/", "/index.html"):
                     return self._json(200, {"name": "secondbrain", "hint": "This is the API. Build the web app and start the server with --web web/apps/web/dist."})
+                if path == "/api/auth-mode":                  # the login screen asks it before anybody is signed in
+                    return self._json(200, {"accounts": app.accounts.enabled()})
                 if path.startswith("/api/"):
-                    self._auth()
+                    me = self._auth()
                     qs = urllib.parse.parse_qs(url.query)
+                    if path == "/api/session":
+                        return self._json(200, me.session())
                     if path == "/api/graph":
-                        g = app.graph()
-                        g["vocab"] = app.vocab()
+                        g = me.graph()
+                        g["vocab"] = me.vocab()
                         return self._json(200, g)
                     if path == "/api/note":
-                        return self._json(200, app.note((qs.get("id") or [""])[0]))
+                        return self._json(200, me.note((qs.get("id") or [""])[0]))
                     if path == "/api/registry":
-                        return self._json(200, app.registry())
+                        return self._json(200, me.registry())
                 return self._json(404, {"error": "Not found."})
             except ApiError as e:
                 self._json(e.status, {"error": e.msg, **e.extra})
@@ -354,7 +488,7 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
             try:
                 if not self.path.startswith("/api/"):
                     return self._json(404, {"error": "Not found."})
-                self._auth()
+                me = None if self.path == "/api/login" else self._auth()
                 n = int(self.headers.get("Content-Length") or 0)
                 if n > MAX_BODY:
                     raise ApiError(413, "Request too large.")
@@ -364,12 +498,14 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                     raise ApiError(400, "Invalid JSON.")
                 if not isinstance(body, dict):
                     raise ApiError(400, "Invalid JSON.")
-                routes = {"/api/search": lambda: app.search(body.get("q")), "/api/preview": lambda: app.preview(body),
-                          "/api/links": lambda: app.links(body), "/api/save": lambda: app.save(body),
-                          "/api/update": lambda: app.update(body), "/api/delete": lambda: app.delete(body),
-                          "/api/registry/preview": lambda: app.registry_preview(body),
-                          "/api/registry/save": lambda: app.registry_save(body),
-                          "/api/registry/delete": lambda: app.registry_delete(body)}
+                if self.path == "/api/login":
+                    return self._json(200, app.login(body, fail_delay))
+                routes = {"/api/search": lambda: me.search(body.get("q")), "/api/preview": lambda: me.preview(body),
+                          "/api/links": lambda: me.links(body), "/api/save": lambda: me.save(body),
+                          "/api/update": lambda: me.update(body), "/api/delete": lambda: me.delete(body),
+                          "/api/registry/preview": lambda: me.registry_preview(body),
+                          "/api/registry/save": lambda: me.registry_save(body),
+                          "/api/registry/delete": lambda: me.registry_delete(body)}
                 fn = routes.get(self.path)
                 if not fn:
                     return self._json(404, {"error": "Not found."})

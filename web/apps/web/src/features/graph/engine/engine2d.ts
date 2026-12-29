@@ -63,6 +63,16 @@ export function createEngine2d({ el, getView, getInsets, onSelect }: EngineDeps)
       ctx.arc(x, y, r + 2.2 / k + 1, 0, TAU);
       ctx.stroke();
     }
+    if (n.owner) {
+      // dashed ring: the note belongs to another account and was shared with you
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 1.1 / k;
+      ctx.setLineDash([2.5 / k, 2.5 / k]);
+      ctx.beginPath();
+      ctx.arc(x, y, r + 5.5 / k + 1, 0, TAU);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     if (n.id === view.selectedId) {
       // selection: a wider, thicker ring in the colour of the node, so it cannot be mistaken for the thin white
       // "still open" ring right next to the node

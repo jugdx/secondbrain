@@ -139,7 +139,12 @@ def clean_registry_entry(raw):
     date = str(raw.get("date") or "").strip()
     if date and not parse_partial_date(date):
         raise ValueError("The date must look like 2024, 2024-05 or 2024-05-17.")
-    return {"name": name, "category": category, "aliases": aliases, "description": description, "date": date}
+    shared = []
+    for x in raw.get("shared_with") if isinstance(raw.get("shared_with"), list) else []:
+        if isinstance(x, str) and re.fullmatch(r"[a-z][a-z0-9_-]{1,31}", x) and x not in shared:
+            shared.append(x)
+    return {"name": name, "category": category, "aliases": aliases, "description": description, "date": date,
+            "shared_with": shared}
 
 
 def registry_line(name, info):

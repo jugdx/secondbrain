@@ -27,7 +27,7 @@ import schema
 HERE = pathlib.Path(__file__).resolve().parent
 FRONT = re.compile(r"\A---\n(.*?)\n---\n?(.*)\Z", re.S)
 CARD_KEYS = ("title", "kind", "event_date", "date_uncertain", "confidence", "entities", "themes", "keywords", "feeling",
-             "status", "impact", "attribute", "value")
+             "status", "impact", "attribute", "value", "shared_with")
 
 # Things that must not end up in a note file. The words in the "password" pattern are English plus the French ones of the language pack.
 SECRET_PATTERNS = [
@@ -54,7 +54,7 @@ class NoteNotFound(StoreError):
 
 
 def render_note(note_id, written_on, card, text):
-    c = {k: card[k] for k in CARD_KEYS if k in card}
+    c = {k: card[k] for k in CARD_KEYS if k in card and not (k == "shared_with" and not card[k])}
     return f"---\nid: {note_id}\nwritten_on: {written_on}\ncard: {json.dumps(c, ensure_ascii=False, separators=(',', ':'))}\n---\n{text.strip()}\n"
 
 
@@ -97,7 +97,29 @@ def to_graph_note(note_id, written_on, card, text, themes, registry):
     c["text"] = text
     c["title"] = one_title(card.get("title"), text)
     c.pop("validity", None)
+    c["shared_with"] = clean_shared(card.get("shared_with"))
+    c["owner"] = None                      # set to the account id for a note that another account shared with us
     return c
+
+
+def clean_shared(value):
+    """List of account ids a note or an entry is shared with: lowercase ids, no duplicates."""
+    out = []
+    for x in value if isinstance(value, list) else []:
+        if isinstance(x, str) and re.fullmatch(r"[a-z][a-z0-9_-]{1,31}", x) and x not in out:
+            out.append(x)
+    return out
+
+
+def read_cards(directory):
+    """(id, written_on, card, text) of every readable note file of a notes folder."""
+    out = []
+    for p in sorted(pathlib.Path(directory).glob("*.md")):
+        try:
+            out.append(parse_note(p.read_text(encoding="utf-8")))
+        except (StoreError, OSError, UnicodeDecodeError):
+            continue
+    return out
 
 
 def one_title(title, text):
@@ -111,14 +133,19 @@ def one_title(title, text):
 class Store:
     """Loads the vault, computes the graph, adds notes. Safe to use from several threads."""
 
-    def __init__(self, vault, themes=None, registry=None, embedder=None, embed_model="", sem_min=None):
-        """``embedder(texts) -> vectors`` (or None) turns on the "similar meaning" links; vectors are cached in the vault."""
+    def __init__(self, vault, themes=None, registry=None, embedder=None, embed_model="", sem_min=None, foreign=None):
+        """``embedder(texts) -> vectors`` (or None) turns on the "similar meaning" links; vectors are cached in the vault.
+
+        ``foreign() -> (notes, registry)``: what the other accounts share with this one. ``notes`` is a list of
+        ``(owner, id, written_on, card, text)``, ``registry`` the shared entries (each with an ``owner``)."""
         self.vault = pathlib.Path(vault)
         self.dir = self.vault / "notes"
         if not self.dir.is_dir():
             raise StoreError(f"folder not found: {self.dir} (is the vault mounted?)")
         self.themes = themes or schema.load_themes()
         self.registry = registry if registry is not None else {}
+        self.foreign = foreign
+        self.foreign_registry = {}
         self.errors = []
         self._lock = threading.Lock()          # protects the state read by requests
         self._wlock = threading.Lock()         # one write at a time
@@ -195,12 +222,25 @@ class Store:
                 if n["id"] in self._vecs and self._vecs[n["id"]][0] == self._hash(n)}
 
     # ------------------------------------------------------------ reading
+    @property
+    def engine_registry(self):
+        """What the engine reads: our entries, plus the ones other accounts share with us (ours win on the same name)."""
+        return {**self.foreign_registry, **self.registry}
+
     def reload(self):
         notes, errors = [], []
+        foreign_notes = []
+        if self.foreign:
+            try:
+                foreign_notes, self.foreign_registry = self.foreign()
+            except Exception as e:                       # a broken vault of another account must not break ours
+                errors.append(f"shared notes: {e}")
+                foreign_notes, self.foreign_registry = [], {}
+        registry = self.engine_registry
         for p in sorted(self.dir.glob("*.md")):
             try:
                 nid, written_on, card, text = parse_note(p.read_text(encoding="utf-8"))
-                notes.append(to_graph_note(nid, written_on, card, text, self.themes, self.registry))
+                notes.append(to_graph_note(nid, written_on, card, text, self.themes, registry))
             except (StoreError, OSError, UnicodeDecodeError) as e:
                 errors.append(f"{p.name}: {e}")
         ids = [n["id"] for n in notes]
@@ -213,10 +253,14 @@ class Store:
                     seen.add(n["id"])
                     uniq.append(n)
             notes = uniq
+        for owner, nid, written_on, card, text in foreign_notes:        # read-only: the id carries the owner
+            n = to_graph_note(f"{owner}:{nid}", written_on, card, text, self.themes, registry)
+            n["owner"], n["shared_with"] = owner, []
+            notes.append(n)
         vecs = self._vectors(notes) if self.embedder else None
         links = gb.build_links(notes, vecs, sem_min=self.sem_min, sims=self._sims)
         # Search keeps using the links backed by the cards only: "similar meaning" links are shown, not searched through.
-        index = gb.Index(notes, gb.search_links(links), self.registry, self.themes)
+        index = gb.Index(notes, gb.search_links(links), registry, self.themes)
         with self._lock:
             self.notes, self.links, self.index, self.errors = notes, links, index, errors
 
@@ -298,14 +342,8 @@ class Store:
 
     # ------------------------------------------------------------ registry (people and things), edited from the web app
     def _read_cards(self):
-        """(id, written_on, card, text) of every readable note file."""
-        out = []
-        for p in sorted(self.dir.glob("*.md")):
-            try:
-                out.append(parse_note(p.read_text(encoding="utf-8")))
-            except (StoreError, OSError, UnicodeDecodeError):
-                continue
-        return out
+        """(id, written_on, card, text) of every readable note file of this vault."""
+        return read_cards(self.dir)
 
     def registry_entries(self):
         """Entries with the number of notes that mention them, plus the entities seen in notes but missing from the registry."""
@@ -320,8 +358,14 @@ class Store:
         registry = self.registry
         entries = [{"name": name, "category": info.get("category", "object"), "aliases": list(info.get("aliases", [])),
                     "description": info.get("description", ""), "date": info.get("date", ""),
+                    "shared_with": clean_shared(info.get("shared_with")), "owner": None,
                     "notes": count.get(schema.fold(name), 0)} for name, info in registry.items()]
-        known = {schema.fold(n) for n in registry} | {schema.fold(a) for i in registry.values() for a in i.get("aliases", [])}
+        for name, info in self.foreign_registry.items():            # what other accounts share with us: shown, never edited here
+            if name not in registry:
+                entries.append({"name": name, "category": info.get("category", "object"), "aliases": list(info.get("aliases", [])),
+                                "description": info.get("description", ""), "date": info.get("date", ""),
+                                "shared_with": [], "owner": info.get("owner"), "notes": count.get(schema.fold(name), 0)})
+        known = {schema.fold(n) for n in self.engine_registry} | {schema.fold(a) for i in self.engine_registry.values() for a in i.get("aliases", [])}
         unregistered = sorted(({"name": shown[k], "category": cat[k], "notes": c} for k, c in count.items() if k not in known),
                               key=lambda e: (-e["notes"], e["name"].lower()))
         return entries, unregistered
@@ -347,6 +391,8 @@ class Store:
             value["description"] = entry["description"]
         if entry["date"]:
             value["date"] = entry["date"]
+        if entry.get("shared_with"):
+            value["shared_with"] = list(entry["shared_with"])
         out = {}
         for n, i in reg.items():                            # same position in the file when it is renamed
             if n == previous:
@@ -371,8 +417,8 @@ class Store:
         was, now = previous or entry["name"], entry["name"]
         gained, lost = [], []
         for nid, written_on, card, text in self._read_cards():
-            before = {e["name"] for e in to_graph_note(nid, written_on, card, text, self.themes, self.registry)["entities"]}
-            later = to_graph_note(nid, written_on, card, text, self.themes, after)
+            before = {e["name"] for e in to_graph_note(nid, written_on, card, text, self.themes, self.engine_registry)["entities"]}
+            later = to_graph_note(nid, written_on, card, text, self.themes, {**self.foreign_registry, **after})
             names = {e["name"] for e in later["entities"]}
             item = {"id": nid, "title": later["title"]}
             if now in names and was not in before:
@@ -427,7 +473,7 @@ class Store:
         notes, _, _ = self.snapshot()
         if replace_id:
             notes = [n for n in notes if n["id"] != replace_id]
-        new = to_graph_note("__new__", written_on, card, text, self.themes, self.registry)
+        new = to_graph_note("__new__", written_on, card, text, self.themes, self.engine_registry)
         vecs = None
         if self.embedder:
             vecs = self._vectors(notes)

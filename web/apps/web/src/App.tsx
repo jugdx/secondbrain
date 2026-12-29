@@ -1,14 +1,14 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastProvider } from "@brain/ui";
 import { DesignSystemPage } from "./core/design-system/DesignSystemPage";
-import { TokenGate } from "./features/auth/components/TokenGate";
+import { SignInGate } from "./features/auth/components/SignInGate";
 import { SessionProvider, useSession } from "./features/auth/model/SessionProvider";
 import { Explorer } from "./features/Explorer";
 import { BrainProvider } from "./features/graph/model/BrainProvider";
 
 function Gate() {
   const { unlocked } = useSession();
-  if (!unlocked) return <TokenGate />;
+  if (!unlocked) return <SignInGate />;
   return (
     <BrainProvider>
       <Explorer />

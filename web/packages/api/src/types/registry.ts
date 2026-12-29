@@ -8,12 +8,16 @@ export interface RegistryEntry {
   description: string;
   /** Birth date (person) or date of purchase (object): YYYY, YYYY-MM or YYYY-MM-DD. Empty: unknown. */
   date: string;
+  /** Account ids this entry is shared with (read-only for them). */
+  shared_with: string[];
+  /** Account id of the owner when another account shared the entry with you (read-only). Null: it is yours. */
+  owner: string | null;
   /** Number of notes that mention it. */
   notes: number;
 }
 
 /** What the user types in the form (the server validates it and counts the notes). */
-export type RegistryDraft = Omit<RegistryEntry, "notes">;
+export type RegistryDraft = Omit<RegistryEntry, "notes" | "owner">;
 
 /** A name found in the notes that the registry does not know yet. */
 export interface UnregisteredEntity {

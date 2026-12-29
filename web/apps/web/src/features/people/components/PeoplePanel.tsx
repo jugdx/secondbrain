@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { RegistryList } from "@brain/api";
 import { Button, IconButton, Input, ListRow, Panel } from "@brain/ui";
+import { useSession } from "../../auth/model/SessionProvider";
 import { PANEL_POSITION } from "../../../components/layout/panelClasses";
 import { CATEGORY } from "../../../lib/labels";
 import { useRegistry } from "../model/useRegistry";
@@ -21,6 +22,7 @@ interface PeoplePanelProps {
 /** "People and things": the registry of the names the notes mention, editable. */
 export function PeoplePanel({ view, onView, onSaved }: PeoplePanelProps) {
   const { list, error, setList } = useRegistry();
+  const { others } = useSession();
   const [filter, setFilter] = useState("");
 
   const shown = useMemo(() => {
@@ -102,6 +104,8 @@ export function PeoplePanel({ view, onView, onSaved }: PeoplePanelProps) {
                 CATEGORY[e.category] ?? e.category,
                 `${e.notes} note${e.notes === 1 ? "" : "s"}`,
                 e.aliases.length ? e.aliases.join(", ") : "",
+                e.owner ? `shared by ${others.find((a) => a.id === e.owner)?.name ?? e.owner}` : "",
+                !e.owner && e.shared_with.length ? "shared" : "",
               ]
                 .filter(Boolean)
                 .join(" · ")}

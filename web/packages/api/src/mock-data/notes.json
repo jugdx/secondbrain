@@ -22,6 +22,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A02",
@@ -336,6 +339,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A01",
@@ -570,6 +576,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "H01",
@@ -1108,6 +1117,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V01",
@@ -1297,6 +1309,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V06",
@@ -1581,6 +1596,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -1892,6 +1910,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C06",
@@ -2187,6 +2208,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C09",
@@ -2478,6 +2502,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C07",
@@ -2987,6 +3014,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C01",
@@ -3275,6 +3305,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C02",
@@ -3566,6 +3599,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C04",
@@ -4063,6 +4099,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C12",
@@ -4360,6 +4399,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C12",
@@ -4638,6 +4680,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -4932,6 +4977,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C02",
@@ -5210,6 +5258,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -5507,6 +5558,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "D06",
@@ -5548,6 +5602,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -5697,6 +5754,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -5840,6 +5900,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": []
  },
  "D05": {
@@ -5864,6 +5927,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A03",
@@ -6046,6 +6112,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "D01",
@@ -6087,6 +6156,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "D10",
@@ -6129,6 +6201,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C08",
@@ -6413,6 +6488,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "Y03",
@@ -6454,6 +6532,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "D07",
@@ -6495,6 +6576,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A01",
@@ -6661,6 +6745,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "Y01",
@@ -7017,6 +7104,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "H02",
@@ -7452,6 +7542,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "H01",
@@ -7881,6 +7974,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "D12",
@@ -8061,6 +8157,9 @@
   "status": "resolved",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S11",
@@ -8247,6 +8346,9 @@
   "status": "resolved",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S11",
@@ -8493,6 +8595,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "H01",
@@ -8937,6 +9042,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "I02",
@@ -9018,6 +9126,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "I03",
@@ -9105,6 +9216,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "I04",
@@ -9195,6 +9309,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "I03",
@@ -9279,6 +9396,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K02",
@@ -9393,6 +9513,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K09",
@@ -9545,6 +9668,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V04",
@@ -9727,6 +9853,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K03",
@@ -9807,6 +9936,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K06",
@@ -9927,6 +10059,9 @@
   "status": "resolved",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K05",
@@ -10042,6 +10177,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K08",
@@ -10157,6 +10295,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K07",
@@ -10277,6 +10418,9 @@
   "status": "resolved",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K02",
@@ -10429,6 +10573,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A01",
@@ -10556,6 +10703,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "M03",
@@ -10683,6 +10833,9 @@
   "status": "resolved",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "M02",
@@ -10815,6 +10968,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "M06",
@@ -11005,6 +11161,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A01",
@@ -11259,6 +11418,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "M04",
@@ -11451,6 +11613,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S02",
@@ -11816,6 +11981,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S03",
@@ -12186,6 +12354,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S04",
@@ -12553,6 +12724,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S03",
@@ -12927,6 +13101,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S04",
@@ -13431,6 +13608,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S07",
@@ -13803,6 +13983,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S06",
@@ -14178,6 +14361,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S09",
@@ -14549,6 +14735,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S08",
@@ -14921,6 +15110,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "Y02",
@@ -15354,6 +15546,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "H05",
@@ -15776,6 +15971,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S11",
@@ -16061,6 +16259,9 @@
   "status": "not_applicable",
   "attribute": "taille jean droit Uniqlo",
   "value": "38 L30",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T04",
@@ -16179,6 +16380,9 @@
   "status": "not_applicable",
   "attribute": "pointure sneakers",
   "value": "39",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T01",
@@ -16296,6 +16500,9 @@
   "status": "not_applicable",
   "attribute": "taille chemise",
   "value": "S",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T01",
@@ -16410,6 +16617,9 @@
   "status": "not_applicable",
   "attribute": "taille jean droit Uniqlo",
   "value": "36 L30",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T01",
@@ -16525,6 +16735,9 @@
   "status": "not_applicable",
   "attribute": "tour de ceinture",
   "value": "78 cm",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T06",
@@ -16642,6 +16855,9 @@
   "status": "not_applicable",
   "attribute": "taille manteau",
   "value": "M",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "T05",
@@ -16764,6 +16980,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V02",
@@ -17032,6 +17251,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V01",
@@ -17239,6 +17461,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V02",
@@ -17572,6 +17797,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "K03",
@@ -17767,6 +17995,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "V01",
@@ -18019,6 +18250,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A05",
@@ -18294,6 +18528,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A05",
@@ -18540,6 +18777,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "A05",
@@ -18790,6 +19030,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "Y04",
@@ -18908,6 +19151,9 @@
   "status": "in_progress",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S10",
@@ -19097,6 +19343,9 @@
   "status": "not_applicable",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "C01",
@@ -19215,6 +19464,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "Y01",
@@ -19327,6 +19579,9 @@
   "status": "open",
   "attribute": "",
   "value": "",
+  "shared_with": [],
+  "owner": null,
+  "owner_name": null,
   "neighbors": [
    {
     "id": "S10",

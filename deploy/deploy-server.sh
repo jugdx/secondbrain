@@ -15,7 +15,7 @@ source ./deploy.env
 API_CONTAINER="${API_CONTAINER:-secondbrain-api}"
 
 # The files the server needs to run: nothing of the demo data, the evaluation corpus or the tests.
-FILES=(graph_server.py graph_store.py graph_brain.py schema.py ollama.py lang_fr.py themes.json)
+FILES=(graph_server.py graph_store.py graph_brain.py schema.py ollama.py lang_fr.py accounts.py themes.json)
 for f in "${FILES[@]}"; do
     [ -f "../server/$f" ] || { echo "missing ../server/$f" >&2; exit 1; }
 done

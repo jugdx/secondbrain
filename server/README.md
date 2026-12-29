@@ -44,6 +44,12 @@ See [`.env.example`](.env.example). The token goes in an environment variable on
 - `themes.json` (optional, in the vault) replaces the list of themes.
 - Put the vault on its own storage (a ZFS dataset, for example) with daily snapshots.
 
+## Accounts and sharing
+
+With only `BRAIN_TOKEN`, the server has one vault. To give each person their own vault and let them share notes and registry entries
+(read-only) with each other, create accounts with `accounts.py`: see [docs/ACCOUNTS.md](../docs/ACCOUNTS.md). The sign-in and session
+routes are `POST /api/login`, `GET /api/auth-mode` (no token needed) and `GET /api/session`.
+
 ## Themes
 
 The model only picks from the themes of `themes.json` (24 by default). In the "Add" form you can also type **your own theme** ("Binge watching" is saved as `binge-watching`, 4 themes per note at most): it is kept on the note, offered in the form from then on, and used for links and search words. In the note panel, click a theme or a person to highlight in the network every note that shares it.
@@ -83,6 +89,9 @@ All routes except `/healthz` need `Authorization: Bearer <token>`.
 | `POST /api/registry/preview` | `entry`, `previous`: the notes the change would link or unlink, without writing anything |
 | `POST /api/registry/save` | `entry`, `previous` (the old name, for a rename): adds or edits an entry and returns the new list |
 | `POST /api/registry/delete` | `name`: removes an entry; the notes keep the name as a plain entity |
+| `GET /api/auth-mode` | `{accounts}`: does this server have accounts? (no token needed) |
+| `POST /api/login` | `username`, `password` → a session token (30 days) |
+| `GET /api/session` | the signed-in account and the other accounts you can share with |
 
 A note that looks like a secret (password, key...) is refused unless the user forces it.
 

@@ -23,3 +23,4 @@ jobs:
           python-version: "3.12"
       - run: python3 test_graph.py
       - run: python3 test_graph_server.py
+      - run: python3 test_accounts.py

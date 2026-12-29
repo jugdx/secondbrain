@@ -18,10 +18,15 @@ Prerequisites on your computer: Docker with buildx (or OrbStack), `ssh`, `scp`.
    - a folder that receives the image on each deployment (`NAS_DIR`).
 2. **Add your registry** to the vault: copy `server/registry.example.json` to `<vault>/registry.json` and fill it with the people and things you will mention, with their aliases ("my daughter", ...). Without it, search cannot filter by person. Once the app runs, you can keep it up to date from the **People and things** page (the vault folder must be writable by the container user).
    - **Already have notes from the older French-keyed version?** Convert the vault first: see [Migrating an older vault](../server/README.md#migrating-an-older-vault).
-3. **Copy the server code**: `./deploy/deploy-server.sh` after step 5 (it copies the seven files the server needs into `BRAIN_APP_DIR`; the first run also needs the container to exist, so a failing restart at that point is normal).
+3. **Copy the server code**: `./deploy/deploy-server.sh` after step 5 (it copies the files the server needs (including `accounts.py`) into `BRAIN_APP_DIR`; the first run also needs the container to exist, so a failing restart at that point is normal).
 4. **Create the stack** (for example in Dockge) from [`deploy/compose.yaml`](../deploy/compose.yaml). In its `.env`, fill the values of [`deploy/.env.example`](../deploy/.env.example), including `BRAIN_TOKEN`: a token you invent (`openssl rand -hex 24`). The token goes there only.
 5. **On your computer**: `cp deploy/deploy.env.example deploy/deploy.env` and fill it (`NAS_HOST`, `NAS_DIR`, `STACK_DIR`, `IMAGE`). `deploy.env` is ignored by git.
 6. **First deployment**: `./deploy/deploy.sh`, then start the stack.
+
+## Accounts (optional)
+
+To let several people use the server, each with their own notes, create their accounts once the stack runs: see [Accounts and sharing](ACCOUNTS.md).
+Without accounts, nothing changes: the access token opens your vault.
 
 ## Each update
 

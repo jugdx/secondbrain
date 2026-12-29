@@ -16,6 +16,8 @@ export interface Card {
   impact?: string;
   attribute?: string;
   value?: string;
+  /** Account ids the note is shared with (read-only for them). Omitted: unchanged when editing, nobody when adding. */
+  shared_with?: string[];
 }
 
 export interface LinkCandidate {

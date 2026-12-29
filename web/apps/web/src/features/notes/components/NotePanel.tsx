@@ -6,6 +6,7 @@ import { PANEL_POSITION } from "../../../components/layout/panelClasses";
 import { dateLabel } from "../../../lib/format";
 import { CATEGORY, CONFIDENCE, FEELING, STATUS_META, themeLabel } from "../../../lib/labels";
 import { familyOfTheme, familyToken } from "../../graph/families";
+import { useSession } from "../../auth/model/SessionProvider";
 import { useBrain, type Topic } from "../../graph/model/BrainProvider";
 import { LinkGroups } from "../../graph/components/LinkGroups";
 import { useNote } from "../model/useNote";
@@ -87,6 +88,7 @@ function NoteBody({
   onEdit: () => void;
   onDeleted: () => void | Promise<void>;
 }) {
+  const { others } = useSession();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
@@ -121,6 +123,16 @@ function NoteBody({
       )}
       <h2 className="pr-8 text-xl font-semibold leading-tight tracking-tight">{n.title}</h2>
       <p className="mb-3.5 mt-1.5 text-[13px] text-muted">{meta}</p>
+      {n.owner && (
+        <p className="-mt-1.5 mb-3.5 text-[13px] text-ok" data-testid="shared-by">
+          Shared with you by {n.owner_name ?? n.owner}. You can read it, only they can change it.
+        </p>
+      )}
+      {!n.owner && n.shared_with.length > 0 && (
+        <p className="-mt-1.5 mb-3.5 text-[13px] text-muted">
+          Shared with {n.shared_with.map((id) => others.find((a) => a.id === id)?.name ?? id).join(", ")}.
+        </p>
+      )}
       <p className="whitespace-pre-wrap text-[16px] leading-[1.6] [overflow-wrap:anywhere]">{n.text}</p>
       {n.attribute && (
         <p className="mt-3 text-[13px] text-muted">
@@ -167,7 +179,9 @@ function NoteBody({
       </p>
 
       <div className="mt-3 border-t border-line pt-3">
-        {confirming ? (
+        {n.owner ? (
+          <p className="text-[13px] text-muted">Read-only: this note belongs to {n.owner_name ?? n.owner}.</p>
+        ) : confirming ? (
           <div role="alertdialog" aria-label="Delete this note?">
             <p className="text-[13px] text-muted">
               Delete this note? Its links disappear. The file is kept in the trash folder of the vault.
