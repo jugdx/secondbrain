@@ -1,0 +1,26 @@
+@import "@brain/ui/theme.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply overflow-hidden bg-ink font-ui text-[15px] leading-[1.45] text-text antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-text) / 0.85);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}

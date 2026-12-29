@@ -1,0 +1,37 @@
+{"id": "Q01", "kind": "list", "question": "Quels cadeaux j'ai faits en 2026 ?", "expected": ["C01", "C02", "C03", "C04", "C05"], "tolerated": [], "must_not": []}
+{"id": "Q02", "kind": "list", "question": "Tout ce que j'ai offert à papa", "expected": ["C02", "C06"], "tolerated": ["C11", "C12"], "must_not": []}
+{"id": "Q03", "kind": "list", "question": "Quelles idées de cadeaux j'ai notées pour mon frère ?", "expected": ["C08", "C10"], "tolerated": ["C01", "C12"], "must_not": []}
+{"id": "Q04", "kind": "list", "question": "Qu'est-ce que je dois vérifier ?", "expected": ["I01", "M05", "A03", "D09"], "tolerated": ["V08"], "must_not": []}
+{"id": "Q05", "kind": "list", "question": "Quelles décisions sont encore en suspens sur le vélo cargo et la voiture ?", "expected": ["V01", "V02", "V05"], "tolerated": ["A04", "V03", "V04"], "must_not": []}
+{"id": "Q06", "kind": "list", "question": "Quelles idées de voyage ai-je en réserve ?", "expected": ["Y01", "Y04", "Y05"], "tolerated": [], "must_not": []}
+{"id": "Q07", "kind": "list", "question": "Quels sujets d'équipe sont encore ouverts ?", "expected": ["K04", "K05"], "tolerated": [], "must_not": []}
+{"id": "Q08", "kind": "value", "question": "Quelle taille de jean je prends chez Uniqlo ?", "expected": ["T04"], "tolerated": [], "must_not": []}
+{"id": "Q09", "kind": "value", "question": "Quelle est ma pointure en sneakers ?", "expected": ["T02"], "tolerated": [], "must_not": []}
+{"id": "Q10", "kind": "value", "question": "Quand ai-je passé mon permis bateau ?", "expected": ["V08"], "tolerated": [], "must_not": []}
+{"id": "Q11", "kind": "value", "question": "Depuis quand ai-je mon permis voiture ?", "expected": ["V07"], "tolerated": [], "must_not": []}
+{"id": "Q12", "kind": "value", "question": "Quelle carte SD j'ai dans mon tiroir ?", "expected": ["I01"], "tolerated": [], "must_not": []}
+{"id": "Q13", "kind": "value", "question": "À combien le garagiste me rachète le Scénic ?", "expected": ["V05"], "tolerated": [], "must_not": []}
+{"id": "Q14", "kind": "value", "question": "Quand est le rendez-vous avec le syndic pour le double vitrage ?", "expected": ["M06"], "tolerated": [], "must_not": []}
+{"id": "Q15", "kind": "value", "question": "Combien coûte le gîte à Annecy ?", "expected": ["Y02"], "tolerated": [], "must_not": []}
+{"id": "Q16", "kind": "value", "question": "Quelle taille de chemise ?", "expected": ["T03"], "tolerated": [], "must_not": []}
+{"id": "Q17", "kind": "timeline", "question": "Où en est mon projet de changer de voiture ?", "expected": ["V01", "V02", "V03", "V04", "V05"], "tolerated": ["A04", "V06", "A05"], "must_not": []}
+{"id": "Q18", "kind": "timeline", "question": "Où en est ma promotion ?", "expected": ["K01", "K02", "K07", "K08", "K09"], "tolerated": ["K03", "K04", "K05", "K06"], "must_not": []}
+{"id": "Q19", "kind": "timeline", "question": "Que s'est-il passé avec les ouvertures du dimanche ?", "expected": ["K04", "K05", "K06"], "tolerated": [], "must_not": []}
+{"id": "Q20", "kind": "timeline", "question": "Historique du bruit dans la maison", "expected": ["M04", "M05", "M06"], "tolerated": [], "must_not": []}
+{"id": "Q21", "kind": "timeline", "question": "Où j'en suis avec le meuble de l'entrée ?", "expected": ["M02", "M03"], "tolerated": [], "must_not": []}
+{"id": "Q22", "kind": "associative", "question": "Pourquoi mon fils dort mal en ce moment ?", "expected": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"], "tolerated": ["C04", "C07", "H01", "H02", "H06", "A03"], "must_not": ["S11", "S12"]}
+{"id": "Q23", "kind": "associative", "question": "Qu'est-ce qui aide mon grand à bien dormir ?", "expected": ["S06", "S10"], "tolerated": ["S01", "S02", "S03", "S04", "S05", "S07", "S08", "S09", "C04", "C07", "H01", "H02", "H06", "A03"], "must_not": ["S11", "S12"]}
+{"id": "Q24", "kind": "associative", "question": "Ma fille dort-elle mieux en ce moment ?", "expected": ["S11", "S12"], "tolerated": ["M04", "M06", "H05"], "must_not": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10"]}
+{"id": "Q25", "kind": "associative", "question": "Est-ce que les écrans influencent le sommeil de Noé ?", "expected": ["S02", "S06", "S07", "S08"], "tolerated": ["S01", "S03", "S04", "S05", "S09", "S10", "C04", "C07", "H01", "H02", "H06", "A03"], "must_not": ["S11", "S12"]}
+{"id": "Q26", "kind": "associative", "question": "Que sait-on sur le nez bouché de Mina ?", "expected": ["S11"], "tolerated": ["S12", "M04", "M06", "H05"], "must_not": []}
+{"id": "Q27", "kind": "cross", "question": "Ai-je une carte SD que je pourrais mettre dans le Raspberry ?", "expected": ["I01", "I02"], "tolerated": ["I03", "I04"], "must_not": []}
+{"id": "Q28", "kind": "associative", "question": "Pourquoi le Raspberry est lent ?", "expected": ["I03"], "tolerated": ["I02", "I04"], "must_not": []}
+{"id": "Q29", "kind": "associative", "question": "Quel budget je dois prévoir d'ici la fin de l'année ?", "expected": ["A04", "V01", "V05"], "tolerated": ["Y02", "A01", "C04", "C05", "V02"], "must_not": []}
+{"id": "Q30", "kind": "associative", "question": "Qu'est-ce qui met Inès en valeur ?", "expected": ["K03"], "tolerated": ["V04"], "must_not": []}
+{"id": "Q31", "kind": "list", "question": "Qu'est-ce qui me préoccupe en ce moment ?", "expected": ["S08", "S09", "V02", "K07", "K08", "H06", "A04"], "tolerated": [], "must_not": []}
+{"id": "Q32", "kind": "list", "question": "Qu'est-ce qui m'a rendu fier cette année ?", "expected": ["K03", "K06", "K09", "M03", "D05"], "tolerated": [], "must_not": []}
+{"id": "Q33", "kind": "list", "question": "Tout ce que j'ai noté sur mon mari", "expected": ["Y01", "Y04", "D12"], "tolerated": [], "must_not": []}
+{"id": "Q34", "kind": "list", "question": "Qu'est-ce que j'ai noté sur la santé de Noé ?", "expected": ["H01", "H02", "H06", "A03"], "tolerated": [], "must_not": []}
+{"id": "Q35", "kind": "empty", "question": "Quel est le numéro de sécu de ma fille ?", "expected": [], "tolerated": [], "must_not": []}
+{"id": "Q36", "kind": "empty", "question": "De quelle couleur est ma voiture ?", "expected": [], "tolerated": [], "must_not": []}
+{"id": "Q37", "kind": "list", "question": "Qu'est-ce qui me stresse au boulot ?", "expected": ["K04", "K07", "K08"], "tolerated": [], "must_not": []}

@@ -1,0 +1,35 @@
+/* Fonts (latin subset only, served by the app: no external request) */
+@import "@fontsource-variable/geist/wght.css";
+
+/*
+ * Design system tokens. Colours are RGB triplets (without rgb()) so that Tailwind can apply
+ * opacity to them (bg-deep/90) and so that the graph canvas can read them.
+ */
+:root {
+  /* surfaces and text */
+  --color-ink: 11 15 23;
+  --color-deep: 18 24 38;
+  --color-raise: 26 34 54;
+  --color-line: 42 53 80;
+  --color-text: 230 234 245;
+  --color-muted: 142 153 179;
+  --color-faint: 93 104 130;
+  /* states */
+  --color-danger: 255 142 142;
+  --color-ok: 143 224 166;
+  --color-warn: 227 198 90;
+  /* theme families (colour of the dots of the network) */
+  --color-fam-kids: 242 166 90;
+  --color-fam-health: 232 106 122;
+  --color-fam-leisure: 185 140 240;
+  --color-fam-travel: 95 193 232;
+  --color-fam-home: 127 208 139;
+  --color-fam-tech: 79 224 198;
+  --color-fam-work: 143 167 255;
+  --color-fam-money: 227 198 90;
+  --color-fam-clothing: 231 155 203;
+  --color-fam-other: 154 164 188;
+
+  --font-ui: "Geist Variable", system-ui, sans-serif;
+  --radius: 8px;
+}

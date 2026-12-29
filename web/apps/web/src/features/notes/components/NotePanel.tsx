@@ -1,0 +1,198 @@
+import { useState } from "react";
+import { isApiError, type RawNote } from "@brain/api";
+import { Button, Chip, IconButton, Panel, Spinner, tokenColor, useToast } from "@brain/ui";
+import { api } from "../../../core/api";
+import { PANEL_POSITION } from "../../../components/layout/panelClasses";
+import { dateLabel } from "../../../lib/format";
+import { CATEGORY, CONFIDENCE, FEELING, STATUS_META, themeLabel } from "../../../lib/labels";
+import { familyOfTheme, familyToken } from "../../graph/families";
+import { useBrain, type Topic } from "../../graph/model/BrainProvider";
+import { LinkGroups } from "../../graph/components/LinkGroups";
+import { useNote } from "../model/useNote";
+import { NoteEditor } from "./NoteEditor";
+
+interface NotePanelProps {
+  id: string;
+  onOpen: (id: string) => void;
+  onClose: () => void;
+}
+
+export function NotePanel({ id, onOpen, onClose }: NotePanelProps) {
+  const [version, setVersion] = useState(0);
+  const [editing, setEditing] = useState(false);
+  const state = useNote(id, version);
+  const { search, graph, topic, toggleTopic, reload } = useBrain();
+  const { toast } = useToast();
+
+  return (
+    <Panel key={id} className={PANEL_POSITION} aria-live="polite">
+      <IconButton label="Close" onClick={onClose} className="absolute right-2 top-2.5">
+        ×
+      </IconButton>
+      {state.status === "loading" && <p className="text-[13px] text-muted">Loading…</p>}
+      {state.status === "error" && <p className="text-[13px] text-danger">{state.message}</p>}
+      {state.status === "ready" && editing && (
+        <NoteEditor
+          note={state.note}
+          onCancel={() => setEditing(false)}
+          onSaved={async () => {
+            await reload();
+            setVersion((v) => v + 1);
+            setEditing(false);
+            toast("Note updated.", "success");
+          }}
+        />
+      )}
+      {state.status === "ready" && !editing && (
+        <NoteBody
+          note={state.note}
+          kindLabel={graph?.vocab.kinds.find((k) => k.id === state.note.kind)?.label}
+          onOpen={onOpen}
+          backToResults={search ? onClose : undefined}
+          topic={topic}
+          onTopic={toggleTopic}
+          onEdit={() => setEditing(true)}
+          onDeleted={async () => {
+            await reload();
+            onClose();
+            toast("Note deleted.", "success");
+          }}
+        />
+      )}
+    </Panel>
+  );
+}
+
+function NoteBody({
+  note: n,
+  kindLabel,
+  onOpen,
+  backToResults,
+  topic,
+  onTopic,
+  onEdit,
+  onDeleted,
+}: {
+  note: RawNote;
+  kindLabel: string | undefined;
+  onOpen: (id: string) => void;
+  backToResults: (() => void) | undefined;
+  topic: Topic | null;
+  onTopic: (t: Topic) => void;
+  onEdit: () => void;
+  onDeleted: () => void | Promise<void>;
+}) {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const remove = async () => {
+    setDeleting(true);
+    setDeleteError("");
+    try {
+      await api.notes.remove(n.id);
+      await onDeleted();
+    } catch (e) {
+      if (isApiError(e) && e.status === 401) return;
+      setDeleteError(e instanceof Error ? e.message : "Could not delete the note.");
+      setDeleting(false);
+    }
+  };
+  const picked = (kind: Topic["kind"], value: string) => topic?.kind === kind && topic.value === value;
+  const meta = [
+    dateLabel(n.event_date || n.written_on) + (n.date_uncertain ? " (uncertain date)" : ""),
+    kindLabel,
+    STATUS_META[n.status],
+    n.confidence !== "sure" ? CONFIDENCE[n.confidence] : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  return (
+    <>
+      {backToResults && (
+        <Button variant="quiet" size="sm" className="mb-3" onClick={backToResults}>
+          Back to results
+        </Button>
+      )}
+      <h2 className="pr-8 text-xl font-semibold leading-tight tracking-tight">{n.title}</h2>
+      <p className="mb-3.5 mt-1.5 text-[13px] text-muted">{meta}</p>
+      <p className="whitespace-pre-wrap text-[16px] leading-[1.6] [overflow-wrap:anywhere]">{n.text}</p>
+      {n.attribute && (
+        <p className="mt-3 text-[13px] text-muted">
+          {n.attribute}: {n.value}
+        </p>
+      )}
+
+      <h3 className="mb-2 mt-[22px] text-[13px] font-semibold text-muted">Themes and people</h3>
+      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+        {n.themes.map((t) => (
+          <li key={t}>
+            <Chip
+              dot={tokenColor(familyToken(familyOfTheme(t)))}
+              selected={picked("theme", t)}
+              onToggle={() => onTopic({ kind: "theme", value: t })}
+              title="Highlight the notes with this theme"
+            >
+              {themeLabel(t)}
+            </Chip>
+          </li>
+        ))}
+        {n.entities.map((e) => (
+          <li key={e.name}>
+            <Chip
+              selected={picked("entity", e.name)}
+              onToggle={() => onTopic({ kind: "entity", value: e.name })}
+              title={`Highlight the notes that mention ${e.name} (${CATEGORY[e.category] ?? e.category})`}
+            >
+              {e.name}
+            </Chip>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mb-1 mt-[22px] text-[13px] font-semibold text-muted">
+        {n.neighbors.length
+          ? `Linked to ${n.neighbors.length} note${n.neighbors.length > 1 ? "s" : ""}`
+          : "No link yet"}
+      </h3>
+      <LinkGroups links={n.neighbors} onOpen={onOpen} />
+
+      <p className="mt-[18px] text-[13px] text-muted">
+        Written on {dateLabel(n.written_on)} · tone: {FEELING[n.feeling.label] ?? n.feeling.label}
+      </p>
+
+      <div className="mt-3 border-t border-line pt-3">
+        {confirming ? (
+          <div role="alertdialog" aria-label="Delete this note?">
+            <p className="text-[13px] text-muted">
+              Delete this note? Its links disappear. The file is kept in the trash folder of the vault.
+            </p>
+            {deleteError && (
+              <p role="alert" className="mt-2 text-danger">
+                {deleteError}
+              </p>
+            )}
+            <div className="mt-2 flex gap-2">
+              <Button variant="danger" size="sm" onClick={() => void remove()} disabled={deleting}>
+                {deleting && <Spinner />}
+                Delete the note
+              </Button>
+              <Button variant="quiet" size="sm" onClick={() => setConfirming(false)} disabled={deleting}>
+                Keep it
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex gap-2">
+            <Button variant="quiet" size="sm" onClick={onEdit}>
+              Edit
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => setConfirming(true)}>
+              Delete
+            </Button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

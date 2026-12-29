@@ -1,0 +1,16 @@
+node_modules
+.pnp
+.pnp.js
+.env
+.env.local
+.env.*.local
+!.env.example
+coverage
+.turbo
+build
+dist
+dev-dist
+*.tar
+*.pem
+.DS_Store
+npm-debug.log*

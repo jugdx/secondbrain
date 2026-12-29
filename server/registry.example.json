@@ -1,0 +1,15 @@
+{
+  "Name of someone close": {
+    "category": "person",
+    "aliases": [
+      "nickname",
+      "my daughter"
+    ]
+  },
+  "Name of a tracked object": {
+    "category": "object",
+    "aliases": [
+      "another way to call it"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "children",
+    "help": "les enfants, leur quotidien, leur développement"
+  },
+  {
+    "id": "sleep",
+    "help": "nuits, endormissement, réveils, cauchemars"
+  },
+  {
+    "id": "screens",
+    "help": "télé, dessins animés, tablette, jeux vidéo"
+  },
+  {
+    "id": "health",
+    "help": "santé, médecin, kiné, vaccins, forme physique"
+  },
+  {
+    "id": "family",
+    "help": "famille proche et élargie, couple, fêtes de famille"
+  },
+  {
+    "id": "gifts",
+    "help": "cadeaux offerts, reçus ou à offrir, idées de cadeaux"
+  },
+  {
+    "id": "vehicles",
+    "help": "voiture, vélo, moto, bateau, permis, garage, achat ou vente de véhicule"
+  },
+  {
+    "id": "finances",
+    "help": "budget, prix, dépenses, assurances, épargne"
+  },
+  {
+    "id": "home",
+    "help": "la maison, son entretien, ses problèmes"
+  },
+  {
+    "id": "renovation",
+    "help": "bricolage, travaux, installation, réparation"
+  },
+  {
+    "id": "computing",
+    "help": "ordinateurs, composants, logiciels"
+  },
+  {
+    "id": "homelab",
+    "help": "le serveur maison, le Raspberry Pi, les modèles d'IA locaux"
+  },
+  {
+    "id": "clothing",
+    "help": "vêtements, tailles, pointures, marques"
+  },
+  {
+    "id": "career",
+    "help": "carrière, niveau, review, promotion, entretiens"
+  },
+  {
+    "id": "team",
+    "help": "gestion d'équipe, collègues, organisation du travail"
+  },
+  {
+    "id": "leisure",
+    "help": "sorties, concerts, films, passe-temps"
+  },
+  {
+    "id": "travel",
+    "help": "vacances, week-ends, destinations"
+  },
+  {
+    "id": "admin",
+    "help": "papiers, impôts, contrats, démarches"
+  },
+  {
+    "id": "cooking",
+    "help": "recettes, courses, alimentation"
+  },
+  {
+    "id": "garden",
+    "help": "jardin, plantes, potager"
+  },
+  {
+    "id": "reading",
+    "help": "livres lus ou à lire"
+  },
+  {
+    "id": "sport",
+    "help": "sport, course, entraînement"
+  },
+  {
+    "id": "neighborhood",
+    "help": "voisins, quartier, vie locale"
+  },
+  {
+    "id": "ideas",
+    "help": "idées à garder, projets en germe, notes pour soi"
+  }
+]

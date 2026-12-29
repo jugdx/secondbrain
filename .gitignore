@@ -1,0 +1,25 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+deploy/deploy.env
+
+# build output and caches
+node_modules/
+dist/
+dev-dist/
+.turbo/
+coverage/
+__pycache__/
+*.pyc
+*.tar
+*.zip
+.DS_Store
+
+# generated locally
+server/results/
+server/demo_vault/
+vault/
+e2e/shots/
+.embeddings.json
+trash/

@@ -1,0 +1,22 @@
+{
+  "name": "secondbrain-web",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:mock": "pnpm --filter @brain/web run dev:mock",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,css,md}\"",
+    "check-types": "turbo run check-types"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "turbo": "^2.10.9",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

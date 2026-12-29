@@ -1,0 +1,10047 @@
+{
+ "label": "personal",
+ "nodes": [
+  {
+   "id": "A01",
+   "title": "Renégocié le forfait internet : 29 € par",
+   "written_on": "2026-01-12",
+   "date": "2026-01-12",
+   "kind": "event",
+   "themes": [
+    "finances",
+    "admin",
+    "home"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 2,
+   "tone": "joyful"
+  },
+  {
+   "id": "A02",
+   "title": "Déclaration d'impôts faite en ligne, rien d'étonnant.",
+   "written_on": "2026-04-22",
+   "date": "2026-04-22",
+   "kind": "event",
+   "themes": [
+    "admin",
+    "finances"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "neutral"
+  },
+  {
+   "id": "A03",
+   "title": "Je ne sais plus si la mutuelle rembourse",
+   "written_on": "2026-09-30",
+   "date": "2026-09-30",
+   "kind": "to_verify",
+   "themes": [
+    "admin",
+    "health"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 15,
+   "tone": "undecided"
+  },
+  {
+   "id": "A04",
+   "title": "Faire le point sur le budget de fin",
+   "written_on": "2026-11-27",
+   "date": "2026-11-27",
+   "kind": "project",
+   "themes": [
+    "finances"
+   ],
+   "entities": [
+    "Vélo cargo",
+    "Renault Scénic"
+   ],
+   "status": "open",
+   "degree": 6,
+   "tone": "worried"
+  },
+  {
+   "id": "A05",
+   "title": "Le contrat d'assurance auto du Scénic est dans",
+   "written_on": "2026-02-26",
+   "date": "2026-02-26",
+   "kind": "fact",
+   "themes": [
+    "admin",
+    "vehicles"
+   ],
+   "entities": [
+    "Renault Scénic"
+   ],
+   "status": "not_applicable",
+   "degree": 7,
+   "tone": "neutral"
+  },
+  {
+   "id": "C01",
+   "title": "Anniv de mon frère aujourd'hui : je lui",
+   "written_on": "2026-03-14",
+   "date": "2026-03-14",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "family"
+   ],
+   "entities": [
+    "Théo",
+    "JBL"
+   ],
+   "status": "not_applicable",
+   "degree": 8,
+   "tone": "joyful"
+  },
+  {
+   "id": "C02",
+   "title": "Anniversaire de papa : une écharpe en laine",
+   "written_on": "2026-05-31",
+   "date": "2026-05-31",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "family"
+   ],
+   "entities": [
+    "papa"
+   ],
+   "status": "not_applicable",
+   "degree": 5,
+   "tone": "joyful"
+  },
+  {
+   "id": "C03",
+   "title": "Pour l'anniversaire de Clémence j'ai pris un coffret",
+   "written_on": "2026-08-09",
+   "date": "2026-08-09",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "family"
+   ],
+   "entities": [
+    "Clémence",
+    "Lyon"
+   ],
+   "status": "not_applicable",
+   "degree": 6,
+   "tone": "joyful"
+  },
+  {
+   "id": "C04",
+   "title": "Noël : un circuit de train en bois",
+   "written_on": "2026-12-24",
+   "date": "2026-12-24",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "not_applicable",
+   "degree": 15,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "C05",
+   "title": "Un coffret de chocolats pour ma belle-mère pour",
+   "written_on": "2026-12-23",
+   "date": "2026-12-23",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "family"
+   ],
+   "entities": [
+    "Odile"
+   ],
+   "status": "not_applicable",
+   "degree": 4,
+   "tone": "neutral"
+  },
+  {
+   "id": "C06",
+   "title": "Retour sur Noël dernier : j'avais offert un",
+   "written_on": "2026-01-05",
+   "date": "2025-12-25",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "family"
+   ],
+   "entities": [
+    "papa"
+   ],
+   "status": "not_applicable",
+   "degree": 5,
+   "tone": "frustrated"
+  },
+  {
+   "id": "C07",
+   "title": "Noël 2025 : on avait offert un puzzle",
+   "written_on": "2026-02-02",
+   "date": "2025-12",
+   "kind": "event",
+   "themes": [
+    "gifts",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "not_applicable",
+   "degree": 15,
+   "tone": "joyful"
+  },
+  {
+   "id": "C08",
+   "title": "Idée cadeau pour mon frère : il parle",
+   "written_on": "2026-04-10",
+   "date": "2026-04-10",
+   "kind": "idea",
+   "themes": [
+    "gifts",
+    "ideas"
+   ],
+   "entities": [
+    "Théo"
+   ],
+   "status": "open",
+   "degree": 6,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "C09",
+   "title": "Clémence cherche une théière, à garder en tête",
+   "written_on": "2026-06-22",
+   "date": "2026-06-22",
+   "kind": "idea",
+   "themes": [
+    "gifts",
+    "ideas"
+   ],
+   "entities": [
+    "Clémence"
+   ],
+   "status": "open",
+   "degree": 5,
+   "tone": "neutral"
+  },
+  {
+   "id": "C10",
+   "title": "Théo a dit qu'il aimerait un jeu de",
+   "written_on": "2026-09-03",
+   "date": "2026-09-03",
+   "kind": "idea",
+   "themes": [
+    "gifts",
+    "ideas"
+   ],
+   "entities": [
+    "Théo",
+    "Dixit"
+   ],
+   "status": "open",
+   "degree": 6,
+   "tone": "neutral"
+  },
+  {
+   "id": "C11",
+   "title": "Papa a admiré une veste de pluie au",
+   "written_on": "2026-10-18",
+   "date": "2026-10-18",
+   "kind": "idea",
+   "themes": [
+    "gifts",
+    "ideas"
+   ],
+   "entities": [
+    "papa"
+   ],
+   "status": "open",
+   "degree": 6,
+   "tone": "neutral"
+  },
+  {
+   "id": "C12",
+   "title": "Je ne suis pas douée pour trouver des",
+   "written_on": "2026-04-11",
+   "date": "2026-04-11",
+   "kind": "rule",
+   "themes": [
+    "gifts",
+    "ideas"
+   ],
+   "entities": [
+    "Théo",
+    "Clémence"
+   ],
+   "status": "not_applicable",
+   "degree": 7,
+   "tone": "frustrated"
+  },
+  {
+   "id": "D01",
+   "title": "Gratin de courgettes testé ce soir, à refaire",
+   "written_on": "2026-07-14",
+   "date": "2026-07-14",
+   "kind": "event",
+   "themes": [
+    "cooking"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "joyful"
+  },
+  {
+   "id": "D02",
+   "title": "Idée de jeu : des cartes pour apprendre",
+   "written_on": "2026-05-20",
+   "date": "2026-05-20",
+   "kind": "idea",
+   "themes": [
+    "ideas"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 0,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "D03",
+   "title": "Lu Sapiens, l'idée des récits partagés m'a parlé.",
+   "written_on": "2026-06-10",
+   "date": "2026-06-10",
+   "kind": "observation",
+   "themes": [
+    "reading",
+    "ideas"
+   ],
+   "entities": [
+    "Sapiens"
+   ],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "serene"
+  },
+  {
+   "id": "D04",
+   "title": "Semé des tomates cerises sur le rebord, douze",
+   "written_on": "2026-03-22",
+   "date": "2026-03-22",
+   "kind": "event",
+   "themes": [
+    "garden"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "joyful"
+  },
+  {
+   "id": "D05",
+   "title": "Reprise de la course à pied, 5 km",
+   "written_on": "2026-09-19",
+   "date": "2026-09-19",
+   "kind": "event",
+   "themes": [
+    "sport",
+    "health"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "proud"
+  },
+  {
+   "id": "D06",
+   "title": "Toujours prendre le lait chez Biocoop, celui du",
+   "written_on": "2026-02-03",
+   "date": "2026-02-03",
+   "kind": "rule",
+   "themes": [
+    "cooking"
+   ],
+   "entities": [
+    "Biocoop"
+   ],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "neutral"
+  },
+  {
+   "id": "D07",
+   "title": "Le voisin du 12 laisse aboyer ses chiens",
+   "written_on": "2026-06-18",
+   "date": "2026-06-18",
+   "kind": "observation",
+   "themes": [
+    "neighborhood"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 0,
+   "tone": "annoyed"
+  },
+  {
+   "id": "D08",
+   "title": "Faire un album photo annuel pour les grands-parents.",
+   "written_on": "2026-10-30",
+   "date": "2026-10-30",
+   "kind": "idea",
+   "themes": [
+    "ideas",
+    "family"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 0,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "D09",
+   "title": "Je crois que Les Choristes est sorti en",
+   "written_on": "2026-08-30",
+   "date": "2026-08-30",
+   "kind": "to_verify",
+   "themes": [
+    "leisure"
+   ],
+   "entities": [
+    "Les Choristes"
+   ],
+   "status": "open",
+   "degree": 0,
+   "tone": "undecided"
+  },
+  {
+   "id": "D10",
+   "title": "Fête des voisins hier soir, j'ai apporté une",
+   "written_on": "2026-06-06",
+   "date": "2026-06-05",
+   "kind": "event",
+   "themes": [
+    "neighborhood"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "joyful"
+  },
+  {
+   "id": "D11",
+   "title": "La carte d'identité expire en mai 2029, ne",
+   "written_on": "2026-03-09",
+   "date": "2026-03-09",
+   "kind": "fact",
+   "themes": [
+    "admin"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "worried"
+  },
+  {
+   "id": "D12",
+   "title": "Mon mari est fatigué en ce moment, il",
+   "written_on": "2026-11-10",
+   "date": "2026-11-10",
+   "kind": "observation",
+   "themes": [
+    "family",
+    "health"
+   ],
+   "entities": [
+    "Hugo"
+   ],
+   "status": "open",
+   "degree": 2,
+   "tone": "worried"
+  },
+  {
+   "id": "H01",
+   "title": "Visite des 5 ans chez le pédiatre pour",
+   "written_on": "2026-09-08",
+   "date": "2026-09-08",
+   "kind": "event",
+   "themes": [
+    "health",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "not_applicable",
+   "degree": 17,
+   "tone": "serene"
+  },
+  {
+   "id": "H02",
+   "title": "Rappel de vaccin DTP pour Noé à prévoir",
+   "written_on": "2026-09-08",
+   "date": "2026-09-08",
+   "kind": "project",
+   "themes": [
+    "health",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "neutral"
+  },
+  {
+   "id": "H03",
+   "title": "Kiné : une séance pour mon dos, rendez-vous",
+   "written_on": "2026-11-05",
+   "date": "2026-11-05",
+   "kind": "event",
+   "themes": [
+    "health"
+   ],
+   "entities": [],
+   "status": "in_progress",
+   "degree": 0,
+   "tone": "annoyed"
+  },
+  {
+   "id": "H04",
+   "title": "Séance de kiné faite, le dos va déjà",
+   "written_on": "2026-12-03",
+   "date": "2026-12-03",
+   "kind": "event",
+   "themes": [
+    "health"
+   ],
+   "entities": [],
+   "status": "resolved",
+   "degree": 0,
+   "tone": "neutral"
+  },
+  {
+   "id": "H05",
+   "title": "Mina a eu une poussée de fièvre à",
+   "written_on": "2026-10-02",
+   "date": "2026-10-01",
+   "kind": "observation",
+   "themes": [
+    "health",
+    "children"
+   ],
+   "entities": [
+    "Mina"
+   ],
+   "status": "resolved",
+   "degree": 7,
+   "tone": "worried"
+  },
+  {
+   "id": "H06",
+   "title": "Noé tousse depuis quelques jours, pas de fièvre,",
+   "written_on": "2026-12-17",
+   "date": "2026-12-17",
+   "kind": "observation",
+   "themes": [
+    "health",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "worried"
+  },
+  {
+   "id": "I01",
+   "title": "Je crois avoir une carte SD de 128",
+   "written_on": "2026-11-02",
+   "date": "2026-11-02",
+   "kind": "to_verify",
+   "themes": [
+    "computing"
+   ],
+   "entities": [
+    "carte SD de 128 Go",
+    "carte SD de 64 Go"
+   ],
+   "status": "open",
+   "degree": 0,
+   "tone": "undecided"
+  },
+  {
+   "id": "I02",
+   "title": "Idée : brancher un écran sur le Raspberry",
+   "written_on": "2026-11-20",
+   "date": "2026-11-20",
+   "kind": "idea",
+   "themes": [
+    "homelab",
+    "computing"
+   ],
+   "entities": [
+    "Raspberry"
+   ],
+   "status": "open",
+   "degree": 2,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "I03",
+   "title": "Le Raspberry rame quand la musique et le",
+   "written_on": "2026-12-05",
+   "date": "2026-12-05",
+   "kind": "observation",
+   "themes": [
+    "homelab",
+    "computing"
+   ],
+   "entities": [
+    "Raspberry"
+   ],
+   "status": "open",
+   "degree": 2,
+   "tone": "annoyed"
+  },
+  {
+   "id": "I04",
+   "title": "Carte SD du Raspberry remplacée par une neuve",
+   "written_on": "2026-12-08",
+   "date": "2026-12-08",
+   "kind": "event",
+   "themes": [
+    "homelab",
+    "computing"
+   ],
+   "entities": [
+    "Raspberry"
+   ],
+   "status": "not_applicable",
+   "degree": 2,
+   "tone": "joyful"
+  },
+  {
+   "id": "K01",
+   "title": "Mon objectif : obtenir la promotion de directrice",
+   "written_on": "2026-09-14",
+   "date": "2026-12",
+   "kind": "goal",
+   "themes": [
+    "career"
+   ],
+   "entities": [],
+   "status": "in_progress",
+   "degree": 0,
+   "tone": "ambitious"
+  },
+  {
+   "id": "K02",
+   "title": "One-to-one avec Lucas : il est favorable à",
+   "written_on": "2026-10-05",
+   "date": "2026-10-05",
+   "kind": "event",
+   "themes": [
+    "career"
+   ],
+   "entities": [
+    "Lucas"
+   ],
+   "status": "not_applicable",
+   "degree": 3,
+   "tone": "serene"
+  },
+  {
+   "id": "K03",
+   "title": "Inès a repris seule le rayon jardin cette",
+   "written_on": "2026-10-20",
+   "date": "2026-10-19",
+   "kind": "observation",
+   "themes": [
+    "career",
+    "team"
+   ],
+   "entities": [
+    "Inès"
+   ],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "proud"
+  },
+  {
+   "id": "K04",
+   "title": "Pain point d'équipe : les ouvertures du dimanche",
+   "written_on": "2026-11-03",
+   "date": "2026-11-03",
+   "kind": "observation",
+   "themes": [
+    "team"
+   ],
+   "entities": [
+    "Karim"
+   ],
+   "status": "open",
+   "degree": 0,
+   "tone": "frustrated"
+  },
+  {
+   "id": "K05",
+   "title": "Plan pour les ouvertures du dimanche : rotation",
+   "written_on": "2026-11-17",
+   "date": "2026-11-17",
+   "kind": "project",
+   "themes": [
+    "team"
+   ],
+   "entities": [
+    "Lucas"
+   ],
+   "status": "in_progress",
+   "degree": 3,
+   "tone": "ambitious"
+  },
+  {
+   "id": "K06",
+   "title": "Plan des ouvertures du dimanche présenté à Lucas",
+   "written_on": "2026-11-24",
+   "date": "2026-11-23",
+   "kind": "event",
+   "themes": [
+    "team"
+   ],
+   "entities": [
+    "Lucas"
+   ],
+   "status": "resolved",
+   "degree": 3,
+   "tone": "proud"
+  },
+  {
+   "id": "K07",
+   "title": "Mon dossier de promotion passe devant le jury",
+   "written_on": "2026-12-04",
+   "date": "2026-12-15",
+   "kind": "event",
+   "themes": [
+    "career"
+   ],
+   "entities": [],
+   "status": "in_progress",
+   "degree": 1,
+   "tone": "anxious"
+  },
+  {
+   "id": "K08",
+   "title": "Jury passé hier, résultat attendu avant Noël.",
+   "written_on": "2026-12-16",
+   "date": "2026-12-15",
+   "kind": "event",
+   "themes": [
+    "career"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 1,
+   "tone": "worried"
+  },
+  {
+   "id": "K09",
+   "title": "Promotion validée ! Lucas me l'a annoncé ce",
+   "written_on": "2026-12-22",
+   "date": "2026-12-22",
+   "kind": "event",
+   "themes": [
+    "career"
+   ],
+   "entities": [
+    "Lucas"
+   ],
+   "status": "resolved",
+   "degree": 3,
+   "tone": "proud"
+  },
+  {
+   "id": "M01",
+   "title": "L'appartement a été acheté en mars 2021 et",
+   "written_on": "2026-02-10",
+   "date": "2021-03",
+   "kind": "fact",
+   "themes": [
+    "home"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "neutral"
+  },
+  {
+   "id": "M02",
+   "title": "Je veux monter un meuble à chaussures dans",
+   "written_on": "2026-04-04",
+   "date": "2026-04-04",
+   "kind": "project",
+   "themes": [
+    "home",
+    "renovation"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 2,
+   "tone": "neutral"
+  },
+  {
+   "id": "M03",
+   "title": "Meuble à chaussures de l'entrée monté, six heures",
+   "written_on": "2026-04-18",
+   "date": "2026-04-18",
+   "kind": "event",
+   "themes": [
+    "renovation",
+    "home"
+   ],
+   "entities": [],
+   "status": "resolved",
+   "degree": 2,
+   "tone": "proud"
+  },
+  {
+   "id": "M04",
+   "title": "Le tram fait du bruit dans la chambre",
+   "written_on": "2026-10-25",
+   "date": "2026-10-24",
+   "kind": "observation",
+   "themes": [
+    "home",
+    "children"
+   ],
+   "entities": [
+    "Mina"
+   ],
+   "status": "open",
+   "degree": 4,
+   "tone": "worried"
+  },
+  {
+   "id": "M05",
+   "title": "Je crois que le syndic prend en charge",
+   "written_on": "2026-12-07",
+   "date": "2026-12-07",
+   "kind": "to_verify",
+   "themes": [
+    "home",
+    "admin"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 2,
+   "tone": "undecided"
+  },
+  {
+   "id": "M06",
+   "title": "Appelé hier le syndic pour le bruit côté",
+   "written_on": "2026-12-09",
+   "date": "2026-12-08",
+   "kind": "event",
+   "themes": [
+    "home",
+    "renovation"
+   ],
+   "entities": [
+    "Mina"
+   ],
+   "status": "in_progress",
+   "degree": 7,
+   "tone": "serene"
+  },
+  {
+   "id": "S01",
+   "title": "Nuit pourrie hier, mon fils s'est réveillé 3",
+   "written_on": "2026-11-12",
+   "date": "2026-11-11",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "worried"
+  },
+  {
+   "id": "S02",
+   "title": "Mardi soir Noé a joué à un jeu",
+   "written_on": "2026-11-19",
+   "date": "2026-11-17",
+   "kind": "observation",
+   "themes": [
+    "screens",
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "anxious"
+  },
+  {
+   "id": "S03",
+   "title": "Cauchemar cette nuit : Noé a hurlé vers",
+   "written_on": "2026-11-21",
+   "date": "2026-11-21",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "anxious"
+  },
+  {
+   "id": "S04",
+   "title": "On a changé la veilleuse de Noé pour",
+   "written_on": "2026-11-24",
+   "date": "2026-11-24",
+   "kind": "project",
+   "themes": [
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "in_progress",
+   "degree": 17,
+   "tone": "serene"
+  },
+  {
+   "id": "S05",
+   "title": "Couché à 22h30 hier après l'anniversaire de son",
+   "written_on": "2026-12-02",
+   "date": "2026-12-01",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "children",
+    "family"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "not_applicable",
+   "degree": 17,
+   "tone": "tired"
+  },
+  {
+   "id": "S06",
+   "title": "Troisième nuit calme d'affilée pour Noé ! Depuis",
+   "written_on": "2026-12-09",
+   "date": "2026-12-09",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "screens",
+    "children"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "not_applicable",
+   "degree": 17,
+   "tone": "joyful"
+  },
+  {
+   "id": "S07",
+   "title": "Lundi soir Noé a joué à Capitaine Corail",
+   "written_on": "2026-12-16",
+   "date": "2026-12-14",
+   "kind": "observation",
+   "themes": [
+    "screens",
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Noé",
+    "Capitaine Corail"
+   ],
+   "status": "not_applicable",
+   "degree": 17,
+   "tone": "annoyed"
+  },
+  {
+   "id": "S08",
+   "title": "Ce soir Noé a joué à Corail et",
+   "written_on": "2026-12-24",
+   "date": "2026-12-24",
+   "kind": "observation",
+   "themes": [
+    "screens",
+    "children",
+    "sleep"
+   ],
+   "entities": [
+    "Noé",
+    "Corail et le trésor"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "worried"
+  },
+  {
+   "id": "S09",
+   "title": "Nuit de Noël difficile : mon fils s'est",
+   "written_on": "2026-12-25",
+   "date": "2026-12-25",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "children",
+    "screens"
+   ],
+   "entities": [
+    "Noé"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "anxious"
+  },
+  {
+   "id": "S10",
+   "title": "Noé a adoré le lac, il a dormi",
+   "written_on": "2026-08-12",
+   "date": "2026-08-11",
+   "kind": "observation",
+   "themes": [
+    "travel",
+    "children",
+    "sleep"
+   ],
+   "entities": [
+    "Noé",
+    "Annecy"
+   ],
+   "status": "not_applicable",
+   "degree": 18,
+   "tone": "joyful"
+  },
+  {
+   "id": "S11",
+   "title": "Mina se réveille toutes les 2h, elle a",
+   "written_on": "2026-11-30",
+   "date": "2026-11-29",
+   "kind": "observation",
+   "themes": [
+    "health",
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Mina"
+   ],
+   "status": "open",
+   "degree": 17,
+   "tone": "tired"
+  },
+  {
+   "id": "S12",
+   "title": "Mina a enfin fait une nuit de 7h",
+   "written_on": "2026-12-13",
+   "date": "2026-12-12",
+   "kind": "observation",
+   "themes": [
+    "sleep",
+    "children"
+   ],
+   "entities": [
+    "Mina"
+   ],
+   "status": "not_applicable",
+   "degree": 14,
+   "tone": "joyful"
+  },
+  {
+   "id": "T01",
+   "title": "Chez Uniqlo je prends du 38 en L30",
+   "written_on": "2026-01-15",
+   "date": "2026-01-15",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [
+    "Uniqlo"
+   ],
+   "status": "not_applicable",
+   "degree": 2,
+   "tone": "neutral"
+  },
+  {
+   "id": "T02",
+   "title": "Baskets : du 39 en sneakers.",
+   "written_on": "2026-01-15",
+   "date": "2026-01-15",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "neutral"
+  },
+  {
+   "id": "T03",
+   "title": "Chemise : S chez Zara, M si c'est",
+   "written_on": "2026-03-02",
+   "date": "2026-03-02",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [
+    "Zara"
+   ],
+   "status": "not_applicable",
+   "degree": 0,
+   "tone": "neutral"
+  },
+  {
+   "id": "T04",
+   "title": "Mise à jour : je prends plutôt du",
+   "written_on": "2026-10-12",
+   "date": "2026-10-12",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [
+    "Uniqlo"
+   ],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "annoyed"
+  },
+  {
+   "id": "T05",
+   "title": "Ceinture : 78 cm.",
+   "written_on": "2026-11-08",
+   "date": "2026-11-08",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "neutral"
+  },
+  {
+   "id": "T06",
+   "title": "Manteau : M chez Decathlon, mais L pour",
+   "written_on": "2026-11-08",
+   "date": "2026-11-08",
+   "kind": "measurement",
+   "themes": [
+    "clothing"
+   ],
+   "entities": [
+    "Decathlon"
+   ],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "neutral"
+  },
+  {
+   "id": "V01",
+   "title": "Le Scénic est au garage pour la révision.",
+   "written_on": "2026-12-10",
+   "date": "2026-12-10",
+   "kind": "project",
+   "themes": [
+    "vehicles",
+    "finances"
+   ],
+   "entities": [
+    "Vélo cargo",
+    "Renault Scénic"
+   ],
+   "status": "in_progress",
+   "degree": 6,
+   "tone": "undecided"
+  },
+  {
+   "id": "V02",
+   "title": "Après le Scénic, aucune idée de la direction",
+   "written_on": "2026-12-12",
+   "date": "2026-12-12",
+   "kind": "open_question",
+   "themes": [
+    "vehicles"
+   ],
+   "entities": [
+    "Vélo cargo",
+    "Renault Scénic",
+    "Toyota"
+   ],
+   "status": "open",
+   "degree": 6,
+   "tone": "worried"
+  },
+  {
+   "id": "V03",
+   "title": "Essayé un vélo cargo chez le vendeur samedi",
+   "written_on": "2026-12-14",
+   "date": "2026-12-13",
+   "kind": "observation",
+   "themes": [
+    "vehicles",
+    "family"
+   ],
+   "entities": [
+    "Vélo cargo"
+   ],
+   "status": "not_applicable",
+   "degree": 3,
+   "tone": "neutral"
+  },
+  {
+   "id": "V04",
+   "title": "Inès roule en vélo électrique depuis un an",
+   "written_on": "2026-12-18",
+   "date": "2026-12-17",
+   "kind": "observation",
+   "themes": [
+    "vehicles"
+   ],
+   "entities": [
+    "Inès"
+   ],
+   "status": "not_applicable",
+   "degree": 1,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "V05",
+   "title": "Le garagiste me propose 5 500 € pour",
+   "written_on": "2026-12-21",
+   "date": "2026-12-21",
+   "kind": "project",
+   "themes": [
+    "vehicles",
+    "finances"
+   ],
+   "entities": [
+    "Renault Scénic"
+   ],
+   "status": "in_progress",
+   "degree": 5,
+   "tone": "undecided"
+  },
+  {
+   "id": "V06",
+   "title": "Contrôle technique du Scénic passé hier, rien à",
+   "written_on": "2026-06-03",
+   "date": "2026-06-02",
+   "kind": "event",
+   "themes": [
+    "vehicles",
+    "admin"
+   ],
+   "entities": [
+    "Renault Scénic"
+   ],
+   "status": "not_applicable",
+   "degree": 7,
+   "tone": "serene"
+  },
+  {
+   "id": "V07",
+   "title": "Mon permis voiture date de juin 2009.",
+   "written_on": "2026-01-20",
+   "date": "2009-06",
+   "kind": "fact",
+   "themes": [
+    "admin",
+    "vehicles"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 3,
+   "tone": "neutral"
+  },
+  {
+   "id": "V08",
+   "title": "Permis bateau passé vers 2017, mais je ne",
+   "written_on": "2026-01-20",
+   "date": "2017",
+   "kind": "fact",
+   "themes": [
+    "admin",
+    "vehicles"
+   ],
+   "entities": [],
+   "status": "not_applicable",
+   "degree": 3,
+   "tone": "neutral"
+  },
+  {
+   "id": "Y01",
+   "title": "Idée pour cet été : louer un gîte",
+   "written_on": "2026-02-14",
+   "date": "2026-02-14",
+   "kind": "idea",
+   "themes": [
+    "travel"
+   ],
+   "entities": [
+    "Hugo"
+   ],
+   "status": "open",
+   "degree": 2,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "Y02",
+   "title": "Réservé le gîte à Annecy du 8 au",
+   "written_on": "2026-03-20",
+   "date": "2026-03-20",
+   "kind": "project",
+   "themes": [
+    "travel",
+    "finances"
+   ],
+   "entities": [
+    "Annecy"
+   ],
+   "status": "in_progress",
+   "degree": 1,
+   "tone": "joyful"
+  },
+  {
+   "id": "Y03",
+   "title": "Concert de Stromae hier soir avec mon frère,",
+   "written_on": "2026-05-09",
+   "date": "2026-05-08",
+   "kind": "event",
+   "themes": [
+    "leisure"
+   ],
+   "entities": [
+    "Théo",
+    "Stromae"
+   ],
+   "status": "not_applicable",
+   "degree": 4,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "Y04",
+   "title": "Un week-end à Rome à faire un jour",
+   "written_on": "2026-07-01",
+   "date": "2026-07-01",
+   "kind": "idea",
+   "themes": [
+    "travel"
+   ],
+   "entities": [
+    "Hugo",
+    "Rome"
+   ],
+   "status": "open",
+   "degree": 2,
+   "tone": "enthusiastic"
+  },
+  {
+   "id": "Y05",
+   "title": "Pâques prochain peut-être à la mer, voir les",
+   "written_on": "2026-11-14",
+   "date": "2026-11-14",
+   "kind": "idea",
+   "themes": [
+    "travel"
+   ],
+   "entities": [],
+   "status": "open",
+   "degree": 0,
+   "tone": "neutral"
+  }
+ ],
+ "errors": [],
+ "today": "2026-12-29",
+ "embeddings": {
+  "enabled": true,
+  "done": 0,
+  "total": 85,
+  "error": "embeddings unavailable: <urlopen error [Errno 111] Connection refused>"
+ },
+ "links": [
+  {
+   "source": "A01",
+   "target": "A02",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, finances (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "A01",
+   "target": "A03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "A04",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A01",
+   "target": "A05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "D11",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M01",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M02",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M03",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M04",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M05",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, home (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "A01",
+   "target": "M06",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "A01",
+   "target": "V01",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A01",
+   "target": "V05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A01",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A01",
+   "target": "Y02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A02",
+   "target": "A03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "A04",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A02",
+   "target": "A05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "D11",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "M05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "V01",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A02",
+   "target": "V05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A02",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A02",
+   "target": "Y02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A03",
+   "target": "A05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A03",
+   "target": "C04",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "C07",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "D05",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "D11",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A03",
+   "target": "D12",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H01",
+   "weight": 0.565,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.65,
+   "points": {
+    "entity": 3.5,
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H02",
+   "weight": 0.565,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.65,
+   "points": {
+    "entity": 3.5,
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H03",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H05",
+   "weight": 0.345,
+   "why": [
+    "shared theme: health (+2.1)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 3.45,
+   "points": {
+    "theme": 2.14,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "A03",
+   "target": "H06",
+   "weight": 0.565,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.65,
+   "points": {
+    "entity": 3.5,
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "M05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S01",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S02",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S03",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S04",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S05",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S06",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S07",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S08",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S09",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S10",
+   "weight": 0.35,
+   "why": [
+    "shared entity: Noé (+3.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 3.5,
+   "points": {
+    "entity": 3.5
+   }
+  },
+  {
+   "source": "A03",
+   "target": "S11",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "A03",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A03",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A03",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A04",
+   "target": "A05",
+   "weight": 0.468,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.68,
+   "points": {
+    "entity": 4.68
+   }
+  },
+  {
+   "source": "A04",
+   "target": "V01",
+   "weight": 1.0,
+   "why": [
+    "shared entity: Renault Scénic, Vélo cargo (+9.0)",
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 11.41,
+   "points": {
+    "entity": 9.0,
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A04",
+   "target": "V02",
+   "weight": 0.9,
+   "why": [
+    "shared entity: Renault Scénic, Vélo cargo (+9.0)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 9.0,
+   "points": {
+    "entity": 9.0
+   }
+  },
+  {
+   "source": "A04",
+   "target": "V03",
+   "weight": 0.517,
+   "why": [
+    "shared entity: Vélo cargo (+5.2)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.17,
+   "points": {
+    "entity": 5.17
+   }
+  },
+  {
+   "source": "A04",
+   "target": "V05",
+   "weight": 0.71,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.1,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A04",
+   "target": "V06",
+   "weight": 0.468,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.68,
+   "points": {
+    "entity": 4.68
+   }
+  },
+  {
+   "source": "A04",
+   "target": "Y02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "A05",
+   "target": "D11",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "M05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V01",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V02",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V04",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V05",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V06",
+   "weight": 0.868,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.68,
+   "points": {
+    "entity": 4.68,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V07",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "A05",
+   "target": "V08",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C02",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C03",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C04",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C05",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C06",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C07",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C08",
+   "weight": 0.694,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.94,
+   "points": {
+    "entity": 4.9,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C10",
+   "weight": 0.694,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.94,
+   "points": {
+    "entity": 4.9,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C11",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "C12",
+   "weight": 0.694,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.94,
+   "points": {
+    "entity": 4.9,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C01",
+   "target": "D08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C01",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C01",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C01",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C01",
+   "target": "Y03",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Théo (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C03",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C04",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C05",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C06",
+   "weight": 0.951,
+   "why": [
+    "shared entity: papa (+5.5)",
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 9.51,
+   "points": {
+    "entity": 5.51,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C07",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C11",
+   "weight": 0.756,
+   "why": [
+    "shared entity: papa (+5.5)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.56,
+   "points": {
+    "entity": 5.51,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "C12",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C02",
+   "target": "D08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C02",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C02",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C02",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C04",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C05",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C06",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C07",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C09",
+   "weight": 0.756,
+   "why": [
+    "shared entity: Clémence (+5.5)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.56,
+   "points": {
+    "entity": 5.51,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C11",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "C12",
+   "weight": 0.756,
+   "why": [
+    "shared entity: Clémence (+5.5)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.56,
+   "points": {
+    "entity": 5.51,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C03",
+   "target": "D08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C03",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C03",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C03",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C05",
+   "weight": 0.336,
+   "why": [
+    "shared theme: gifts (+2.0)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 3.36,
+   "points": {
+    "theme": 2.04,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C06",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C07",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, gifts (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C11",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "C12",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C04",
+   "target": "H01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "H02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "H06",
+   "weight": 0.549,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.49,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S03",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S04",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S05",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S07",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S08",
+   "weight": 0.68,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)",
+    "0 day(s) apart (+1.5)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.8,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8,
+    "time": 1.5
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S09",
+   "weight": 0.662,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.62,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "C04",
+   "target": "S10",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C06",
+   "weight": 0.4,
+   "why": [
+    "shared theme: family, gifts (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C07",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C11",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "C12",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C05",
+   "target": "D08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C05",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C05",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C05",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C07",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C11",
+   "weight": 0.756,
+   "why": [
+    "shared entity: papa (+5.5)",
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.56,
+   "points": {
+    "entity": 5.51,
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "C12",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C06",
+   "target": "D08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C06",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C06",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C06",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "C07",
+   "target": "C08",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C07",
+   "target": "C09",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C07",
+   "target": "C10",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C07",
+   "target": "C11",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C07",
+   "target": "C12",
+   "weight": 0.204,
+   "why": [
+    "shared theme: gifts (+2.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.04,
+   "points": {
+    "theme": 2.04
+   }
+  },
+  {
+   "source": "C07",
+   "target": "H01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "H02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "H06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S03",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S04",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S05",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S07",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S08",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S09",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C07",
+   "target": "S10",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "C08",
+   "target": "C09",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C08",
+   "target": "C10",
+   "weight": 0.89,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.9,
+   "points": {
+    "entity": 4.9,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C08",
+   "target": "C11",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C08",
+   "target": "C12",
+   "weight": 1.0,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts, ideas (+4.0)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 10.21,
+   "points": {
+    "entity": 4.9,
+    "theme": 4.0,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "C08",
+   "target": "D02",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C08",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C08",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C08",
+   "target": "Y03",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Théo (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "C09",
+   "target": "C10",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C09",
+   "target": "C11",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C09",
+   "target": "C12",
+   "weight": 0.951,
+   "why": [
+    "shared entity: Clémence (+5.5)",
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 9.51,
+   "points": {
+    "entity": 5.51,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C09",
+   "target": "D02",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C09",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C09",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C10",
+   "target": "C11",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C10",
+   "target": "C12",
+   "weight": 0.89,
+   "why": [
+    "shared entity: Théo (+4.9)",
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.9,
+   "points": {
+    "entity": 4.9,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C10",
+   "target": "D02",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C10",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C10",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C10",
+   "target": "Y03",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Théo (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "C11",
+   "target": "C12",
+   "weight": 0.4,
+   "why": [
+    "shared theme: gifts, ideas (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "C11",
+   "target": "D02",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C11",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C11",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C12",
+   "target": "D02",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C12",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C12",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "C12",
+   "target": "Y03",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Théo (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "D01",
+   "target": "D06",
+   "weight": 0.3,
+   "why": [
+    "shared theme: cooking (+3.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 3.0,
+   "points": {
+    "theme": 3.0
+   }
+  },
+  {
+   "source": "D02",
+   "target": "D03",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "D02",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "D03",
+   "target": "D08",
+   "weight": 0.226,
+   "why": [
+    "shared theme: ideas (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.26,
+   "points": {
+    "theme": 2.26
+   }
+  },
+  {
+   "source": "D05",
+   "target": "D12",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H01",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H02",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H03",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H05",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "H06",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D05",
+   "target": "S11",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D07",
+   "target": "D10",
+   "weight": 0.3,
+   "why": [
+    "shared theme: neighborhood (+3.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 3.0,
+   "points": {
+    "theme": 3.0
+   }
+  },
+  {
+   "source": "D08",
+   "target": "D12",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D08",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D08",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D09",
+   "target": "Y03",
+   "weight": 0.3,
+   "why": [
+    "shared theme: leisure (+3.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 3.0,
+   "points": {
+    "theme": 3.0
+   }
+  },
+  {
+   "source": "D11",
+   "target": "M05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D11",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D11",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D11",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H01",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H02",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H03",
+   "weight": 0.27,
+   "why": [
+    "shared theme: health (+2.1)",
+    "5 day(s) apart (+0.6)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.7,
+   "points": {
+    "theme": 2.14,
+    "time": 0.56
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H05",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "H06",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "S05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D12",
+   "target": "S11",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "D12",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "D12",
+   "target": "Y01",
+   "weight": 0.551,
+   "why": [
+    "shared entity: Hugo (+5.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.51,
+   "points": {
+    "entity": 5.51
+   }
+  },
+  {
+   "source": "D12",
+   "target": "Y04",
+   "weight": 0.551,
+   "why": [
+    "shared entity: Hugo (+5.5)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.51,
+   "points": {
+    "entity": 5.51
+   }
+  },
+  {
+   "source": "H01",
+   "target": "H02",
+   "weight": 0.895,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, health (+3.9)",
+    "0 day(s) apart (+1.5)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.95,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.94,
+    "time": 1.5
+   }
+  },
+  {
+   "source": "H01",
+   "target": "H03",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H01",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H01",
+   "target": "H05",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H01",
+   "target": "H06",
+   "weight": 0.745,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.45,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S03",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S04",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S05",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S07",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S08",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S09",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S10",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H01",
+   "target": "S11",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H02",
+   "target": "H03",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H02",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H02",
+   "target": "H05",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H02",
+   "target": "H06",
+   "weight": 0.745,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.45,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S03",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S04",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S05",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S07",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S08",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S09",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S10",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H02",
+   "target": "S11",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H03",
+   "target": "H04",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H03",
+   "target": "H05",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H03",
+   "target": "H06",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H03",
+   "target": "S11",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H04",
+   "target": "H05",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H04",
+   "target": "H06",
+   "weight": 0.214,
+   "why": [
+    "shared theme: health (+2.1)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.14,
+   "points": {
+    "theme": 2.14
+   }
+  },
+  {
+   "source": "H04",
+   "target": "S11",
+   "weight": 0.289,
+   "why": [
+    "shared theme: health (+2.1)",
+    "4 day(s) apart (+0.8)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.89,
+   "points": {
+    "theme": 2.14,
+    "time": 0.75
+   }
+  },
+  {
+   "source": "H05",
+   "target": "H06",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H05",
+   "target": "M04",
+   "weight": 0.67,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.7,
+   "points": {
+    "entity": 4.9,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H05",
+   "target": "M06",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Mina (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "H05",
+   "target": "S11",
+   "weight": 0.884,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.84,
+   "points": {
+    "entity": 4.9,
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "H05",
+   "target": "S12",
+   "weight": 0.67,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.7,
+   "points": {
+    "entity": 4.9,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S01",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S02",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S03",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S04",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S05",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S06",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S07",
+   "weight": 0.624,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)",
+    "3 day(s) apart (+0.9)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.24,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8,
+    "time": 0.94
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S08",
+   "weight": 0.549,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.49,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S09",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S10",
+   "weight": 0.53,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.3,
+   "points": {
+    "entity": 3.5,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "H06",
+   "target": "S11",
+   "weight": 0.394,
+   "why": [
+    "shared theme: children, health (+3.9)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.94,
+   "points": {
+    "theme": 3.94
+   }
+  },
+  {
+   "source": "I01",
+   "target": "I02",
+   "weight": 0.263,
+   "why": [
+    "shared theme: computing (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "I01",
+   "target": "I03",
+   "weight": 0.263,
+   "why": [
+    "shared theme: computing (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "I01",
+   "target": "I04",
+   "weight": 0.263,
+   "why": [
+    "shared theme: computing (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "I02",
+   "target": "I03",
+   "weight": 0.951,
+   "why": [
+    "shared entity: Raspberry (+5.5)",
+    "shared theme: computing, homelab (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 9.51,
+   "points": {
+    "entity": 5.51,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "I02",
+   "target": "I04",
+   "weight": 0.951,
+   "why": [
+    "shared entity: Raspberry (+5.5)",
+    "shared theme: computing, homelab (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 9.51,
+   "points": {
+    "entity": 5.51,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "I03",
+   "target": "I04",
+   "weight": 1.0,
+   "why": [
+    "shared entity: Raspberry (+5.5)",
+    "shared theme: computing, homelab (+4.0)",
+    "3 day(s) apart (+0.9)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 10.45,
+   "points": {
+    "entity": 5.51,
+    "theme": 4.0,
+    "time": 0.94
+   }
+  },
+  {
+   "source": "K01",
+   "target": "K02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K01",
+   "target": "K03",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K01",
+   "target": "K07",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K01",
+   "target": "K08",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K01",
+   "target": "K09",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K03",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K05",
+   "weight": 0.517,
+   "why": [
+    "shared entity: Lucas (+5.2)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.17,
+   "points": {
+    "entity": 5.17
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K06",
+   "weight": 0.517,
+   "why": [
+    "shared entity: Lucas (+5.2)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.17,
+   "points": {
+    "entity": 5.17
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K07",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K08",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K02",
+   "target": "K09",
+   "weight": 0.758,
+   "why": [
+    "shared entity: Lucas (+5.2)",
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.58,
+   "points": {
+    "entity": 5.17,
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K04",
+   "weight": 0.263,
+   "why": [
+    "shared theme: team (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K05",
+   "weight": 0.263,
+   "why": [
+    "shared theme: team (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K06",
+   "weight": 0.263,
+   "why": [
+    "shared theme: team (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K07",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K08",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K03",
+   "target": "K09",
+   "weight": 0.241,
+   "why": [
+    "shared theme: career (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "K03",
+   "target": "V04",
+   "weight": 0.6,
+   "why": [
+    "shared entity: Inès (+6.0)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.0,
+   "points": {
+    "entity": 6.0
+   }
+  },
+  {
+   "source": "K04",
+   "target": "K05",
+   "weight": 0.263,
+   "why": [
+    "shared theme: team (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "K04",
+   "target": "K06",
+   "weight": 0.263,
+   "why": [
+    "shared theme: team (+2.6)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.63,
+   "points": {
+    "theme": 2.63
+   }
+  },
+  {
+   "source": "K05",
+   "target": "K06",
+   "weight": 0.817,
+   "why": [
+    "shared entity: Lucas (+5.2)",
+    "shared theme: team (+2.6)",
+    "6 day(s) apart (+0.4)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.17,
+   "points": {
+    "entity": 5.17,
+    "theme": 2.63,
+    "time": 0.38
+   }
+  },
+  {
+   "source": "K05",
+   "target": "K09",
+   "weight": 0.517,
+   "why": [
+    "shared entity: Lucas (+5.2)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.17,
+   "points": {
+    "entity": 5.17
+   }
+  },
+  {
+   "source": "K06",
+   "target": "K09",
+   "weight": 0.517,
+   "why": [
+    "shared entity: Lucas (+5.2)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.17,
+   "points": {
+    "entity": 5.17
+   }
+  },
+  {
+   "source": "K07",
+   "target": "K08",
+   "weight": 0.391,
+   "why": [
+    "shared theme: career (+2.4)",
+    "0 day(s) apart (+1.5)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.91,
+   "points": {
+    "theme": 2.41,
+    "time": 1.5
+   }
+  },
+  {
+   "source": "K07",
+   "target": "K09",
+   "weight": 0.26,
+   "why": [
+    "shared theme: career (+2.4)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.6,
+   "points": {
+    "theme": 2.41,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "K08",
+   "target": "K09",
+   "weight": 0.26,
+   "why": [
+    "shared theme: career (+2.4)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.6,
+   "points": {
+    "theme": 2.41,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "M01",
+   "target": "M02",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M01",
+   "target": "M03",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M01",
+   "target": "M04",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M01",
+   "target": "M05",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M01",
+   "target": "M06",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M02",
+   "target": "M03",
+   "weight": 0.4,
+   "why": [
+    "shared theme: home, renovation (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "M02",
+   "target": "M04",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M02",
+   "target": "M05",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M02",
+   "target": "M06",
+   "weight": 0.4,
+   "why": [
+    "shared theme: home, renovation (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "M03",
+   "target": "M04",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M03",
+   "target": "M05",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M03",
+   "target": "M06",
+   "weight": 0.4,
+   "why": [
+    "shared theme: home, renovation (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "M04",
+   "target": "M05",
+   "weight": 0.233,
+   "why": [
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.33,
+   "points": {
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M04",
+   "target": "M06",
+   "weight": 0.723,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: home (+2.3)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.23,
+   "points": {
+    "entity": 4.9,
+    "theme": 2.33
+   }
+  },
+  {
+   "source": "M04",
+   "target": "S11",
+   "weight": 0.67,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.7,
+   "points": {
+    "entity": 4.9,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "M04",
+   "target": "S12",
+   "weight": 0.67,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children (+1.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.7,
+   "points": {
+    "entity": 4.9,
+    "theme": 1.8
+   }
+  },
+  {
+   "source": "M05",
+   "target": "M06",
+   "weight": 0.364,
+   "why": [
+    "shared theme: home (+2.3)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.64,
+   "points": {
+    "theme": 2.33,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "M05",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "M05",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "M05",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: admin (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "M06",
+   "target": "S11",
+   "weight": 0.49,
+   "why": [
+    "shared entity: Mina (+4.9)"
+   ],
+   "types": [
+    "entity"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 4.9,
+   "points": {
+    "entity": 4.9
+   }
+  },
+  {
+   "source": "M06",
+   "target": "S12",
+   "weight": 0.565,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "4 day(s) apart (+0.8)"
+   ],
+   "types": [
+    "entity",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "medium",
+   "score": 5.65,
+   "points": {
+    "entity": 4.9,
+    "time": 0.75
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S02",
+   "weight": 0.772,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)",
+    "6 day(s) apart (+0.4)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.72,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84,
+    "time": 0.38
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S03",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S04",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S05",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S06",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S07",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S08",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S09",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S01",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S03",
+   "weight": 0.81,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)",
+    "4 day(s) apart (+0.8)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.1,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84,
+    "time": 0.75
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S04",
+   "weight": 0.754,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.54,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S05",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S06",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S07",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S08",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S09",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S02",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S04",
+   "weight": 0.829,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)",
+    "3 day(s) apart (+0.9)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.29,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84,
+    "time": 0.94
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S05",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S06",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S07",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S08",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S09",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S03",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S05",
+   "weight": 0.754,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.54,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S06",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S07",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S08",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S09",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S11",
+   "weight": 0.441,
+   "why": [
+    "shared theme: children, sleep (+3.8)",
+    "5 day(s) apart (+0.6)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.41,
+   "points": {
+    "theme": 3.84,
+    "time": 0.56
+   }
+  },
+  {
+   "source": "S04",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S06",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S07",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S08",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S09",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S11",
+   "weight": 0.497,
+   "why": [
+    "shared theme: children, sleep (+3.8)",
+    "2 day(s) apart (+1.1)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.97,
+   "points": {
+    "theme": 3.84,
+    "time": 1.12
+   }
+  },
+  {
+   "source": "S05",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S05",
+   "target": "V03",
+   "weight": 0.22,
+   "why": [
+    "shared theme: family (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S07",
+   "weight": 0.807,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)",
+    "5 day(s) apart (+0.6)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.07,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0,
+    "time": 0.56
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S08",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S09",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S06",
+   "target": "S12",
+   "weight": 0.478,
+   "why": [
+    "shared theme: children, sleep (+3.8)",
+    "3 day(s) apart (+0.9)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.78,
+   "points": {
+    "theme": 3.84,
+    "time": 0.94
+   }
+  },
+  {
+   "source": "S07",
+   "target": "S08",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S07",
+   "target": "S09",
+   "weight": 0.75,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.5,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "S07",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S07",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S07",
+   "target": "S12",
+   "weight": 0.497,
+   "why": [
+    "shared theme: children, sleep (+3.8)",
+    "2 day(s) apart (+1.1)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.97,
+   "points": {
+    "theme": 3.84,
+    "time": 1.12
+   }
+  },
+  {
+   "source": "S08",
+   "target": "S09",
+   "weight": 0.882,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, screens, sleep (+4.0)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.82,
+   "points": {
+    "entity": 3.5,
+    "theme": 4.0,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "S08",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S08",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S08",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S09",
+   "target": "S10",
+   "weight": 0.735,
+   "why": [
+    "shared entity: Noé (+3.5)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 7.35,
+   "points": {
+    "entity": 3.5,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S09",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S09",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S10",
+   "target": "S11",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S10",
+   "target": "S12",
+   "weight": 0.384,
+   "why": [
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.84,
+   "points": {
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "S10",
+   "target": "Y01",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "S10",
+   "target": "Y02",
+   "weight": 0.851,
+   "why": [
+    "shared entity: Annecy (+6.0)",
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.51,
+   "points": {
+    "entity": 6.0,
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "S10",
+   "target": "Y04",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "S10",
+   "target": "Y05",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "S11",
+   "target": "S12",
+   "weight": 0.874,
+   "why": [
+    "shared entity: Mina (+4.9)",
+    "shared theme: children, sleep (+3.8)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.74,
+   "points": {
+    "entity": 4.9,
+    "theme": 3.84
+   }
+  },
+  {
+   "source": "T01",
+   "target": "T02",
+   "weight": 0.391,
+   "why": [
+    "shared theme: clothing (+2.4)",
+    "0 day(s) apart (+1.5)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.91,
+   "points": {
+    "theme": 2.41,
+    "time": 1.5
+   }
+  },
+  {
+   "source": "T01",
+   "target": "T03",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T01",
+   "target": "T04",
+   "weight": 1.0,
+   "why": [
+    "shared entity: Uniqlo (+6.0)",
+    "shared theme: clothing (+2.4)",
+    "T04 updates T01 (taille jean droit Uniqlo) (+6.0)"
+   ],
+   "types": [
+    "entity",
+    "replaces",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 14.41,
+   "points": {
+    "entity": 6.0,
+    "theme": 2.41,
+    "replaces": 6.0
+   }
+  },
+  {
+   "source": "T01",
+   "target": "T05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T01",
+   "target": "T06",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T02",
+   "target": "T03",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T02",
+   "target": "T04",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T02",
+   "target": "T05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T02",
+   "target": "T06",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T03",
+   "target": "T04",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T03",
+   "target": "T05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T03",
+   "target": "T06",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T04",
+   "target": "T05",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T04",
+   "target": "T06",
+   "weight": 0.241,
+   "why": [
+    "shared theme: clothing (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "T05",
+   "target": "T06",
+   "weight": 0.391,
+   "why": [
+    "shared theme: clothing (+2.4)",
+    "0 day(s) apart (+1.5)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 3.91,
+   "points": {
+    "theme": 2.41,
+    "time": 1.5
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V02",
+   "weight": 1.0,
+   "why": [
+    "shared entity: Renault Scénic, Vélo cargo (+9.0)",
+    "shared theme: vehicles (+2.2)",
+    "2 day(s) apart (+1.1)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "extreme",
+   "score": 12.32,
+   "points": {
+    "entity": 9.0,
+    "theme": 2.2,
+    "time": 1.12
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V03",
+   "weight": 0.83,
+   "why": [
+    "shared entity: Vélo cargo (+5.2)",
+    "shared theme: vehicles (+2.2)",
+    "3 day(s) apart (+0.9)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.3,
+   "points": {
+    "entity": 5.17,
+    "theme": 2.2,
+    "time": 0.94
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V04",
+   "weight": 0.239,
+   "why": [
+    "shared theme: vehicles (+2.2)",
+    "7 day(s) apart (+0.2)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.39,
+   "points": {
+    "theme": 2.2,
+    "time": 0.19
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V05",
+   "weight": 0.868,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: finances, vehicles (+4.0)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.68,
+   "points": {
+    "entity": 4.68,
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V06",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V01",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V01",
+   "target": "Y02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V03",
+   "weight": 0.868,
+   "why": [
+    "shared entity: Vélo cargo (+5.2)",
+    "shared theme: vehicles (+2.2)",
+    "1 day(s) apart (+1.3)"
+   ],
+   "types": [
+    "entity",
+    "theme",
+    "time"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.68,
+   "points": {
+    "entity": 5.17,
+    "theme": 2.2,
+    "time": 1.31
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V04",
+   "weight": 0.276,
+   "why": [
+    "shared theme: vehicles (+2.2)",
+    "5 day(s) apart (+0.6)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.76,
+   "points": {
+    "theme": 2.2,
+    "time": 0.56
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V05",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V06",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V02",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V03",
+   "target": "V04",
+   "weight": 0.295,
+   "why": [
+    "shared theme: vehicles (+2.2)",
+    "4 day(s) apart (+0.8)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.95,
+   "points": {
+    "theme": 2.2,
+    "time": 0.75
+   }
+  },
+  {
+   "source": "V03",
+   "target": "V05",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V03",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V03",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V03",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V04",
+   "target": "V05",
+   "weight": 0.295,
+   "why": [
+    "shared theme: vehicles (+2.2)",
+    "4 day(s) apart (+0.8)"
+   ],
+   "types": [
+    "theme",
+    "time"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.95,
+   "points": {
+    "theme": 2.2,
+    "time": 0.75
+   }
+  },
+  {
+   "source": "V04",
+   "target": "V06",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V04",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V04",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V05",
+   "target": "V06",
+   "weight": 0.688,
+   "why": [
+    "shared entity: Renault Scénic (+4.7)",
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 6.88,
+   "points": {
+    "entity": 4.68,
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V05",
+   "target": "V07",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V05",
+   "target": "V08",
+   "weight": 0.22,
+   "why": [
+    "shared theme: vehicles (+2.2)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.2,
+   "points": {
+    "theme": 2.2
+   }
+  },
+  {
+   "source": "V05",
+   "target": "Y02",
+   "weight": 0.241,
+   "why": [
+    "shared theme: finances (+2.4)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.41,
+   "points": {
+    "theme": 2.41
+   }
+  },
+  {
+   "source": "V06",
+   "target": "V07",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "V06",
+   "target": "V08",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "V07",
+   "target": "V08",
+   "weight": 0.4,
+   "why": [
+    "shared theme: admin, vehicles (+4.0)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "medium",
+   "score": 4.0,
+   "points": {
+    "theme": 4.0
+   }
+  },
+  {
+   "source": "Y01",
+   "target": "Y02",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "Y01",
+   "target": "Y04",
+   "weight": 0.802,
+   "why": [
+    "shared entity: Hugo (+5.5)",
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "entity",
+    "theme"
+   ],
+   "quality": "fact",
+   "tier": "strong",
+   "score": 8.02,
+   "points": {
+    "entity": 5.51,
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "Y01",
+   "target": "Y05",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "Y02",
+   "target": "Y04",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "Y02",
+   "target": "Y05",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  },
+  {
+   "source": "Y04",
+   "target": "Y05",
+   "weight": 0.251,
+   "why": [
+    "shared theme: travel (+2.5)"
+   ],
+   "types": [
+    "theme"
+   ],
+   "quality": "theme",
+   "tier": "weak",
+   "score": 2.51,
+   "points": {
+    "theme": 2.51
+   }
+  }
+ ],
+ "vocab": {
+  "themes": [
+   {
+    "id": "children",
+    "help": "les enfants, leur quotidien, leur développement"
+   },
+   {
+    "id": "sleep",
+    "help": "nuits, endormissement, réveils, cauchemars"
+   },
+   {
+    "id": "screens",
+    "help": "télé, dessins animés, tablette, jeux vidéo"
+   },
+   {
+    "id": "health",
+    "help": "santé, médecin, kiné, vaccins, forme physique"
+   },
+   {
+    "id": "family",
+    "help": "famille proche et élargie, couple, fêtes de famille"
+   },
+   {
+    "id": "gifts",
+    "help": "cadeaux offerts, reçus ou à offrir, idées de cadeaux"
+   },
+   {
+    "id": "vehicles",
+    "help": "voiture, vélo, moto, bateau, permis, garage, achat ou vente de véhicule"
+   },
+   {
+    "id": "finances",
+    "help": "budget, prix, dépenses, assurances, épargne"
+   },
+   {
+    "id": "home",
+    "help": "la maison, son entretien, ses problèmes"
+   },
+   {
+    "id": "renovation",
+    "help": "bricolage, travaux, installation, réparation"
+   },
+   {
+    "id": "computing",
+    "help": "ordinateurs, composants, logiciels"
+   },
+   {
+    "id": "homelab",
+    "help": "le serveur maison, le Raspberry Pi, les modèles d'IA locaux"
+   },
+   {
+    "id": "clothing",
+    "help": "vêtements, tailles, pointures, marques"
+   },
+   {
+    "id": "career",
+    "help": "carrière, niveau, review, promotion, entretiens"
+   },
+   {
+    "id": "team",
+    "help": "gestion d'équipe, collègues, organisation du travail"
+   },
+   {
+    "id": "leisure",
+    "help": "sorties, concerts, films, passe-temps"
+   },
+   {
+    "id": "travel",
+    "help": "vacances, week-ends, destinations"
+   },
+   {
+    "id": "admin",
+    "help": "papiers, impôts, contrats, démarches"
+   },
+   {
+    "id": "cooking",
+    "help": "recettes, courses, alimentation"
+   },
+   {
+    "id": "garden",
+    "help": "jardin, plantes, potager"
+   },
+   {
+    "id": "reading",
+    "help": "livres lus ou à lire"
+   },
+   {
+    "id": "sport",
+    "help": "sport, course, entraînement"
+   },
+   {
+    "id": "neighborhood",
+    "help": "voisins, quartier, vie locale"
+   },
+   {
+    "id": "ideas",
+    "help": "idées à garder, projets en germe, notes pour soi"
+   }
+  ],
+  "kinds": [
+   {
+    "id": "fact",
+    "label": "fact"
+   },
+   {
+    "id": "event",
+    "label": "event"
+   },
+   {
+    "id": "observation",
+    "label": "observation"
+   },
+   {
+    "id": "project",
+    "label": "project"
+   },
+   {
+    "id": "open_question",
+    "label": "open question"
+   },
+   {
+    "id": "to_verify",
+    "label": "to verify"
+   },
+   {
+    "id": "rule",
+    "label": "rule"
+   },
+   {
+    "id": "measurement",
+    "label": "measurement"
+   },
+   {
+    "id": "goal",
+    "label": "goal"
+   },
+   {
+    "id": "idea",
+    "label": "idea"
+   }
+  ],
+  "statuses": [
+   "open",
+   "in_progress",
+   "resolved",
+   "not_applicable"
+  ],
+  "confidences": [
+   "sure",
+   "uncertain",
+   "to_verify"
+  ],
+  "categories": [
+   "person",
+   "place",
+   "object",
+   "brand",
+   "organization",
+   "work",
+   "project"
+  ],
+  "feelings": [
+   "neutral",
+   "joyful",
+   "enthusiastic",
+   "proud",
+   "serene",
+   "worried",
+   "anxious",
+   "frustrated",
+   "undecided",
+   "ambitious",
+   "tired",
+   "annoyed"
+  ]
+ }
+}

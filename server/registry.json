@@ -1,0 +1,90 @@
+{
+  "Noé": {
+    "category": "person",
+    "aliases": [
+      "mon fils",
+      "mon grand",
+      "mon aîné"
+    ]
+  },
+  "Mina": {
+    "category": "person",
+    "aliases": [
+      "ma fille",
+      "bébé",
+      "la petite"
+    ]
+  },
+  "Hugo": {
+    "category": "person",
+    "aliases": [
+      "mon mari"
+    ]
+  },
+  "Théo": {
+    "category": "person",
+    "aliases": [
+      "mon frère",
+      "mes frères et soeurs"
+    ]
+  },
+  "Clémence": {
+    "category": "person",
+    "aliases": [
+      "ma soeur",
+      "mes frères et soeurs"
+    ]
+  },
+  "papa": {
+    "category": "person",
+    "aliases": [
+      "mon père",
+      "papi"
+    ]
+  },
+  "Odile": {
+    "category": "person",
+    "aliases": [
+      "ma belle-mère"
+    ]
+  },
+  "Lucas": {
+    "category": "person",
+    "aliases": [
+      "mon directeur"
+    ]
+  },
+  "Inès": {
+    "category": "person",
+    "aliases": []
+  },
+  "Karim": {
+    "category": "person",
+    "aliases": []
+  },
+  "Vélo cargo": {
+    "category": "object",
+    "aliases": [
+      "mon vélo cargo",
+      "le vélo cargo"
+    ]
+  },
+  "Renault Scénic": {
+    "category": "object",
+    "aliases": [
+      "le Scénic",
+      "mon Scénic",
+      "Scénic",
+      "ma voiture",
+      "la voiture"
+    ]
+  },
+  "Raspberry": {
+    "category": "object",
+    "aliases": [
+      "le Raspberry",
+      "mon Raspberry",
+      "Raspberry Pi"
+    ]
+  }
+}
