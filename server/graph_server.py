@@ -224,6 +224,46 @@ class App:
             raise ApiError(500, f"Could not delete the note: {e}")
         return {"id": note_id}
 
+    # ------------------------------------------------------------ registry: the people and things, edited in the web app
+    def registry(self):
+        entries, unregistered = self.store.registry_entries()
+        return {"entries": entries, "unregistered": unregistered, "categories": schema.CATEGORIES}
+
+    def _entry(self, body):
+        try:
+            entry = schema.clean_registry_entry(body.get("entry"))
+        except ValueError as e:
+            raise ApiError(400, str(e))
+        previous = body.get("previous")
+        if previous is not None and not isinstance(previous, str):
+            raise ApiError(400, "Invalid previous name.")
+        return entry, previous or None
+
+    def registry_preview(self, body):
+        entry, previous = self._entry(body)
+        try:
+            return self.store.registry_preview(entry, previous)
+        except gs.StoreError as e:
+            raise ApiError(409, str(e))
+
+    def registry_save(self, body):
+        entry, previous = self._entry(body)
+        try:
+            self.store.registry_save(entry, previous)
+        except gs.StoreError as e:
+            raise ApiError(409, str(e))
+        return self.registry()
+
+    def registry_delete(self, body):
+        name = body.get("name")
+        if not isinstance(name, str) or not name:
+            raise ApiError(400, "Missing name.")
+        try:
+            self.store.registry_delete(name)
+        except gs.StoreError as e:
+            raise ApiError(409, str(e))
+        return self.registry()
+
 
 def public_card(c):
     return {k: c[k] for k in gs.CARD_KEYS if k in c}
@@ -301,6 +341,8 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                         return self._json(200, g)
                     if path == "/api/note":
                         return self._json(200, app.note((qs.get("id") or [""])[0]))
+                    if path == "/api/registry":
+                        return self._json(200, app.registry())
                 return self._json(404, {"error": "Not found."})
             except ApiError as e:
                 self._json(e.status, {"error": e.msg, **e.extra})
@@ -324,7 +366,10 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                     raise ApiError(400, "Invalid JSON.")
                 routes = {"/api/search": lambda: app.search(body.get("q")), "/api/preview": lambda: app.preview(body),
                           "/api/links": lambda: app.links(body), "/api/save": lambda: app.save(body),
-                          "/api/update": lambda: app.update(body), "/api/delete": lambda: app.delete(body)}
+                          "/api/update": lambda: app.update(body), "/api/delete": lambda: app.delete(body),
+                          "/api/registry/preview": lambda: app.registry_preview(body),
+                          "/api/registry/save": lambda: app.registry_save(body),
+                          "/api/registry/delete": lambda: app.registry_delete(body)}
                 fn = routes.get(self.path)
                 if not fn:
                     return self._json(404, {"error": "Not found."})

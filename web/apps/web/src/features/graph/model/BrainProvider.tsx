@@ -34,6 +34,8 @@ interface BrainContextValue {
   topic: Topic | null;
   /** Picks a topic, or clears it when it is already the current one. */
   toggleTopic: (t: Topic) => void;
+  /** Picks a topic (no toggle): used when a panel opens on a person. */
+  pickTopic: (t: Topic) => void;
   clearTopic: () => void;
 
 }
@@ -131,6 +133,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
     (t: Topic) => setTopic((cur) => (cur && cur.kind === t.kind && cur.value === t.value ? null : t)),
     [],
   );
+  const pickTopic = useCallback((t: Topic) => setTopic(t), []);
   const clearTopic = useCallback(() => setTopic(null), []);
 
   const adjacency = useMemo(() => (graph ? buildAdjacency(graph) : NO_ADJACENCY), [graph]);
@@ -153,6 +156,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
       toggleTier,
       topic,
       toggleTopic,
+      pickTopic,
       clearTopic,
     }),
     [
@@ -172,6 +176,7 @@ export function BrainProvider({ children }: { children: ReactNode }) {
       toggleTier,
       topic,
       toggleTopic,
+      pickTopic,
       clearTopic,
     ],
   );

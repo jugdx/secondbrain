@@ -30,6 +30,8 @@ def get(path):
 
 graph = get("/api/graph")
 notes = {n["id"]: get("/api/note?id=" + n["id"]) for n in graph["nodes"]}
+registry = get("/api/registry")
+(out / "registry.json").write_text(json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
 (out / "graph.json").write_text(json.dumps(graph, ensure_ascii=False, indent=1), encoding="utf-8")
 (out / "notes.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"{len(graph['nodes'])} notes, {len(graph['links'])} links written to {out}")

@@ -16,7 +16,7 @@ Prerequisites on your computer: Docker with buildx (or OrbStack), `ssh`, `scp`.
    - the vault, with a `notes/` subfolder: put it on its own storage and back it up (snapshots or copy);
    - the server code (`BRAIN_APP_DIR`);
    - a folder that receives the image on each deployment (`NAS_DIR`).
-2. **Add your registry** to the vault: copy `server/registry.example.json` to `<vault>/registry.json` and fill it with the people and things you will mention, with their aliases ("my daughter", ...). Without it, search cannot filter by person.
+2. **Add your registry** to the vault: copy `server/registry.example.json` to `<vault>/registry.json` and fill it with the people and things you will mention, with their aliases ("my daughter", ...). Without it, search cannot filter by person. Once the app runs, you can keep it up to date from the **People and things** page (the vault folder must be writable by the container user).
    - **Already have notes from the older French-keyed version?** Convert the vault first: see [Migrating an older vault](../server/README.md#migrating-an-older-vault).
 3. **Copy the server code**: `./deploy/deploy-server.sh` after step 5 (it copies the seven files the server needs into `BRAIN_APP_DIR`; the first run also needs the container to exist, so a failing restart at that point is normal).
 4. **Create the stack** (for example in Dockge) from [`deploy/compose.yaml`](../deploy/compose.yaml). In its `.env`, fill the values of [`deploy/.env.example`](../deploy/.env.example), including `BRAIN_TOKEN`: a token you invent (`openssl rand -hex 24`). The token goes there only.

@@ -10,6 +10,7 @@ import type {
 } from "../types/compose";
 import type { RawGraph } from "../types/graph";
 import type { RawNote } from "../types/note";
+import type { RegistryList, RegistryPreview, RegistrySaveRequest } from "../types/registry";
 import type { SearchResponse } from "../types/search";
 
 /** What the app expects from a client: `liveApi` (real server) and `mockApi` (demo data) both implement it. */
@@ -37,5 +38,15 @@ export interface BrainApi {
     update(req: UpdateRequest): Promise<UpdateResponse>;
     /** Deletes a note. The real server keeps the file in a trash folder. */
     remove(id: string): Promise<void>;
+  };
+  /** The people and things the notes mention, with their aliases. */
+  registry: {
+    list(): Promise<RegistryList>;
+    /** Which notes would start (or stop) being linked if the entry were saved as it is. Writes nothing. */
+    preview(req: RegistrySaveRequest): Promise<RegistryPreview>;
+    /** Adds or edits an entry (a new name is written in the notes that have the old one). Returns the fresh list. */
+    save(req: RegistrySaveRequest): Promise<RegistryList>;
+    /** Removes an entry. The notes keep the name as a plain entity. Returns the fresh list. */
+    remove(name: string): Promise<RegistryList>;
   };
 }

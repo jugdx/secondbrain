@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { isApiError, type RawNote } from "@brain/api";
+import { isApiError, type Entity, type RawNote } from "@brain/api";
 import { Button, Chip, IconButton, Panel, Spinner, tokenColor, useToast } from "@brain/ui";
 import { api } from "../../../core/api";
 import { PANEL_POSITION } from "../../../components/layout/panelClasses";
@@ -15,9 +15,11 @@ interface NotePanelProps {
   id: string;
   onOpen: (id: string) => void;
   onClose: () => void;
+  /** A person or a thing of the note was clicked: highlight its notes and open its panel. */
+  onEntity: (e: Entity) => void;
 }
 
-export function NotePanel({ id, onOpen, onClose }: NotePanelProps) {
+export function NotePanel({ id, onOpen, onClose, onEntity }: NotePanelProps) {
   const [version, setVersion] = useState(0);
   const [editing, setEditing] = useState(false);
   const state = useNote(id, version);
@@ -51,6 +53,7 @@ export function NotePanel({ id, onOpen, onClose }: NotePanelProps) {
           backToResults={search ? onClose : undefined}
           topic={topic}
           onTopic={toggleTopic}
+          onEntity={onEntity}
           onEdit={() => setEditing(true)}
           onDeleted={async () => {
             await reload();
@@ -70,6 +73,7 @@ function NoteBody({
   backToResults,
   topic,
   onTopic,
+  onEntity,
   onEdit,
   onDeleted,
 }: {
@@ -79,6 +83,7 @@ function NoteBody({
   backToResults: (() => void) | undefined;
   topic: Topic | null;
   onTopic: (t: Topic) => void;
+  onEntity: (e: Entity) => void;
   onEdit: () => void;
   onDeleted: () => void | Promise<void>;
 }) {
@@ -141,8 +146,8 @@ function NoteBody({
           <li key={e.name}>
             <Chip
               selected={picked("entity", e.name)}
-              onToggle={() => onTopic({ kind: "entity", value: e.name })}
-              title={`Highlight the notes that mention ${e.name} (${CATEGORY[e.category] ?? e.category})`}
+              onToggle={() => onEntity(e)}
+              title={`Highlight the notes that mention ${e.name} and open its page (${CATEGORY[e.category] ?? e.category})`}
             >
               {e.name}
             </Chip>

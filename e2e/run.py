@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import re
 import time
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -225,10 +226,49 @@ try:
         pill = page.get_by_role("button", name="Highlighting Noé")
         expect(pill).to_be_visible(timeout=5000)
         check("person is highlighted", "notes" in pill.inner_text())
+        expect(panel.get_by_role("heading", name="Noé", exact=True)).to_be_visible()
+        check("the page of the person opens with the highlight", panel.get_by_role("button", name="Back to the note").count() == 1)
         page.screenshot(path=str(SHOTS / "6b_topic.png"))
+        panel.get_by_role("button", name="Back to the note").click()
+        expect(panel.get_by_role("button", name="Edit", exact=True)).to_be_visible()
         pill.click()
         expect(pill).to_have_count(0)
         check("highlight cleared", True)
+
+        # the registry: People and things (list, add with the preview of the notes it links, rename, remove)
+        page.get_by_role("button", name="People and things").click()
+        expect(panel.get_by_role("heading", name="People and things")).to_be_visible()
+        expect(panel.get_by_role("button", name=re.compile("^Zara"))).to_be_visible()      # in the notes, not in the registry yet
+        page.screenshot(path=str(SHOTS / "9_people.png"))
+        check("the registry lists the people and things, and the names not registered yet", True)
+        panel.get_by_role("button", name="Add", exact=True).click()
+        panel.get_by_label("Name", exact=True).fill("Tram")
+        panel.get_by_label("Category").select_option("object")
+        panel.get_by_label("Other ways to write it").fill("le tram")
+        panel.get_by_label("Other ways to write it").press("Enter")
+        panel.get_by_label("Description").fill("the line under the window")
+        page.screenshot(path=str(SHOTS / "9b_entity.png"))
+        panel.get_by_role("button", name="Add to the registry").click()
+        expect(panel.get_by_role("alertdialog")).to_be_visible()
+        expect(panel.get_by_text("links 1 more note")).to_be_visible()
+        check("a new alias shows the notes it would link", True)
+        panel.get_by_role("button", name="Save and link").click()
+        expect(panel.get_by_role("heading", name="People and things")).to_be_visible()
+        expect(panel.get_by_role("button", name=re.compile("^Tram.*1 note"))).to_be_visible()
+        check("the entry is saved with its note", True)
+        panel.get_by_role("button", name=re.compile("^Théo(?!dore)")).click()
+        panel.get_by_label("Name", exact=True).fill("Théodore")
+        panel.get_by_role("button", name="Save", exact=True).click()
+        expect(panel.get_by_role("button", name=re.compile("^Théodore"))).to_be_visible()
+        check("an entry can be renamed", panel.get_by_role("button", name=re.compile("^Théo(?!dore)")).count() == 0)
+        panel.get_by_role("button", name=re.compile("^Tram")).click()
+        panel.get_by_role("button", name="Remove from the registry").click()
+        panel.get_by_role("button", name="Remove it").click()
+        expect(page.get_by_text("Tram removed from the registry.")).to_be_visible()
+        check("an entry can be removed", True)
+        panel.get_by_role("button", name="Close").click()
+        expect(panel.get_by_role("button", name="Edit", exact=True)).to_be_visible()
+        check("closing the registry brings the note back", True)
 
         # edit the note just added (title and text), then delete it
         panel.get_by_role("button", name="Edit", exact=True).click()

@@ -1,0 +1,240 @@
+{
+ "entries": [
+  {
+   "name": "Noé",
+   "category": "person",
+   "aliases": [
+    "mon fils",
+    "mon grand",
+    "mon aîné"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 16
+  },
+  {
+   "name": "Mina",
+   "category": "person",
+   "aliases": [
+    "ma fille",
+    "bébé",
+    "la petite"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 5
+  },
+  {
+   "name": "Hugo",
+   "category": "person",
+   "aliases": [
+    "mon mari"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 3
+  },
+  {
+   "name": "Théo",
+   "category": "person",
+   "aliases": [
+    "mon frère",
+    "mes frères et soeurs"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 5
+  },
+  {
+   "name": "Clémence",
+   "category": "person",
+   "aliases": [
+    "ma soeur",
+    "mes frères et soeurs"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 3
+  },
+  {
+   "name": "papa",
+   "category": "person",
+   "aliases": [
+    "mon père",
+    "papi"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 3
+  },
+  {
+   "name": "Odile",
+   "category": "person",
+   "aliases": [
+    "ma belle-mère"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 1
+  },
+  {
+   "name": "Lucas",
+   "category": "person",
+   "aliases": [
+    "mon directeur"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 4
+  },
+  {
+   "name": "Inès",
+   "category": "person",
+   "aliases": [],
+   "description": "",
+   "date": "",
+   "notes": 2
+  },
+  {
+   "name": "Karim",
+   "category": "person",
+   "aliases": [],
+   "description": "",
+   "date": "",
+   "notes": 1
+  },
+  {
+   "name": "Vélo cargo",
+   "category": "object",
+   "aliases": [
+    "mon vélo cargo",
+    "le vélo cargo"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 4
+  },
+  {
+   "name": "Renault Scénic",
+   "category": "object",
+   "aliases": [
+    "le Scénic",
+    "mon Scénic",
+    "Scénic",
+    "ma voiture",
+    "la voiture"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 6
+  },
+  {
+   "name": "Raspberry",
+   "category": "object",
+   "aliases": [
+    "le Raspberry",
+    "mon Raspberry",
+    "Raspberry Pi"
+   ],
+   "description": "",
+   "date": "",
+   "notes": 3
+  }
+ ],
+ "unregistered": [
+  {
+   "name": "Annecy",
+   "category": "place",
+   "notes": 2
+  },
+  {
+   "name": "Uniqlo",
+   "category": "brand",
+   "notes": 2
+  },
+  {
+   "name": "Biocoop",
+   "category": "organization",
+   "notes": 1
+  },
+  {
+   "name": "Capitaine Corail",
+   "category": "work",
+   "notes": 1
+  },
+  {
+   "name": "carte SD de 128 Go",
+   "category": "object",
+   "notes": 1
+  },
+  {
+   "name": "carte SD de 64 Go",
+   "category": "object",
+   "notes": 1
+  },
+  {
+   "name": "Corail et le trésor",
+   "category": "work",
+   "notes": 1
+  },
+  {
+   "name": "Decathlon",
+   "category": "brand",
+   "notes": 1
+  },
+  {
+   "name": "Dixit",
+   "category": "object",
+   "notes": 1
+  },
+  {
+   "name": "JBL",
+   "category": "brand",
+   "notes": 1
+  },
+  {
+   "name": "Les Choristes",
+   "category": "work",
+   "notes": 1
+  },
+  {
+   "name": "Lyon",
+   "category": "place",
+   "notes": 1
+  },
+  {
+   "name": "Rome",
+   "category": "place",
+   "notes": 1
+  },
+  {
+   "name": "Sapiens",
+   "category": "work",
+   "notes": 1
+  },
+  {
+   "name": "Stromae",
+   "category": "work",
+   "notes": 1
+  },
+  {
+   "name": "Toyota",
+   "category": "brand",
+   "notes": 1
+  },
+  {
+   "name": "Zara",
+   "category": "brand",
+   "notes": 1
+  }
+ ],
+ "categories": [
+  "person",
+  "place",
+  "object",
+  "brand",
+  "organization",
+  "work",
+  "project"
+ ]
+}

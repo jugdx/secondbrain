@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import graph_server as gsv
 import graph_store as gs
+import schema
 
 HERE = pathlib.Path(__file__).resolve().parent
 TOKEN = "t" * 24
@@ -416,6 +417,111 @@ class ServerTests(unittest.TestCase):
         self.assertTrue(any("broken.md" in e for e in g["errors"]))
         (self.vault / "notes" / "broken.md").unlink()
         self.app.store.reload()
+
+    # --- registry: people and things edited from the web app
+    def entry(self, name, **kw):
+        return {"name": name, "category": kw.pop("category", "object"), "aliases": kw.pop("aliases", []),
+                "description": kw.pop("description", ""), "date": kw.pop("date", "")}
+
+    def entity_names(self, note_id):
+        return [e["name"] for e in self.call("/api/note?id=" + note_id)[1]["entities"]]
+
+    def test_registry_lists_entries_with_note_counts_and_unregistered_entities(self):
+        self.assertEqual(self.call("/api/registry", token=None)[0], 401)
+        s, r, _ = self.call("/api/registry")
+        self.assertEqual(s, 200)
+        by = {e["name"]: e for e in r["entries"]}
+        self.assertGreater(by["Noé"]["notes"], 5)
+        self.assertEqual(by["Noé"]["category"], "person")
+        self.assertIn("mon fils", by["Noé"]["aliases"])
+        self.assertIn("Zara", [u["name"] for u in r["unregistered"]])          # seen in a note, not in the registry
+        self.assertNotIn("Noé", [u["name"] for u in r["unregistered"]])
+        self.assertIn("person", r["categories"])
+
+    def test_registry_add_with_preview_then_save_links_the_old_notes(self):
+        e = self.entry("Tram", aliases=["le tram"], description="the line under the window", date="2019")
+        s, pv, _ = self.call("/api/registry/preview", {"entry": e})
+        self.assertEqual(s, 200)
+        self.assertEqual([n["id"] for n in pv["gained"]], ["M04"])               # the note that says "le tram"
+        self.assertEqual(pv["lost"], [])
+        self.assertNotIn("Tram", self.entity_names("M04"))                       # a preview writes nothing
+        s, r, _ = self.call("/api/registry/save", {"entry": e})
+        self.assertEqual(s, 200)
+        tram = next(x for x in r["entries"] if x["name"] == "Tram")
+        self.assertEqual((tram["notes"], tram["description"], tram["date"]), (1, "the line under the window", "2019"))
+        self.assertIn("Tram", self.entity_names("M04"))
+        saved = json.loads((self.vault / "registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["Tram"], {"category": "object", "aliases": ["le tram"], "description": "the line under the window", "date": "2019"})
+        self.assertEqual(list(saved)[:2], ["Noé", "Mina"])                       # the other entries keep their place
+
+    def test_registry_rename_writes_the_new_name_in_the_notes_and_keeps_the_old_one_as_alias(self):
+        before = self.call("/api/registry")[1]["entries"]
+        n_before = next(x for x in before if x["name"] == "Théo")["notes"]
+        self.assertGreater(n_before, 2)
+        e = self.entry("Théodore", category="person", aliases=["mon frère"])
+        s, pv, _ = self.call("/api/registry/preview", {"entry": e, "previous": "Théo"})
+        self.assertEqual((s, pv["gained"], pv["lost"]), (200, [], []))           # the same notes stay linked
+        s, r, _ = self.call("/api/registry/save", {"entry": e, "previous": "Théo"})
+        self.assertEqual(s, 200)
+        names = [x["name"] for x in r["entries"]]
+        self.assertNotIn("Théo", names)
+        new = next(x for x in r["entries"] if x["name"] == "Théodore")
+        self.assertEqual(new["notes"], n_before)
+        self.assertIn("Théo", new["aliases"])                                    # old texts that say "Théo" are still recognised
+        self.assertEqual(names.index("Théodore"), 3)                             # same position in the file
+        self.assertIn("Théodore", self.entity_names("C01"))
+        self.assertNotIn("Théo", self.entity_names("C01"))
+        raw = (self.vault / "notes" / "C01.md").read_text(encoding="utf-8")
+        self.assertIn('"name":"Théodore"', raw.split("---")[1])                  # the card on disk is rewritten, not only the view
+        self.assertNotIn('"name":"Théo"', raw)
+
+    def test_registry_alias_preview_counts_lost_notes_too(self):
+        e = self.entry("Mina", category="person", aliases=[])                    # "ma fille", "bébé", "la petite" removed
+        s, pv, _ = self.call("/api/registry/preview", {"entry": e, "previous": "Mina"})
+        self.assertEqual(s, 200)
+        self.assertEqual(pv["gained"], [])
+        self.assertEqual(pv["lost"], [])                                         # the cards already store the entity: no note is unlinked
+
+    def test_registry_validation_and_conflicts(self):
+        post = lambda path, body: self.call(path, body)
+        self.assertEqual(post("/api/registry/save", {"entry": self.entry("")})[0], 400)
+        self.assertEqual(post("/api/registry/save", {"entry": self.entry("X", date="12/05/2020")})[0], 400)
+        self.assertEqual(post("/api/registry/save", {"entry": self.entry("x" * 61)})[0], 400)
+        self.assertEqual(post("/api/registry/save", {"entry": "nope"})[0], 400)
+        s, r, _ = post("/api/registry/save", {"entry": self.entry("noé")})       # same name as an existing entry, case ignored
+        self.assertEqual(s, 409)
+        self.assertIn("already", r["error"])
+        s, r, _ = post("/api/registry/save", {"entry": self.entry("Dixit", aliases=["Mina"])})   # an alias cannot be another entry's name
+        self.assertEqual(s, 409)
+        self.assertEqual(post("/api/registry/save", {"entry": self.entry("Y"), "previous": "Nobody"})[0], 409)
+        self.assertEqual(post("/api/registry/save", {"entry": self.entry("Mina"), "previous": "Noé"})[0], 409)   # rename onto another entry
+        self.assertEqual(post("/api/registry/preview", {"entry": self.entry("Noé"), "previous": 3})[0], 400)
+        for path in ("/api/registry/preview", "/api/registry/save", "/api/registry/delete"):
+            self.assertEqual(self.call(path, {"entry": self.entry("Z")}, token="wrong")[0], 401, path)
+
+    def test_registry_delete_keeps_the_notes_and_their_entity(self):
+        s, r, _ = self.call("/api/registry/delete", {"name": "Noé"})
+        self.assertEqual(s, 200)
+        self.assertNotIn("Noé", [x["name"] for x in r["entries"]])
+        self.assertIn("Noé", [u["name"] for u in r["unregistered"]])             # now a plain entity, still on its notes
+        self.assertIn("Noé", self.entity_names("S01"))
+        self.assertNotIn("Noé", json.loads((self.vault / "registry.json").read_text(encoding="utf-8")))
+        self.assertEqual(self.call("/api/registry/delete", {"name": "Noé"})[0], 409)
+        self.assertEqual(self.call("/api/registry/delete", {})[0], 400)
+
+    def test_registry_description_and_date_reach_the_model_prompt(self):
+        e = self.entry("Noé", category="person", aliases=["mon fils"], description="my son, 5 years old", date="2021-03")
+        self.call("/api/registry/save", {"entry": e, "previous": "Noé"})
+        p = schema.build_prompt(self.app.store.themes, self.app.store.registry, "2026-12-27")
+        self.assertIn("my son, 5 years old", p)
+        self.assertIn("[2021-03]", p)
+
+    def test_registry_works_on_a_vault_that_has_no_registry_file(self):
+        (self.vault / "registry.json").unlink()
+        app = gsv.App(str(self.vault), TOKEN, "http://127.0.0.1:9", "m", today="2026-12-27", timeout=1)
+        self.assertEqual(app.registry()["entries"], [])
+        app.registry_save({"entry": self.entry("Lamp", category="object")})
+        self.assertEqual(list(json.loads((self.vault / "registry.json").read_text(encoding="utf-8"))), ["Lamp"])
 
 
 class StoreTests(unittest.TestCase):

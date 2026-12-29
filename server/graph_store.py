@@ -296,6 +296,129 @@ class Store:
             self._save_cache()
             self.reload()
 
+    # ------------------------------------------------------------ registry (people and things), edited from the web app
+    def _read_cards(self):
+        """(id, written_on, card, text) of every readable note file."""
+        out = []
+        for p in sorted(self.dir.glob("*.md")):
+            try:
+                out.append(parse_note(p.read_text(encoding="utf-8")))
+            except (StoreError, OSError, UnicodeDecodeError):
+                continue
+        return out
+
+    def registry_entries(self):
+        """Entries with the number of notes that mention them, plus the entities seen in notes but missing from the registry."""
+        notes, _, _ = self.snapshot()
+        count, cat, shown = {}, {}, {}
+        for n in notes:
+            for e in n["entities"]:
+                k = schema.fold(e["name"])
+                count[k] = count.get(k, 0) + 1
+                cat.setdefault(k, e["category"])
+                shown.setdefault(k, e["name"])
+        registry = self.registry
+        entries = [{"name": name, "category": info.get("category", "object"), "aliases": list(info.get("aliases", [])),
+                    "description": info.get("description", ""), "date": info.get("date", ""),
+                    "notes": count.get(schema.fold(name), 0)} for name, info in registry.items()]
+        known = {schema.fold(n) for n in registry} | {schema.fold(a) for i in registry.values() for a in i.get("aliases", [])}
+        unregistered = sorted(({"name": shown[k], "category": cat[k], "notes": c} for k, c in count.items() if k not in known),
+                              key=lambda e: (-e["notes"], e["name"].lower()))
+        return entries, unregistered
+
+    def _registry_after(self, entry, previous=None):
+        """The registry as it would be once ``entry`` is saved (``previous``: the name it has now, when editing). Raises StoreError."""
+        reg = {n: dict(i) for n, i in self.registry.items()}
+        if previous is not None and previous not in reg:
+            raise StoreError("This entry does not exist any more.")
+        name = entry["name"]
+        for other in reg:
+            if other != previous and schema.fold(other) == schema.fold(name):
+                raise StoreError(f"\"{other}\" is already in the registry: edit it instead of adding it again.")
+        aliases = list(entry["aliases"])
+        if previous and previous != name and schema.fold(previous) not in {schema.fold(a) for a in aliases}:
+            aliases.insert(0, previous)                    # the old name stays recognised, in the notes already written
+        for a in aliases:
+            for other in reg:
+                if other != previous and schema.fold(other) == schema.fold(a):
+                    raise StoreError(f"\"{a}\" is the name of \"{other}\": an alias cannot be the name of another entry.")
+        value = {"category": entry["category"], "aliases": aliases}
+        if entry["description"]:
+            value["description"] = entry["description"]
+        if entry["date"]:
+            value["date"] = entry["date"]
+        out = {}
+        for n, i in reg.items():                            # same position in the file when it is renamed
+            if n == previous:
+                out[name] = value
+            else:
+                out[n] = i
+        out.setdefault(name, value)
+        return out
+
+    def _write_registry(self, reg):
+        path = self.vault / "registry.json"
+        tmp = path.with_suffix(".tmp")
+        try:
+            tmp.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            tmp.replace(path)                               # atomic: a crash never leaves half a registry
+        except OSError as e:
+            raise StoreError(f"Could not write registry.json (is the vault writable?): {e}")
+
+    def registry_preview(self, entry, previous=None):
+        """Notes that would start (or stop) being linked to this entry if it were saved as it is. Writes nothing."""
+        after = self._registry_after(entry, previous)
+        was, now = previous or entry["name"], entry["name"]
+        gained, lost = [], []
+        for nid, written_on, card, text in self._read_cards():
+            before = {e["name"] for e in to_graph_note(nid, written_on, card, text, self.themes, self.registry)["entities"]}
+            later = to_graph_note(nid, written_on, card, text, self.themes, after)
+            names = {e["name"] for e in later["entities"]}
+            item = {"id": nid, "title": later["title"]}
+            if now in names and was not in before:
+                gained.append(item)
+            elif was in before and now not in names:
+                lost.append(item)
+        return {"gained": gained, "lost": lost}
+
+    def registry_save(self, entry, previous=None):
+        """Add or edit an entry. A new name is written in every note that has the old one (the old name stays as an alias)."""
+        with self._wlock:
+            after = self._registry_after(entry, previous)
+            self._write_registry(after)                     # first: the old name is an alias, so nothing is lost if we stop here
+            self.registry = after
+            if previous and previous != entry["name"]:
+                for nid, written_on, card, text in self._read_cards():
+                    ents = card.get("entities")
+                    if not isinstance(ents, list):
+                        continue
+                    changed, seen, out = False, set(), []
+                    for e in ents:
+                        if isinstance(e, dict) and isinstance(e.get("name"), str) and schema.fold(e["name"]) == schema.fold(previous):
+                            e, changed = dict(e, name=entry["name"]), True
+                        key = schema.fold(e.get("name", "")) if isinstance(e, dict) else None
+                        if key is not None and key in seen:
+                            changed = True
+                            continue
+                        seen.add(key)
+                        out.append(e)
+                    if changed:
+                        path, _ = self._find(nid)
+                        tmp = path.with_suffix(".tmp")
+                        tmp.write_text(render_note(nid, written_on, dict(card, entities=out), text), encoding="utf-8")
+                        tmp.replace(path)
+            self.reload()
+
+    def registry_delete(self, name):
+        """Remove an entry. The notes are not touched: they keep the name as a plain entity."""
+        with self._wlock:
+            if name not in self.registry:
+                raise StoreError("This entry does not exist any more.")
+            after = {n: i for n, i in self.registry.items() if n != name}
+            self._write_registry(after)
+            self.registry = after
+            self.reload()
+
     # ------------------------------------------------------------ links of a note that is not saved yet
     def preview_links(self, card, text, written_on, replace_id=None):
         """Links the new note would have, without writing anything (the draft is embedded too, if possible).

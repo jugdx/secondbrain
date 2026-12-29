@@ -1,9 +1,11 @@
 import { ApiError } from "../errors";
 import graphData from "../mock-data/graph.json";
 import notesData from "../mock-data/notes.json";
+import registryData from "../mock-data/registry.json";
 import type { Card, LinkCandidate } from "../types/compose";
 import type { RawGraph, RawLink, RawNode } from "../types/graph";
 import type { RawNote } from "../types/note";
+import type { RegistryEntry, RegistryList, RegistrySaveRequest } from "../types/registry";
 import type { SearchHit } from "../types/search";
 import type { BrainApi } from "./contract";
 import { tokenStore, unauthorized } from "./token";
@@ -55,6 +57,7 @@ const STOP = new Set([
 // Working copy: "Add" in demo mode changes memory, never files.
 let graph = structuredClone(graphData) as unknown as RawGraph;
 let notes = structuredClone(notesData) as unknown as Record<string, RawNote>;
+let registry = structuredClone(registryData) as unknown as RegistryList;
 
 const words = (s: string) =>
   fold(s)
@@ -237,6 +240,53 @@ function drop(id: string) {
   );
 }
 
+// ---------------------------------------------------------------- registry (the real server does the same with the files)
+const mentions = (text: string, phrase: string) =>
+  phrase.trim() !== "" && new RegExp(`(^|[^a-z0-9])${fold(phrase).replace(/[^a-z0-9 ]/g, " ")}([^a-z0-9]|$)`).test(fold(text));
+
+/** Entities of the notes, counted: the registry list is always derived from them. */
+function refreshRegistry() {
+  const count = new Map<string, { category: string; notes: number }>();
+  for (const n of Object.values(notes)) {
+    for (const e of n.entities) {
+      const cur = count.get(e.name) ?? { category: e.category, notes: 0 };
+      cur.notes += 1;
+      count.set(e.name, cur);
+    }
+  }
+  registry = {
+    ...registry,
+    entries: registry.entries.map((e) => ({ ...e, notes: count.get(e.name)?.notes ?? 0 })),
+    unregistered: [...count]
+      .filter(([name]) => !registry.entries.some((e) => e.name === name || e.aliases.includes(name)))
+      .map(([name, v]) => ({ name, category: v.category, notes: v.notes }))
+      .sort((a, b) => b.notes - a.notes || a.name.localeCompare(b.name)),
+  };
+}
+
+function checkEntry({ entry, previous }: RegistrySaveRequest) {
+  const name = entry.name.trim();
+  if (!name) throw new ApiError(400, "The name is empty.");
+  if (entry.date && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(entry.date.trim())) {
+    throw new ApiError(400, "The date must look like 2024, 2024-05 or 2024-05-17.");
+  }
+  if (previous !== undefined && !registry.entries.some((e) => e.name === previous)) {
+    throw new ApiError(409, "This entry does not exist any more.");
+  }
+  const other = registry.entries.find((e) => e.name !== previous && fold(e.name) === fold(name));
+  if (other) throw new ApiError(409, `"${other.name}" is already in the registry: edit it instead of adding it again.`);
+  const aliases = entry.aliases.map((a) => a.trim()).filter((a, i, all) => a && fold(a) !== fold(name) && all.indexOf(a) === i);
+  if (previous && previous !== name && !aliases.some((a) => fold(a) === fold(previous))) aliases.unshift(previous);
+  return { ...entry, name, aliases };
+}
+
+/** Notes that name the entry (or one of its aliases) in their text without carrying it yet. */
+function gainedNotes(name: string, aliases: string[], carried: string) {
+  return Object.values(notes).filter(
+    (n) => !n.entities.some((e) => e.name === carried) && [name, ...aliases].some((w) => mentions(n.text, w)),
+  );
+}
+
 function requireToken() {
   if (tokenStore.get() !== MOCK_TOKEN) {
     const message = "Missing or wrong token.";
@@ -311,6 +361,56 @@ export const mockApi: BrainApi = {
       await wait(200);
       if (!notes[id]) throw new ApiError(404, "Note not found.");
       drop(id);
+    },
+  },
+  registry: {
+    async list() {
+      requireToken();
+      await wait(120);
+      refreshRegistry(); // notes may have been added or edited since
+      return structuredClone(registry);
+    },
+    async preview(req) {
+      requireToken();
+      await wait(150);
+      const e = checkEntry(req);
+      const gained = gainedNotes(e.name, e.aliases, req.previous ?? e.name).map((n) => ({ id: n.id, title: n.title }));
+      return { gained, lost: [] };
+    },
+    async save(req) {
+      requireToken();
+      await wait(250);
+      const e = checkEntry(req);
+      const carried = req.previous ?? e.name;
+      const gained = gainedNotes(e.name, e.aliases, carried);
+      const entry: RegistryEntry = { ...e, notes: 0 };
+      const at = registry.entries.findIndex((x) => x.name === req.previous);
+      registry = {
+        ...registry,
+        entries: at >= 0 ? registry.entries.map((x, i) => (i === at ? entry : x)) : [...registry.entries, entry],
+      };
+      const rename = (names: string[]) => [...new Set(names.map((n) => (n === req.previous ? e.name : n)))];
+      for (const n of Object.values(notes)) {
+        n.entities = n.entities.map((x) => (x.name === req.previous ? { ...x, name: e.name } : x));
+        if (gained.includes(n)) n.entities.push({ name: e.name, category: e.category });
+      }
+      graph = {
+        ...graph,
+        nodes: graph.nodes.map((n) => ({
+          ...n,
+          entities: gained.some((g) => g.id === n.id) ? [...rename(n.entities), e.name] : rename(n.entities),
+        })),
+      };
+      refreshRegistry();
+      return structuredClone(registry);
+    },
+    async remove(name) {
+      requireToken();
+      await wait(200);
+      if (!registry.entries.some((e) => e.name === name)) throw new ApiError(409, "This entry does not exist any more.");
+      registry = { ...registry, entries: registry.entries.filter((e) => e.name !== name) };
+      refreshRegistry();
+      return structuredClone(registry);
     },
   },
 };

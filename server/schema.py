@@ -63,7 +63,7 @@ def load_themes_help(path=None):
 
 
 def load_registry(path=None):
-    """Registry of the people and things you mention: ``{canonical name: {category, aliases[]}}``.
+    """Registry of the people and things you mention: ``{canonical name: {category, aliases[], description?, date?}}``.
     Known aliases are detected by the code, not by the model."""
     p = pathlib.Path(path) if path else HERE / "registry.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -107,11 +107,56 @@ def build_schema(themes):
     }
 
 
+REGISTRY_NAME_MAX, REGISTRY_ALIAS_MAX, REGISTRY_ALIASES, REGISTRY_DESCRIPTION_MAX = 60, 60, 20, 200
+
+
+def clean_registry_entry(raw):
+    """Entry typed in the web app -> ``{name, category, aliases, description, date}``. Raises ValueError with a message for the user.
+
+    ``date`` is a birth date (person) or a purchase date (object): ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD``, or empty."""
+    if not isinstance(raw, dict):
+        raise ValueError("Invalid entry.")
+    name = one_line(raw.get("name") if isinstance(raw.get("name"), str) else "")
+    if not name:
+        raise ValueError("The name is empty.")
+    if len(name) > REGISTRY_NAME_MAX:
+        raise ValueError(f"The name is too long ({REGISTRY_NAME_MAX} characters at most).")
+    category = raw.get("category") if raw.get("category") in CATEGORIES else "object"
+    aliases, seen = [], {fold(name)}
+    for a in raw.get("aliases") if isinstance(raw.get("aliases"), list) else []:
+        a = one_line(a) if isinstance(a, str) else ""
+        if not a or fold(a) in seen:
+            continue
+        if len(a) > REGISTRY_ALIAS_MAX:
+            raise ValueError(f"The alias \"{a[:20]}...\" is too long ({REGISTRY_ALIAS_MAX} characters at most).")
+        seen.add(fold(a))
+        aliases.append(a)
+    if len(aliases) > REGISTRY_ALIASES:
+        raise ValueError(f"Too many aliases ({REGISTRY_ALIASES} at most).")
+    description = one_line(raw.get("description") if isinstance(raw.get("description"), str) else "")
+    if len(description) > REGISTRY_DESCRIPTION_MAX:
+        raise ValueError(f"The description is too long ({REGISTRY_DESCRIPTION_MAX} characters at most).")
+    date = str(raw.get("date") or "").strip()
+    if date and not parse_partial_date(date):
+        raise ValueError("The date must look like 2024, 2024-05 or 2024-05-17.")
+    return {"name": name, "category": category, "aliases": aliases, "description": description, "date": date}
+
+
+def registry_line(name, info):
+    """One line of the registry shown to the model: names, then the description and the date when the user wrote them."""
+    line = f"  - {name} ({info.get('category', 'object')}) : {', '.join(info.get('aliases', []))}"
+    if info.get("description"):
+        line += f" - {info['description']}"
+    if info.get("date"):
+        line += f" [{info['date']}]"
+    return line
+
+
 def build_prompt(themes, registry, written_on, themes_help=None):
     d = datetime.date.fromisoformat(written_on)
     kinds = "\n".join(f"  - {k} : {lang.KIND_HELP[k]}" for k in KINDS)
     th = "\n".join(f"  - {t}" + (f" : {themes_help[t]}" if themes_help and themes_help.get(t) else "") for t in themes)
-    reg = "\n".join(f"  - {n} ({i.get('category', 'object')}) : {', '.join(i.get('aliases', []))}" for n, i in registry.items()) or lang.EMPTY_REGISTRY
+    reg = "\n".join(registry_line(n, i) for n, i in registry.items()) or lang.EMPTY_REGISTRY
     return lang.EXTRACT_PROMPT.format(weekday=lang.DAYS[d.weekday()], written_on=written_on, kinds=kinds, themes=th, registry=reg)
 
 

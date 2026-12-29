@@ -40,7 +40,7 @@ See [`.env.example`](.env.example). The token goes in an environment variable on
 ## The vault
 
 - Each note is written as `<vault>/notes/YYYYMMDD-HHMMSS.md`: the card in the front matter, your text below.
-- `registry.json` (optional, in the vault) lists the people and things you mention, with their aliases ("my daughter", ...). Copy [`registry.example.json`](registry.example.json). Without it, search cannot filter by person. The `registry.json` of this folder is a fictional demo.
+- `registry.json` (optional, in the vault) lists the people and things you mention, with their aliases ("my daughter", ...). Copy [`registry.example.json`](registry.example.json). Without it, search cannot filter by person. The `registry.json` of this folder is a fictional demo. You do not have to edit the file by hand: the **People and things** page of the web app reads and writes it (name, category, aliases, short description, date). Adding an alias shows first which notes it would link; renaming an entry rewrites the name in every note and keeps the old name as an alias.
 - `themes.json` (optional, in the vault) replaces the list of themes.
 - Put the vault on its own storage (a ZFS dataset, for example) with daily snapshots.
 
@@ -79,6 +79,10 @@ All routes except `/healthz` need `Authorization: Bearer <token>`.
 | `POST /api/save` | saves the note |
 | `POST /api/update` | rewrites a note (`id`, `text`, `card`): same id, same writing date, links and vectors recomputed |
 | `POST /api/delete` | deletes a note (`id`): the file moves to `<vault>/trash/`, nothing is erased; put it back in `notes/` to restore it |
+| `GET /api/registry` | the registry with the number of notes of each entry, and the names found in notes but not registered |
+| `POST /api/registry/preview` | `entry`, `previous`: the notes the change would link or unlink, without writing anything |
+| `POST /api/registry/save` | `entry`, `previous` (the old name, for a rename): adds or edits an entry and returns the new list |
+| `POST /api/registry/delete` | `name`: removes an entry; the notes keep the name as a plain entity |
 
 A note that looks like a secret (password, key...) is refused unless the user forces it.
 

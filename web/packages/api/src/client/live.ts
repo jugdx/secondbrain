@@ -80,4 +80,10 @@ export const liveApi: BrainApi = {
       await guarded(() => request("/api/delete", { id }));
     },
   },
+  registry: {
+    list: () => guarded(() => request("/api/registry")),
+    preview: (req) => guarded(() => request("/api/registry/preview", req)),
+    save: (req) => guarded(() => request("/api/registry/save", req)),
+    remove: (name) => guarded(() => request("/api/registry/delete", { name })),
+  },
 };
