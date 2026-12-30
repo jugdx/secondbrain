@@ -24,7 +24,11 @@ export interface RawNode {
   owner_name: string | null;
   /** Account ids you share this note with (your notes only). */
   shared_with: string[];
+  /** A note saved quickly: "analysing" (the model is filling its card), "check" (filled, not confirmed yet), "failed" (the model did not answer). "" once confirmed. */
+  review: ReviewState;
 }
+
+export type ReviewState = "" | "analysing" | "check" | "failed";
 
 /**
  * How much a link can be trusted, from the evidence behind it:

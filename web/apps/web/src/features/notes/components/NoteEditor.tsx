@@ -7,25 +7,9 @@ import { useLinkPreview } from "../../compose/model/useLinkPreview";
 import { ReviewCard } from "../../compose/components/ReviewCard";
 import { LinkGroups } from "../../graph/components/LinkGroups";
 import { useBrain } from "../../graph/model/BrainProvider";
+import { cardOf } from "../model/cardOf";
 
 const MAX_TEXT = 6000;
-
-/** The card of a note as the form edits it (the neighbours and the id are not part of it). */
-const cardOf = (n: RawNote): Card => ({
-  title: n.title,
-  kind: n.kind,
-  event_date: n.event_date,
-  date_uncertain: n.date_uncertain,
-  confidence: n.confidence,
-  entities: n.entities,
-  themes: n.themes,
-  keywords: n.keywords,
-  feeling: n.feeling,
-  status: n.status,
-  shared_with: n.shared_with,
-  ...(n.attribute ? { attribute: n.attribute } : {}),
-  ...(n.value ? { value: n.value } : {}),
-});
 
 interface NoteEditorProps {
   note: RawNote;

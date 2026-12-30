@@ -22,7 +22,7 @@ web/
 │   │   ├── graph/         # network: engine, legend, shared state (model/)
 │   │   ├── search/        # search bar, results panel
 │   │   ├── notes/         # note panel
-│   │   └── compose/       # add: one side panel, write → ⌘↵ analyse → ⌘↵ save
+│   │   └── compose/       # add: one side panel; ⌘↵ saves at once (the model fills the card later, "To check" pile), or "Fill the card first" → check → ⌘↵ save
 │   └── lib/               # date formats, labels
 ├── packages/
 │   ├── ui/                # @brain/ui: tokens (theme.css), Tailwind preset, components

@@ -27,7 +27,11 @@ import schema
 HERE = pathlib.Path(__file__).resolve().parent
 FRONT = re.compile(r"\A---\n(.*?)\n---\n?(.*)\Z", re.S)
 CARD_KEYS = ("title", "kind", "event_date", "date_uncertain", "confidence", "entities", "themes", "keywords", "feeling",
-             "status", "impact", "attribute", "value", "shared_with")
+             "status", "impact", "attribute", "value", "shared_with", "review")
+
+# A note saved quickly has a card of its own until the model has filled it in: "analysing" (waiting for the model),
+# "check" (the model filled the card, nobody has confirmed it yet) or "failed" (the model did not answer).
+REVIEW_STATES = ("analysing", "check", "failed")
 
 # Things that must not end up in a note file. The words in the "password" pattern are English plus the French ones of the language pack.
 SECRET_PATTERNS = [
@@ -98,6 +102,7 @@ def to_graph_note(note_id, written_on, card, text, themes, registry):
     c["title"] = one_title(card.get("title"), text)
     c.pop("validity", None)
     c["shared_with"] = clean_shared(card.get("shared_with"))
+    c["review"] = card.get("review") if card.get("review") in REVIEW_STATES else ""
     c["owner"] = None                      # set to the account id for a note that another account shared with us
     return c
 
@@ -366,6 +371,31 @@ class Store:
             tmp.replace(path)                                     # atomic: a crash never leaves half a note
             self.reload()
         self.embed_pending()                                      # the text changed: its hash no longer matches
+
+    def pending_analysis(self):
+        """``(id, text, written_on)`` of our notes that still wait for the model (after a restart, for instance)."""
+        return [(nid, text, written_on) for nid, written_on, card, text in self._read_cards() if card.get("review") == "analysing"]
+
+    def finish_analysis(self, note_id, card, text, state):
+        """Replace the basic card of a quickly saved note by the one the model filled, if nobody touched the note since.
+        Returns False (and writes nothing) when the note is gone, was edited, or was confirmed in the meantime."""
+        if state not in REVIEW_STATES:
+            raise StoreError("unknown review state")
+        with self._wlock:
+            try:
+                path, _ = self._find(note_id)
+                _, written_on, current, now_text = parse_note(path.read_text(encoding="utf-8"))
+            except (NoteNotFound, StoreError, OSError, UnicodeDecodeError):
+                return False
+            if current.get("review") != "analysing" or now_text.strip() != text.strip():
+                return False
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(render_note(note_id, written_on, {**card, "review": state, "shared_with": clean_shared(current.get("shared_with"))}, now_text),
+                           encoding="utf-8")
+            tmp.replace(path)
+            self.reload()
+        self.embed_pending()
+        return True
 
     def delete(self, note_id):
         """Move a note to <vault>/trash (nothing is erased: put the file back in notes/ to restore it)."""

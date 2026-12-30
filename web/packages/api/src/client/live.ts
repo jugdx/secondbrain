@@ -81,6 +81,7 @@ export const liveApi: BrainApi = {
     preview: (req, signal) => guarded(() => request("/api/preview", req, signal)),
     links: (req, signal) => guarded(() => request("/api/links", req, signal)),
     save: (req) => guarded(() => request("/api/save", req)),
+    quick: (req) => guarded(() => request("/api/quick", req)),
     update: (req) => guarded(() => request("/api/update", req)),
     remove: async (id) => {
       await guarded(() => request("/api/delete", { id }));

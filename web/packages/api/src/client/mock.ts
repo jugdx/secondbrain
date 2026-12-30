@@ -3,7 +3,7 @@ import graphData from "../mock-data/graph.json";
 import notesData from "../mock-data/notes.json";
 import registryData from "../mock-data/registry.json";
 import type { Card, LinkCandidate } from "../types/compose";
-import type { RawGraph, RawLink, RawNode } from "../types/graph";
+import type { RawGraph, RawLink, RawNode, ReviewState } from "../types/graph";
 import type { RawNote } from "../types/note";
 import type { RegistryEntry, RegistryList, RegistrySaveRequest } from "../types/registry";
 import type { SearchHit } from "../types/search";
@@ -154,7 +154,7 @@ function linksFor(card: Card): LinkCandidate[] {
 }
 
 /** Writes a note into the working copy (a new one, or a new version of `id`) and links it. */
-function put(id: string, text: string, date: string, card: Card) {
+function put(id: string, text: string, date: string, card: Card, review: ReviewState = "") {
   const links = linksFor(card).filter((l) => l.id !== id);
   const node: RawNode = {
     id,
@@ -170,6 +170,7 @@ function put(id: string, text: string, date: string, card: Card) {
     owner: null,
     owner_name: null,
     shared_with: [],
+    review,
   };
   const newLinks: RawLink[] = links.map((l) => ({
     source: id,
@@ -223,6 +224,7 @@ function put(id: string, text: string, date: string, card: Card) {
       owner: null,
       owner_name: null,
       shared_with: [],
+      review,
     },
   };
 }
@@ -361,6 +363,13 @@ export const mockApi: BrainApi = {
       await wait(300);
       const id = `demo-${Date.now()}`;
       put(id, text, date, card);
+      return { id };
+    },
+    async quick({ text, date }) {
+      requireToken();
+      await wait(200);
+      const id = `demo-${Date.now()}`;
+      put(id, text, date ?? graph.today, guessCard(text, date ?? graph.today), "check"); // the demo fills the card at once
       return { id };
     },
     async update({ id, text, card }) {

@@ -17,7 +17,11 @@ export interface ComposeError {
  * The text stays editable; when it changes after the analysis, the next submit analyses again.
  * The links shown during the review are recomputed (without writing anything) after every useful correction.
  */
-export function useCompose(today: string, onSaved: (id: string) => void | Promise<void>) {
+export function useCompose(
+  today: string,
+  onSaved: (id: string) => void | Promise<void>,
+  onQuickSaved: (id: string) => void | Promise<void>,
+) {
   const [step, setStep] = useState<ComposeStep>("write");
   const [text, setText] = useState("");
   const [writtenOn, setWrittenOn] = useState(today);
@@ -84,11 +88,6 @@ export function useCompose(today: string, onSaved: (id: string) => void | Promis
     [text, writtenOn, force, card, setLinks],
   );
 
-  const forceAnalyse = useCallback(() => {
-    setForce(true);
-    void analyse(true);
-  }, [analyse]);
-
   /** Edits the card (immutable copy: the link recomputation uses it as a trigger). */
   const edit = useCallback((patch: Partial<Card>) => setCard((f) => (f ? { ...f, ...patch } : f)), []);
 
@@ -115,14 +114,41 @@ export function useCompose(today: string, onSaved: (id: string) => void | Promis
     }
   }, [card, text, writtenOn, force, onSaved, reset]);
 
+  /** Saves the text now, as it is: the server asks the model for the card afterwards and the note waits in the "To check" pile. */
+  const quick = useCallback(async (forced = force) => {
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setError({ message: "Write something first.", canForce: false });
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      const r = await api.notes.quick({ text: trimmed, date: writtenOn || undefined, force: forced });
+      await onQuickSaved(r.id);
+      reset();
+    } catch (e) {
+      setError(fail(e));
+      setSaving(false);
+    }
+  }, [text, writtenOn, force, onQuickSaved, reset]);
+
+  /** "Save anyway": the secret check is a false positive. */
+  const forceSubmit = useCallback(() => {
+    setForce(true);
+    if (card) void analyse(true);
+    else void quick(true);
+  }, [card, analyse, quick]);
+
   /** The text changed since the card was filled: the card no longer matches it. */
   const stale = step !== "analysing" && card !== null && text.trim() !== analysedText;
 
-  /** The one action of the panel: analyse the text, then (same shortcut) save the card. */
+  /** The one action of the panel: save the text at once; once a card was filled by hand-picked review, save it (or analyse again). */
   const submit = useCallback(() => {
-    if (!card || stale) void analyse();
+    if (!card) void quick();
+    else if (stale) void analyse();
     else void save();
-  }, [card, stale, analyse, save]);
+  }, [card, stale, quick, analyse, save]);
 
   return {
     step,
@@ -137,7 +163,8 @@ export function useCompose(today: string, onSaved: (id: string) => void | Promis
     error,
     saving,
     analyse,
-    forceAnalyse,
+    quick,
+    forceSubmit,
     save,
     reset,
   };

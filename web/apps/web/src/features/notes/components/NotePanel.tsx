@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isApiError, type Entity, type RawNote } from "@brain/api";
 import { Button, Chip, IconButton, Panel, Spinner, tokenColor, useToast } from "@brain/ui";
 import { api } from "../../../core/api";
@@ -9,6 +9,7 @@ import { familyOfTheme, familyToken } from "../../graph/families";
 import { useSession } from "../../auth/model/SessionProvider";
 import { useBrain, type Topic } from "../../graph/model/BrainProvider";
 import { LinkGroups } from "../../graph/components/LinkGroups";
+import { cardOf } from "../model/cardOf";
 import { useNote } from "../model/useNote";
 import { NoteEditor } from "./NoteEditor";
 
@@ -26,6 +27,16 @@ export function NotePanel({ id, onOpen, onClose, onEntity }: NotePanelProps) {
   const state = useNote(id, version);
   const { search, graph, topic, toggleTopic, reload } = useBrain();
   const { toast } = useToast();
+
+  // The model finished the card of a quickly saved note: show the new card.
+  const nodeReview = graph?.nodes.find((n) => n.id === id)?.review ?? "";
+  const seenReview = useRef(nodeReview);
+  useEffect(() => {
+    if (seenReview.current !== nodeReview) {
+      seenReview.current = nodeReview;
+      setVersion((v) => v + 1);
+    }
+  }, [nodeReview]);
 
   return (
     <Panel key={id} className={PANEL_POSITION} aria-live="polite">
@@ -56,6 +67,11 @@ export function NotePanel({ id, onOpen, onClose, onEntity }: NotePanelProps) {
           onTopic={toggleTopic}
           onEntity={onEntity}
           onEdit={() => setEditing(true)}
+          onConfirmed={async () => {
+            await reload();
+            setVersion((v) => v + 1);
+            toast("Card confirmed.", "success");
+          }}
           onDeleted={async () => {
             await reload();
             onClose();
@@ -76,6 +92,7 @@ function NoteBody({
   onTopic,
   onEntity,
   onEdit,
+  onConfirmed,
   onDeleted,
 }: {
   note: RawNote;
@@ -86,12 +103,27 @@ function NoteBody({
   onTopic: (t: Topic) => void;
   onEntity: (e: Entity) => void;
   onEdit: () => void;
+  onConfirmed: () => void | Promise<void>;
   onDeleted: () => void | Promise<void>;
 }) {
   const { others } = useSession();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const [confirmingCard, setConfirmingCard] = useState(false);
+  const [cardError, setCardError] = useState("");
+  const confirmCard = async () => {
+    setConfirmingCard(true);
+    setCardError("");
+    try {
+      await api.notes.update({ id: n.id, text: n.text, card: cardOf(n) }); // saving the card as it is takes the note out of the pile
+      await onConfirmed();
+    } catch (e) {
+      if (isApiError(e) && e.status === 401) return;
+      setCardError(e instanceof Error ? e.message : "Could not confirm the card.");
+    }
+    setConfirmingCard(false);
+  };
   const remove = async () => {
     setDeleting(true);
     setDeleteError("");
@@ -123,6 +155,37 @@ function NoteBody({
       )}
       <h2 className="pr-8 text-xl font-semibold leading-tight tracking-tight">{n.title}</h2>
       <p className="mb-3.5 mt-1.5 text-[13px] text-muted">{meta}</p>
+      {!n.owner && n.review && (
+        <div className="-mt-1.5 mb-3.5 rounded-md border border-line p-2.5 text-[13px]" data-testid="card-review" role="status">
+          {n.review === "analysing" ? (
+            <p className="flex items-center gap-2 text-muted">
+              <Spinner /> The model is filling the card. You can leave this page: the note is saved.
+            </p>
+          ) : (
+            <>
+              <p className="text-muted">
+                {n.review === "check"
+                  ? "The model filled this card. Check it, then confirm."
+                  : "The model did not answer, so the card is a basic one. Edit it, or keep it as it is."}
+              </p>
+              {cardError && (
+                <p role="alert" className="mt-1.5 text-danger">
+                  {cardError}
+                </p>
+              )}
+              <div className="mt-2 flex gap-2">
+                <Button size="sm" onClick={() => void confirmCard()} disabled={confirmingCard}>
+                  {confirmingCard && <Spinner />}
+                  {n.review === "check" ? "Looks good" : "Keep it"}
+                </Button>
+                <Button variant="quiet" size="sm" onClick={onEdit} disabled={confirmingCard}>
+                  Edit
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
       {n.owner && (
         <p className="-mt-1.5 mb-3.5 text-[13px] text-ok" data-testid="shared-by">
           Shared with you by {n.owner_name ?? n.owner}. You can read it, only they can change it.

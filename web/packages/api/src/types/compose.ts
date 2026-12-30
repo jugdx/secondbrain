@@ -68,6 +68,13 @@ export interface SaveRequest {
   force?: boolean;
 }
 
+/** Quick add: the text is saved at once, the model fills the card afterwards. */
+export interface QuickRequest {
+  text: string;
+  date?: string;
+  force?: boolean;
+}
+
 export interface SaveResponse {
   id: string;
 }

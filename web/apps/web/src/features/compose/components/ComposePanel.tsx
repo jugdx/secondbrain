@@ -9,19 +9,22 @@ import { ReviewCard } from "./ReviewCard";
 interface ComposePanelProps {
   open: boolean;
   onClose: () => void;
-  /** The note is saved: the caller reloads the network and opens the note. */
+  /** The note is saved with its reviewed card: the caller reloads the network and opens the note. */
   onSaved: (id: string) => void | Promise<void>;
+  /** The note is saved as it is, the card comes later: the caller reloads the network. */
+  onQuickSaved: (id: string) => void | Promise<void>;
 }
 
 const MAX_TEXT = 6000;
 
 /**
- * Adding a note in one panel next to the network: the text on top, the card the model fills under it,
- * one shortcut (⌘↵) to analyse and then to save. Closing the panel keeps the draft.
+ * Adding a note in one panel next to the network: the text on top. "Add" (⌘↵) saves it at once and the model fills the card
+ * afterwards; "Fill the card first" runs the model now and shows the card under the text to check it before saving.
+ * Closing the panel keeps the draft.
  */
-export function ComposePanel({ open, onClose, onSaved }: ComposePanelProps) {
+export function ComposePanel({ open, onClose, onSaved, onQuickSaved }: ComposePanelProps) {
   const { graph } = useBrain();
-  const c = useCompose(graph?.today ?? "", onSaved);
+  const c = useCompose(graph?.today ?? "", onSaved, onQuickSaved);
   if (!open || !graph) return null;
 
   const analysing = c.step === "analysing";
@@ -38,11 +41,11 @@ export function ComposePanel({ open, onClose, onSaved }: ComposePanelProps) {
 
   const action = analysing
     ? "Analysing, 10 to 20 seconds…"
-    : !reviewing || c.stale
-      ? reviewing
+    : !reviewing
+      ? "Add"
+      : c.stale
         ? "Analyse again"
-        : "Analyse"
-      : "Add to the network";
+        : "Add to the network";
 
   return (
     <Panel
@@ -56,7 +59,8 @@ export function ComposePanel({ open, onClose, onSaved }: ComposePanelProps) {
         </IconButton>
         <h2 className="pr-8 text-xl font-semibold leading-tight tracking-tight">New note</h2>
         <p className="mb-3 mt-1 text-[13px] text-muted">
-          Write as you think (in French for now). The model fills the card, you check it, then add.
+          Write as you think (in French for now). The note is saved at once. The model fills its card in the background and you
+          check it later from the To check pile.
         </p>
         <TextArea
           prose
@@ -95,13 +99,23 @@ export function ComposePanel({ open, onClose, onSaved }: ComposePanelProps) {
 
       <div className="flex items-center justify-end gap-2 border-t border-line p-3">
         {c.error?.canForce && (
-          <Button variant="quiet" onClick={c.forceAnalyse}>
+          <Button variant="quiet" onClick={c.forceSubmit}>
             Save anyway
           </Button>
         )}
         {c.text && !c.saving && (
           <Button variant="ghost" onClick={c.reset} disabled={analysing} title="Throw the draft away">
             Discard
+          </Button>
+        )}
+        {!reviewing && (
+          <Button
+            variant="quiet"
+            onClick={() => void c.analyse()}
+            disabled={analysing || c.saving || !c.text.trim()}
+            title="Run the model now and check the card before saving"
+          >
+            Fill the card first
           </Button>
         )}
         <Button onClick={c.submit} disabled={analysing || c.saving || !c.text.trim()}>

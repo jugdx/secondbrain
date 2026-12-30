@@ -23,6 +23,7 @@ import json
 import mimetypes
 import os
 import pathlib
+import queue
 import sys
 import threading
 import time
@@ -74,6 +75,9 @@ class App:
         self.token, self.ollama_url, self.model = token, ollama_url, model
         self.label, self.planner, self.timeout = label, planner, timeout
         self._today = today
+        self._jobs, self._worker, self._job_lock = queue.Queue(), None, threading.Lock()
+        for job in self.store.pending_analysis():            # saved quickly before a restart: the model still has to fill them
+            self._enqueue(*job)
 
     # ------------------------------------------------------------ accounts: who is who, one vault each
     @property
@@ -219,7 +223,8 @@ class App:
         nodes = [{"id": n["id"], "title": n["title"], "written_on": n["written_on"], "date": n["event_date"] or n["written_on"],
                   "kind": n["kind"], "themes": n["themes"], "entities": [e["name"] for e in n["entities"]],
                   "status": n["status"], "degree": deg.get(n["id"], 0), "tone": n["feeling"]["label"],
-                  "owner": n["owner"], "owner_name": self._owner_name(n["owner"]), "shared_with": n["shared_with"]} for n in notes]
+                  "owner": n["owner"], "owner_name": self._owner_name(n["owner"]), "shared_with": n["shared_with"],
+                  "review": "" if n["owner"] else n["review"]} for n in notes]
         return {"label": self.label, "nodes": nodes, "errors": self.store.errors, "today": self.today(),
                 "embeddings": self.store.embedding_status(),
                 "links": [{"source": l["a"], "target": l["b"], "weight": l["weight"], "why": l["why"], "types": l["types"],
@@ -233,6 +238,7 @@ class App:
         keep = ("id", "title", "written_on", "text", "kind", "event_date", "date_uncertain", "confidence", "entities", "themes",
                 "keywords", "feeling", "status", "attribute", "value", "shared_with", "owner")
         out = {k: n[k] for k in keep}
+        out["review"] = "" if n["owner"] else n["review"]
         out["owner_name"] = self._owner_name(n["owner"])
         out["neighbors"] = self.store.neighbors(note_id)
         return out
@@ -294,6 +300,53 @@ class App:
         replace = body.get("id") if isinstance(body.get("id"), str) else None   # editing: not linked to its own old version
         _, links = self.store.preview_links(card, text, written_on, replace_id=replace)
         return {"card": public_card(card), "links": links, "warning": warning, "written_on": written_on}
+
+    # ------------------------------------------------------------ quick add: save now, the model fills the card afterwards
+    def quick(self, body):
+        """Saves the text at once with a basic card; a background worker asks the model for the real one (the note then waits in the
+        "to check" pile). Nothing here waits for the model."""
+        text, written_on = self._text(body), self._date(body)
+        self._check_secrets(text, bool(body.get("force")))
+        card = schema.clean({}, text, written_on, self.store.themes, self.store.engine_registry)
+        card["title"] = gs.one_title("", text)
+        card["review"] = "analysing"
+        try:
+            nid = self.store.add(card, text, written_on)
+        except (gs.StoreError, OSError) as e:
+            raise ApiError(500, f"Could not write the note: {e}")
+        self._enqueue(nid, text, written_on)
+        self._changed()
+        return {"id": nid}
+
+    def _enqueue(self, nid, text, written_on):
+        self._jobs.put((nid, text, written_on))
+        with self._job_lock:
+            if self._worker is None or not self._worker.is_alive():
+                self._worker = threading.Thread(target=self._work, daemon=True, name="card-worker")
+                self._worker.start()
+
+    def _work(self):
+        while True:
+            try:
+                nid, text, written_on = self._jobs.get(timeout=60)
+            except queue.Empty:
+                return                                           # started again by the next quick note
+            try:
+                self._analyse(nid, text, written_on)
+            except Exception as e:                               # one bad note must not stop the others
+                print(f"card of {nid}: {e}", file=sys.stderr)
+
+    def _analyse(self, nid, text, written_on):
+        system = schema.build_prompt(self.store.themes, self.store.engine_registry, written_on, self.themes_help)
+        state = "check"
+        try:
+            raw = ollama.chat_json(self.ollama_url, self.model, system, text, schema.build_schema(self.store.themes), self.timeout, retries=1)
+        except RuntimeError:
+            raw, state = {}, "failed"
+        card = schema.clean(raw, text, written_on, self.store.themes, self.store.engine_registry)
+        card["title"] = gs.one_title(card.get("title"), text)
+        if self.store.finish_analysis(nid, card, text, state):
+            self._changed()
 
     def links(self, body):
         text, written_on = self._text(body), self._date(body)
@@ -566,6 +619,7 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                     return self._json(200, app.login(body, fail_delay))
                 routes = {"/api/search": lambda: me.search(body.get("q")), "/api/preview": lambda: me.preview(body),
                           "/api/links": lambda: me.links(body), "/api/save": lambda: me.save(body),
+                          "/api/quick": lambda: me.quick(body),
                           "/api/update": lambda: me.update(body), "/api/delete": lambda: me.delete(body),
                           "/api/registry/preview": lambda: me.registry_preview(body),
                           "/api/registry/save": lambda: me.registry_save(body),

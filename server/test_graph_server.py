@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -393,6 +394,65 @@ class ServerTests(unittest.TestCase):
         self.assertTrue(nid)                                    # saving never depends on Ollama
         _, links = st.preview_links({"title": "Dino", "kind": "observation", "entities": [], "themes": []}, "Un dino", "2026-12-26")
         self.assertIsInstance(links, list)
+
+    # --- quick add: saved at once, the card is filled afterwards
+    def wait_for_review(self, nid, state, seconds=8):
+        end = time.time() + seconds
+        while time.time() < end:
+            n = self.call("/api/note?id=" + nid)[1]
+            if n["review"] == state:
+                return n
+            time.sleep(0.05)
+        self.fail(f"the note never reached the state {state!r}: {n['review']!r}")
+
+    def test_quick_note_is_saved_at_once_then_filled_by_the_model(self):
+        text = "Ce soir Noé a joué à un jeu de pirates, il a posé plein de questions."
+        s, r, _ = self.call("/api/quick", {"text": text})
+        self.assertEqual(s, 200, r)
+        s, n, _ = self.call("/api/note?id=" + r["id"])
+        self.assertEqual(n["text"], text)                                      # already in the vault
+        self.assertIn(n["review"], ("analysing", "check"))
+        n = self.wait_for_review(r["id"], "check")
+        self.assertEqual(n["title"], "Noé joue à un jeu de pirates")           # the model's card replaced the basic one
+        self.assertEqual(n["themes"], ["children", "screens", "sleep", "gifts"])
+        g = self.call("/api/graph")[1]
+        self.assertEqual(next(x for x in g["nodes"] if x["id"] == r["id"])["review"], "check")
+        self.assertEqual(next(x for x in g["nodes"] if x["id"] == "A01")["review"], "")
+        # confirming = saving the card: the note leaves the pile
+        card = {k: n[k] for k in ("title", "kind", "event_date", "confidence", "entities", "themes", "keywords", "feeling")}
+        self.assertEqual(self.call("/api/update", {"id": r["id"], "text": text, "card": card})[0], 200)
+        self.assertEqual(self.call("/api/note?id=" + r["id"])[1]["review"], "")
+        self.assertNotIn("review", (self.vault / "notes" / f"{r['id']}.md").read_text(encoding="utf-8"))
+
+    def test_quick_note_survives_a_model_that_does_not_answer(self):
+        FakeOllama.mode = "down"
+        s, r, _ = self.call("/api/quick", {"text": "Une idée à ne pas perdre: appeler le garage mardi."})
+        self.assertEqual(s, 200)
+        n = self.wait_for_review(r["id"], "failed")
+        self.assertTrue(n["title"].startswith("Une idée à ne pas perdre"))        # the basic card stays
+
+    def test_quick_note_refuses_a_secret_and_an_empty_text(self):
+        self.assertEqual(self.call("/api/quick", {"text": "mdp: ghp_" + "a" * 36})[0], 422)
+        self.assertEqual(self.call("/api/quick", {"text": "  "})[0], 400)
+
+    def test_the_model_never_overwrites_a_note_that_was_edited_meanwhile(self):
+        st = self.app.store
+        nid = st.add({"title": "Brouillon", "kind": "fact", "entities": [], "themes": [], "review": "analysing"}, "Texte d'origine", "2026-12-27")
+        self.assertEqual(st.pending_analysis(), [(nid, "Texte d'origine", "2026-12-27")])
+        self.call("/api/update", {"id": nid, "text": "Texte corrigé", "card": {"title": "Mon titre"}})   # the person got there first
+        self.assertFalse(st.finish_analysis(nid, {"title": "Titre du modèle", "kind": "fact", "entities": [], "themes": []}, "Texte d'origine", "check"))
+        self.assertEqual(self.call("/api/note?id=" + nid)[1]["title"], "Mon titre")
+
+    def test_notes_still_waiting_are_analysed_after_a_restart(self):
+        self.app.store.add({"title": "En attente", "kind": "fact", "entities": [], "themes": [], "review": "analysing"},
+                           "Noé a dessiné un bateau pirate.", "2026-12-27")
+        app = gsv.App(str(self.vault), TOKEN, f"http://127.0.0.1:{self.ollama.server_address[1]}", "m", today="2026-12-27", timeout=10)
+        end = time.time() + 8
+        while time.time() < end and app.store.pending_analysis():
+            time.sleep(0.05)
+        self.assertEqual(app.store.pending_analysis(), [])
+        app.store.reload()
+        self.assertEqual([n["review"] for n in app.store.notes if n["title"] == "Noé joue à un jeu de pirates"], ["check"])
 
     def test_preview_includes_meaning_links_and_quality(self):
         calls = []

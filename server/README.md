@@ -82,7 +82,8 @@ All routes except `/healthz` need `Authorization: Bearer <token>`.
 | `POST /api/search` | question → notes found + how the question was understood |
 | `POST /api/preview` | the model fills the card of a new note (10 to 20 s) |
 | `POST /api/links` | links the note would get, without writing anything (`id`: when editing, ignores the note itself) |
-| `POST /api/save` | saves the note |
+| `POST /api/save` | saves the note with the card you checked |
+| `POST /api/quick` | quick add: saves the text at once with a basic card (`review: "analysing"`); a background worker asks the model for the real card, then the note is `review: "check"` (or `"failed"` if the model did not answer) until `/api/update` confirms it. Notes still waiting after a restart are analysed again. `GET /api/graph` and `/api/note` expose `review` |
 | `POST /api/update` | rewrites a note (`id`, `text`, `card`): same id, same writing date, links and vectors recomputed |
 | `POST /api/delete` | deletes a note (`id`): the file moves to `<vault>/trash/`, nothing is erased; put it back in `notes/` to restore it |
 | `GET /api/registry` | the registry with the number of notes of each entry, and the names found in notes but not registered |

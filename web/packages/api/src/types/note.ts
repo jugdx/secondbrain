@@ -1,4 +1,4 @@
-import type { Confidence, LinkQuality, LinkTier, Status } from "./graph";
+import type { Confidence, LinkQuality, LinkTier, ReviewState, Status } from "./graph";
 
 export interface Entity {
   name: string;
@@ -44,4 +44,5 @@ export interface RawNote {
   owner_name: string | null;
   /** Account ids you share this note with (your notes only). */
   shared_with: string[];
+  review: ReviewState;
 }

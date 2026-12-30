@@ -90,6 +90,16 @@ export function BrainProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // While the model fills the card of a quickly saved note, look again every few seconds (without the loading state).
+  const waiting = graph?.nodes.some((n) => n.review === "analysing") ?? false;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => {
+      api.graph.get().then(setGraph, () => undefined);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [waiting]);
+
   const runSearch = useCallback(async (q: string) => {
     const seq = ++searchSeq.current;
     setSearching(true);

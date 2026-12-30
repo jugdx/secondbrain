@@ -3,6 +3,7 @@ import type {
   LinksResponse,
   PreviewRequest,
   PreviewResponse,
+  QuickRequest,
   SaveRequest,
   SaveResponse,
   UpdateRequest,
@@ -41,6 +42,8 @@ export interface BrainApi {
     preview(req: PreviewRequest, signal?: AbortSignal): Promise<PreviewResponse>;
     links(req: LinksRequest, signal?: AbortSignal): Promise<LinksResponse>;
     save(req: SaveRequest): Promise<SaveResponse>;
+    /** Saves the text at once with a basic card; the server asks the model for the real one in the background. */
+    quick(req: QuickRequest): Promise<SaveResponse>;
     /** Rewrites a note (same id, same writing date). */
     update(req: UpdateRequest): Promise<UpdateResponse>;
     /** Deletes a note. The real server keeps the file in a trash folder. */

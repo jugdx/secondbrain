@@ -190,7 +190,7 @@ try:
         page.get_by_role("button", name="Add", exact=True).click()
         page.get_by_role("textbox", name="Note").fill("Ce soir Noé a joué à un jeu de pirates, il a posé plein de questions.")
         page.screenshot(path=str(SHOTS / "4_add_text.png"))
-        page.keyboard.press("Control+Enter")                      # one shortcut to analyse ...
+        page.get_by_role("button", name="Fill the card first").click()      # check the card before saving ...
         expect(page.get_by_label("Title")).to_have_value("Noé joue à un jeu de pirates", timeout=15000)
         expect(page.get_by_text("Will link to")).to_be_visible(timeout=8000)
         check("the card appears under the text, which stays editable", page.get_by_role("textbox", name="Note").is_editable())
@@ -211,7 +211,7 @@ try:
         page.get_by_label("Themes").press("Enter")
         page.get_by_label("People and things").fill("Garage Martin")
         page.get_by_label("People and things").press("Enter")
-        page.keyboard.press("Control+Enter")                      # ... and the same one to save
+        page.keyboard.press("Control+Enter")                      # ... then one shortcut to save it
         expect(page.locator("aside h2")).to_contain_text("Noé joue à un jeu de pirates", timeout=15000)
         expect(page.get_by_role("status").filter(has_text="notes")).to_contain_text("86 notes", timeout=8000)
         check("note added (86 notes) and opened", True)
@@ -409,6 +409,24 @@ try:
         a_panel.get_by_role("button", name="Merge into one").click()
         expect(a_panel.get_by_role("button", name=re.compile("^Tram.*merged with yours"))).to_be_visible(timeout=8000)
         check("... and merge into one entry", a_panel.locator("section[aria-label='To check']").count() == 0)
+
+        # quick add: saved at once, the card comes afterwards and waits in the "To check" pile
+        owner.goto(base2 + "/")
+        owner.get_by_role("button", name="Add", exact=True).click()
+        owner.get_by_role("textbox", name="Note").fill("Idée en vrac : appeler le garage mardi pour le pneu.")
+        owner.keyboard.press("Control+Enter")
+        expect(owner.get_by_text("Saved. The model is filling the card.")).to_be_visible(timeout=8000)
+        expect(owner.get_by_role("button", name=re.compile(r"^To check \(1\)"))).to_be_visible(timeout=8000)
+        check("a quick note is saved at once and waits in the To check pile", True)
+        owner.get_by_role("button", name=re.compile(r"^To check")).click()
+        expect(owner.get_by_role("heading", name="To check")).to_be_visible()
+        owner.screenshot(path=str(SHOTS / "15_to_check.png"))
+        o_panel.get_by_role("button").filter(has_text="card to check").first.click()
+        expect(o_panel.get_by_test_id("card-review")).to_contain_text("The model filled this card", timeout=15000)
+        o_panel.get_by_role("button", name="Looks good").click()
+        expect(owner.get_by_text("Card confirmed.")).to_be_visible(timeout=8000)
+        expect(o_panel.get_by_test_id("card-review")).to_have_count(0)
+        check("confirming the card takes the note out of the pile", owner.get_by_role("button", name=re.compile(r"^To check")).count() == 0)
 
         alice.get_by_role("button", name="Sign out").click()
         expect(alice.get_by_role("heading", name="Sign in")).to_be_visible()

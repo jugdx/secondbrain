@@ -11,6 +11,8 @@ import { TopicPill } from "./graph/components/TopicPill";
 import { useBrain } from "./graph/model/BrainProvider";
 import { useSelection } from "./graph/model/useSelection";
 import { NotePanel } from "./notes/components/NotePanel";
+import { PilePanel } from "./notes/components/PilePanel";
+import { pileOf } from "./notes/model/pile";
 import { PeoplePanel, type PeopleView } from "./people/components/PeoplePanel";
 import { ResultsPanel } from "./search/components/ResultsPanel";
 import { SearchBar } from "./search/components/SearchBar";
@@ -23,9 +25,12 @@ export function Explorer() {
   const { user, lock } = useSession();
   const [composing, setComposing] = useState(false);
   const [people, setPeople] = useState<PeopleView | null>(null);
+  const [pileOpen, setPileOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
 
-  const panelOpen = selectedId !== null || search !== null || people !== null;
+  const pile = pileOpen && !search; // a search takes the panel
+  const toCheck = graph ? pileOf(graph.nodes).length : 0;
+  const panelOpen = selectedId !== null || search !== null || people !== null || pile;
 
   // Shortcuts: "/" to search, Escape to clear the highlight, then close the note, then the search.
   useEffect(() => {
@@ -33,6 +38,7 @@ export function Explorer() {
       if (document.querySelector("dialog[open]") || composing) return;
       if (e.key === "Escape") {
         if (people) setPeople(null);
+        else if (pile) setPileOpen(false);
         else if (topic) clearTopic();
         else if (selectedId) select(null);
         else if (search) clearSearch();
@@ -43,7 +49,7 @@ export function Explorer() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [selectedId, search, topic, people, composing, select, clearSearch, clearTopic]);
+  }, [selectedId, search, topic, people, pile, composing, select, clearSearch, clearTopic]);
 
   /** A person or a thing of a note: its notes are highlighted and its page opens next to the network. */
   const openEntity = (e: Entity) => {
@@ -71,11 +77,31 @@ export function Explorer() {
 
   return (
     <>
-      <GraphView selectedId={selectedId} onSelect={select} panelOpen={panelOpen || composing} />
+      <GraphView selectedId={selectedId} onSelect={(id) => { setPileOpen(false); select(id); }} panelOpen={panelOpen || composing} />
 
       <TopBar>
         <SearchBar inputRef={searchInput} onClear={() => select(null)} />
-        <Button variant="quiet" onClick={() => setPeople({ mode: "list" })} title="The people and things your notes mention">
+        {toCheck > 0 && (
+          <Button
+            variant="quiet"
+            onClick={() => {
+              setPeople(null);
+              select(null);
+              setPileOpen(true);
+            }}
+            title="Notes saved quickly: check the card the model filled"
+          >
+            To check ({toCheck})
+          </Button>
+        )}
+        <Button
+          variant="quiet"
+          onClick={() => {
+            setPileOpen(false);
+            setPeople({ mode: "list" });
+          }}
+          title="The people and things your notes mention"
+        >
           <span className="max-desk:hidden">People and things</span>
           <span className="desk:hidden">People</span>
         </Button>
@@ -106,6 +132,14 @@ export function Explorer() {
             if (topic?.kind === "entity") pickTopic({ kind: "entity", value: name });
           }}
         />
+      ) : !composing && pile ? (
+        <PilePanel
+          onClose={() => setPileOpen(false)}
+          onOpen={(id) => {
+            setPileOpen(false);
+            select(id);
+          }}
+        />
       ) : !composing && selectedId ? (
         <NotePanel id={selectedId} onOpen={select} onClose={() => select(null)} onEntity={openEntity} />
       ) : (
@@ -128,6 +162,11 @@ export function Explorer() {
       <ComposePanel
         open={composing}
         onClose={() => setComposing(false)}
+        onQuickSaved={async () => {
+          setComposing(false);
+          await reload();
+          toast("Saved. The model is filling the card.", "success");
+        }}
         onSaved={async (id) => {
           setComposing(false);
           clearSearch();
