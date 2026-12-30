@@ -54,6 +54,25 @@ class AccountsUnitTests(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def test_the_command_line_checks_the_id_before_asking_for_a_password(self):
+        import contextlib, io
+        from unittest import mock
+        asked = []
+        ask = lambda *a, **k: asked.append(1) or "a-long-enough-password"
+        run = lambda *args: acc.main(["--vault", self.tmp, *args])
+        with mock.patch.object(acc.getpass, "getpass", ask), contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit) as bad:
+                run("add", "1bad id")
+            self.assertEqual(asked, [])                                    # refused without asking
+            self.assertIn("lowercase", str(bad.exception))
+            run("add", "JuGdx", "--name", "Julien", "--admin")             # uppercase is folded
+        self.assertEqual(self.a.ids(), ["jugdx"])
+        self.assertIn("lowercase: jugdx", out.getvalue())
+        with mock.patch.object(acc.getpass, "getpass", ask), self.assertRaises(SystemExit) as dup:
+            run("add", "JUGDX")
+        self.assertIn("already exists", str(dup.exception))
+        self.assertEqual(len(asked), 2)                                    # only the one successful add asked (password + confirmation)
+
     def test_no_file_means_a_single_user_server(self):
         self.assertFalse(self.a.enabled())
         self.assertEqual(self.a.ids(), [])

@@ -172,19 +172,24 @@ class Accounts:
         self._stamp = None
         self._load()
 
-    def add(self, uid, name, password, admin=False):
+    def check_new(self, uid, admin=False):
+        """Everything that can refuse a new account except the password, so the command line can say so before it asks for one."""
         self._load()
         if not ID_RE.match(uid or ""):
             raise AccountError("The id is 2 to 32 characters: a lowercase letter first, then letters, digits, - or _.")
         if uid in self._users:
             raise AccountError(f"{uid} already exists.")
-        if len(password or "") < MIN_PASSWORD:
-            raise AccountError(f"The password needs {MIN_PASSWORD} characters at least.")
         if admin and self.admin_id():
             raise AccountError(f"{self.admin_id()} already owns the main vault: there is one admin account.")
         vault = "." if admin else f"users/{uid}"
         if not admin and (self.root / vault).exists() and any((self.root / vault).iterdir()):
             raise AccountError(f"The folder {self.root / vault} already exists and is not empty: move it away or pick another id.")
+        return vault
+
+    def add(self, uid, name, password, admin=False):
+        vault = self.check_new(uid, admin)
+        if len(password or "") < MIN_PASSWORD:
+            raise AccountError(f"The password needs {MIN_PASSWORD} characters at least.")
         users = {**self._users, uid: {"name": (name or uid).strip()[:60] or uid, "hash": hash_password(password), "vault": vault}}
         (self.root / vault / "notes").mkdir(parents=True, exist_ok=True)
         self._write(users)
@@ -234,8 +239,12 @@ def main(argv=None):
             if not acc.ids():
                 print("No account: the server is in single-user mode (BRAIN_TOKEN only).")
         elif a.cmd == "add":
-            acc.add(a.id, a.name, _ask_password(), a.admin)
-            print(f"Account {a.id} created. Restart is not needed.")
+            uid = a.id.strip().lower()                       # sign-in names are lowercase: JuGdx and jugdx are the same person
+            acc.check_new(uid, a.admin)                        # refuse a bad id before asking for a password
+            if uid != a.id:
+                print(f"The id is written in lowercase: {uid}")
+            acc.add(uid, a.name, _ask_password(), a.admin)
+            print(f"Account {uid} created. Restart is not needed.")
         elif a.cmd == "passwd":
             acc.set_password(a.id, _ask_password())
             print(f"Password of {a.id} changed: its open sessions are signed out.")

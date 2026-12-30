@@ -42,7 +42,7 @@ docker exec -it secondbrain-api python3 accounts.py --vault /vault list
 - `--admin` is for **your** account, once: it takes over the existing vault. Create it first.
 - No restart is needed: the server reads `users.json` again when it changes.
 - `passwd ID` changes a password (and signs the account out); `remove ID` removes the sign-in but keeps the notes on disk.
-- Ids are lowercase letters, digits, `-` and `_`. Passwords need 10 characters at least.
+- Ids are lowercase letters, digits, `-` and `_`. `add` writes your id in lowercase and checks it before it asks for a password, which needs 10 characters at least.
 
 ## Share something
 
