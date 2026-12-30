@@ -146,6 +146,7 @@ class Store:
         self.registry = registry if registry is not None else {}
         self.foreign = foreign
         self.foreign_registry = {}
+        self.foreign_notes = []
         self.errors = []
         self._lock = threading.Lock()          # protects the state read by requests
         self._wlock = threading.Lock()         # one write at a time
@@ -222,10 +223,49 @@ class Store:
                 if n["id"] in self._vecs and self._vecs[n["id"]][0] == self._hash(n)}
 
     # ------------------------------------------------------------ reading
+    @staticmethod
+    def _points_to(ref, owner, name):
+        return isinstance(ref, dict) and ref.get("owner") == owner and ref.get("name") == name
+
+    def _effective(self, foreign=None, own=None):
+        """``(registry the engine reads, merges)``: our entries plus what other accounts share with us, one entry per person or thing.
+
+        A shared entry and an entry of ours that match (same name or an alias in common) become one, named as the shared one,
+        with the aliases of both. Ours stays in our file, unchanged: it is used again if the sharing stops.
+        ``merges`` lists each pair with its plan; ``resolved`` is true once the person chose what to keep (or said they differ)."""
+        foreign = self.foreign_registry if foreign is None else foreign
+        own = self.registry if own is None else own
+        out, merges, used = {}, [], set()
+        for fname, finfo in foreign.items():
+            entry = {**finfo, "name": fname}
+            for lname, linfo in own.items():
+                if lname in used or any(self._points_to(r, finfo.get("owner"), fname) for r in linfo.get("not_same_as") or []):
+                    continue
+                if not schema.entry_keys(lname, linfo) & schema.entry_keys(entry["name"], entry):
+                    continue
+                used.add(lname)
+                plan = schema.merge_plan({**linfo, "name": lname}, entry)
+                resolved = self._points_to(linfo.get("merged_into"), finfo.get("owner"), fname)
+                merged = dict(plan["entry"])
+                if resolved:                                   # the choice was made: the shared entry holds the result, only the aliases add up
+                    merged.update({f: entry.get(f, "") for f in ("category", "description", "date")})
+                merges.append({"local": lname, "owner": finfo.get("owner"), "foreign": fname, "plan": plan, "resolved": resolved,
+                               "review": not plan["simple"] and not resolved})
+                entry = {**entry, **merged}
+            out.setdefault(fname, entry)
+        for lname, linfo in own.items():
+            if lname not in used:
+                out.setdefault(lname, linfo)
+        return out, merges
+
     @property
     def engine_registry(self):
-        """What the engine reads: our entries, plus the ones other accounts share with us (ours win on the same name)."""
-        return {**self.foreign_registry, **self.registry}
+        """What the engine reads: our entries and the shared ones, merged."""
+        return self._effective()[0]
+
+    def pending_merges(self):
+        """Merges with real differences that nobody has settled yet."""
+        return [m for m in self._effective()[1] if m["review"]]
 
     def reload(self):
         notes, errors = [], []
@@ -236,6 +276,7 @@ class Store:
             except Exception as e:                       # a broken vault of another account must not break ours
                 errors.append(f"shared notes: {e}")
                 foreign_notes, self.foreign_registry = [], {}
+        self.foreign_notes = foreign_notes
         registry = self.engine_registry
         for p in sorted(self.dir.glob("*.md")):
             try:
@@ -355,16 +396,19 @@ class Store:
                 count[k] = count.get(k, 0) + 1
                 cat.setdefault(k, e["category"])
                 shown.setdefault(k, e["name"])
-        registry = self.registry
+        effective, merges = self._effective()
+        merged_local = {m["local"] for m in merges}
         entries = [{"name": name, "category": info.get("category", "object"), "aliases": list(info.get("aliases", [])),
                     "description": info.get("description", ""), "date": info.get("date", ""),
-                    "shared_with": clean_shared(info.get("shared_with")), "owner": None,
-                    "notes": count.get(schema.fold(name), 0)} for name, info in registry.items()]
-        for name, info in self.foreign_registry.items():            # what other accounts share with us: shown, never edited here
-            if name not in registry:
-                entries.append({"name": name, "category": info.get("category", "object"), "aliases": list(info.get("aliases", [])),
-                                "description": info.get("description", ""), "date": info.get("date", ""),
-                                "shared_with": [], "owner": info.get("owner"), "notes": count.get(schema.fold(name), 0)})
+                    "shared_with": clean_shared(info.get("shared_with")), "owner": None, "review": False, "merged_from": [],
+                    "notes": count.get(schema.fold(name), 0)} for name, info in self.registry.items() if name not in merged_local]
+        for name, info in self.foreign_registry.items():            # shared with us: both accounts can edit them
+            e = effective[name]
+            mine = [m for m in merges if m["foreign"] == name and m["owner"] == info.get("owner")]
+            entries.append({"name": name, "category": e.get("category", "object"), "aliases": list(e.get("aliases", [])),
+                            "description": e.get("description", ""), "date": e.get("date", ""), "shared_with": [],
+                            "owner": info.get("owner"), "via": info.get("via", "entry"), "review": any(m["review"] for m in mine),
+                            "merged_from": [m["local"] for m in mine], "notes": count.get(schema.fold(name), 0)})
         known = {schema.fold(n) for n in self.engine_registry} | {schema.fold(a) for i in self.engine_registry.values() for a in i.get("aliases", [])}
         unregistered = sorted(({"name": shown[k], "category": cat[k], "notes": c} for k, c in count.items() if k not in known),
                               key=lambda e: (-e["notes"], e["name"].lower()))
@@ -387,6 +431,9 @@ class Store:
                 if other != previous and schema.fold(other) == schema.fold(a):
                     raise StoreError(f"\"{a}\" is the name of \"{other}\": an alias cannot be the name of another entry.")
         value = {"category": entry["category"], "aliases": aliases}
+        for key in ("merged_into", "not_same_as"):                      # an edit does not undo a decision about a shared entry
+            if previous and reg[previous].get(key):
+                value[key] = reg[previous][key]
         if entry["description"]:
             value["description"] = entry["description"]
         if entry["date"]:
@@ -414,18 +461,55 @@ class Store:
     def registry_preview(self, entry, previous=None):
         """Notes that would start (or stop) being linked to this entry if it were saved as it is. Writes nothing."""
         after = self._registry_after(entry, previous)
-        was, now = previous or entry["name"], entry["name"]
+        cards = [(nid, nid, written_on, card, text) for nid, written_on, card, text in self._read_cards()]
+        return self._link_diff(cards, self.engine_registry, self._effective(own=after)[0], previous or entry["name"], entry["name"])
+
+    def registry_preview_shared(self, entry, previous):
+        """The same for a shared entry that we edit too: only the notes we can see (ours and the ones shared with us)."""
+        if previous not in self.foreign_registry:
+            raise StoreError("This entry is not shared with you any more.")
+        aliases = list(entry["aliases"])
+        if previous != entry["name"] and schema.fold(previous) not in {schema.fold(a) for a in aliases}:
+            aliases.insert(0, previous)
+        theirs = {n: i for n, i in self.foreign_registry.items() if n != previous}
+        theirs[entry["name"]] = {**self.foreign_registry[previous], "category": entry["category"], "aliases": aliases,
+                                 "description": entry["description"], "date": entry["date"]}
+        cards = [(nid, nid, w, c, t) for nid, w, c, t in self._read_cards()]
+        cards += [(f"{owner}:{nid}", f"{owner}:{nid}", w, c, t) for owner, nid, w, c, t in self.foreign_notes]
+        return self._link_diff(cards, self.engine_registry, self._effective(foreign=theirs)[0], previous, entry["name"])
+
+    def _link_diff(self, cards, before_registry, after_registry, was, now):
         gained, lost = [], []
-        for nid, written_on, card, text in self._read_cards():
-            before = {e["name"] for e in to_graph_note(nid, written_on, card, text, self.themes, self.engine_registry)["entities"]}
-            later = to_graph_note(nid, written_on, card, text, self.themes, {**self.foreign_registry, **after})
+        for shown, nid, written_on, card, text in cards:
+            before = {e["name"] for e in to_graph_note(nid, written_on, card, text, self.themes, before_registry)["entities"]}
+            later = to_graph_note(nid, written_on, card, text, self.themes, after_registry)
             names = {e["name"] for e in later["entities"]}
-            item = {"id": nid, "title": later["title"]}
+            item = {"id": shown, "title": later["title"]}
             if now in names and was not in before:
                 gained.append(item)
             elif was in before and now not in names:
                 lost.append(item)
         return {"gained": gained, "lost": lost}
+
+    def registry_settle(self, name, owner, foreign, same):
+        """Record the person's decision about one of our entries and a shared one that match.
+        ``same``: they are one (the shared entry stands for ours now). Otherwise they stay two separate entries."""
+        with self._wlock:
+            if name not in self.registry:
+                raise StoreError("This entry does not exist any more.")
+            reg = {n: dict(i) for n, i in self.registry.items()}
+            ref = {"owner": owner, "name": foreign}
+            if same:
+                reg[name]["merged_into"] = ref
+                reg[name]["not_same_as"] = [r for r in reg[name].get("not_same_as") or [] if not self._points_to(r, owner, foreign)]
+                if not reg[name]["not_same_as"]:
+                    del reg[name]["not_same_as"]
+            else:
+                reg[name].pop("merged_into", None)
+                reg[name]["not_same_as"] = [*(r for r in reg[name].get("not_same_as") or [] if not self._points_to(r, owner, foreign)), ref]
+            self._write_registry(reg)
+            self.registry = reg
+            self.reload()
 
     def registry_save(self, entry, previous=None):
         """Add or edit an entry. A new name is written in every note that has the old one (the old name stays as an alias)."""

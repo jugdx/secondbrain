@@ -399,7 +399,7 @@ export const mockApi: BrainApi = {
       const e = checkEntry(req);
       const carried = req.previous ?? e.name;
       const gained = gainedNotes(e.name, e.aliases, carried);
-      const entry: RegistryEntry = { ...e, owner: null, notes: 0 };
+      const entry: RegistryEntry = { ...e, owner: null, review: false, merged_from: [], notes: 0 };
       const at = registry.entries.findIndex((x) => x.name === req.previous);
       registry = {
         ...registry,
@@ -419,6 +419,11 @@ export const mockApi: BrainApi = {
       };
       refreshRegistry();
       return structuredClone(registry);
+    },
+    async merge() {
+      requireToken();
+      await wait(200);
+      return structuredClone(registry); // the demo has one account: nothing to merge
     },
     async remove(name) {
       requireToken();

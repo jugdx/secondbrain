@@ -6,11 +6,14 @@ import { PANEL_POSITION } from "../../../components/layout/panelClasses";
 import { CATEGORY } from "../../../lib/labels";
 import { useRegistry } from "../model/useRegistry";
 import { EntityEditor } from "./EntityEditor";
+import { MergeEditor } from "./MergeEditor";
 
 /** What the panel shows: the list, or the form of one person or thing (`name` null: a new one). */
 export type PeopleView =
   | { mode: "list" }
-  | { mode: "edit"; name: string | null; initial?: { name: string; category: string }; back: "list" | "note" };
+  | { mode: "edit"; name: string | null; initial?: { name: string; category: string }; back: "list" | "note" }
+  /** Two matching entries (yours, then a shared one) to settle. */
+  | { mode: "merge"; local: string; owner: string };
 
 interface PeoplePanelProps {
   view: PeopleView;
@@ -44,6 +47,18 @@ export function PeoplePanel({ view, onView, onSaved }: PeoplePanelProps) {
   let body;
   if (!list) {
     body = error ? <p className="text-[13px] text-danger">{error}</p> : <p className="text-[13px] text-muted">Loading…</p>;
+  } else if (view.mode === "merge") {
+    const review = list.reviews.find((r) => r.local === view.local && r.owner === view.owner);
+    body = review ? (
+      <MergeEditor review={review} backLabel="Back to the list" onBack={() => backToList()} onDone={backToList} />
+    ) : (
+      <div className="flex flex-col gap-3">
+        <p className="text-[13px] text-muted">Nothing to merge here any more.</p>
+        <Button variant="quiet" size="sm" className="self-start" onClick={() => backToList()}>
+          Back to the list
+        </Button>
+      </div>
+    );
   } else if (view.mode === "edit") {
     const entry = view.name === null ? null : (list.entries.find((e) => e.name === view.name) ?? null);
     const seen = view.name === null ? undefined : list.unregistered.find((u) => u.name === view.name);
@@ -92,6 +107,24 @@ export function PeoplePanel({ view, onView, onSaved }: PeoplePanelProps) {
             Add
           </Button>
         </div>
+        {list.reviews.length > 0 && (
+          <section aria-label="To check" className="mb-3 rounded-md border border-line p-2.5">
+            <h3 className="mb-1 text-[13px] font-semibold text-muted">To check</h3>
+            <p className="mb-1.5 text-[13px] text-muted">
+              These look like the same person or thing as one of yours, but they differ. Until you decide, the shared one is used.
+            </p>
+            <ul className="m-0 list-none p-0">
+              {list.reviews.map((r) => (
+                <ListRow
+                  key={`${r.owner}:${r.foreign}:${r.local}`}
+                  title={`${r.local} and ${r.foreign}`}
+                  subtitle={`yours and ${r.owner_name}’s · ${r.fields.filter((f) => f.state === "conflict").length} difference${r.fields.filter((f) => f.state === "conflict").length === 1 ? "" : "s"}`}
+                  onClick={() => onView({ mode: "merge", local: r.local, owner: r.owner })}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
         {list.entries.length === 0 && !filter && (
           <p className="text-[13px] text-muted">The registry is empty. Add the people and things you write about most.</p>
         )}
@@ -105,6 +138,7 @@ export function PeoplePanel({ view, onView, onSaved }: PeoplePanelProps) {
                 `${e.notes} note${e.notes === 1 ? "" : "s"}`,
                 e.aliases.length ? e.aliases.join(", ") : "",
                 e.owner ? `shared by ${others.find((a) => a.id === e.owner)?.name ?? e.owner}` : "",
+                e.merged_from.length ? `merged with yours (${e.merged_from.join(", ")})` : "",
                 !e.owner && e.shared_with.length ? "shared" : "",
               ]
                 .filter(Boolean)

@@ -25,6 +25,26 @@ acc.ITERATIONS = 1000                     # the real cost (600 000) is for the s
 OWNER_PW, ALICE_PW = "owner-password-1", "alice-password-1"
 
 
+class MergePlanTests(unittest.TestCase):
+    import schema
+
+    def test_aliases_add_up_and_the_shared_name_is_kept(self):
+        local = {"name": "Tram", "category": "object", "aliases": ["T1"], "description": "", "date": ""}
+        foreign = {"name": "Tramway", "category": "object", "aliases": ["le tram", "tram"], "description": "ligne", "date": ""}
+        plan = self.schema.merge_plan(local, foreign)
+        self.assertTrue(plan["simple"])
+        self.assertEqual(plan["entry"], {"name": "Tramway", "category": "object", "description": "ligne", "date": "", "aliases": ["le tram", "tram", "T1"]})
+        self.assertEqual({f["field"]: f["state"] for f in plan["fields"]}, {"category": "same", "description": "foreign_only", "date": "same"})
+
+    def test_a_conflict_is_not_simple_and_the_shared_value_is_proposed(self):
+        local = {"name": "A", "category": "person", "aliases": [], "description": "mon frère", "date": "1990-01-01"}
+        foreign = {"name": "B", "category": "person", "aliases": ["A"], "description": "son frère", "date": ""}
+        plan = self.schema.merge_plan(local, foreign)
+        self.assertFalse(plan["simple"])
+        self.assertEqual({f["field"]: f["state"] for f in plan["fields"]}, {"category": "same", "description": "conflict", "date": "local_only"})
+        self.assertEqual((plan["entry"]["description"], plan["entry"]["date"]), ("son frère", "1990-01-01"))
+
+
 class AccountsUnitTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -310,6 +330,114 @@ class AccountServerTests(unittest.TestCase):
         self.assertIn("Tramway", alice.store.engine_registry)
         self.assertNotIn("Tramway", alice.store.registry)                           # but it is not in her own file
         self.assertFalse((self.vault / "users" / "alice" / "registry.json").exists())
+
+    # --- shared entries: derived from shared notes, edited by both, merged with the recipient's own
+    def tram(self, **extra):
+        return {"name": "Tramway", "category": "object", "aliases": ["le tram"], "description": "la ligne sous la fenêtre", "date": "",
+                "shared_with": [], **extra}
+
+    def owner_note_about_tram(self, share=("alice",)):
+        s, body = self.call("/api/save", {"text": "Ce matin le tram avait dix minutes de retard.", "card": self.card()}, token=self.owner)
+        self.assertEqual(s, 200, body)
+        if share:
+            self.share_note(body["id"], list(share))
+        return body["id"]
+
+    def entries(self, token):
+        return {e["name"]: e for e in self.call("/api/registry", token=token)[1]["entries"]}
+
+    def test_an_entry_follows_the_notes_shared_with_the_recipient(self):
+        self.assertEqual(self.call("/api/registry/save", {"entry": self.tram()}, token=self.owner)[0], 200)
+        nid = self.owner_note_about_tram(share=())
+        self.assertNotIn("Tramway", self.entries(self.alice))                     # nothing shared yet
+        self.share_note(nid, ["alice"])
+        shared = self.entries(self.alice)["Tramway"]
+        self.assertEqual((shared["owner"], shared["via"], shared["description"]), ("owner", "note", "la ligne sous la fenêtre"))
+        node = next(n for n in self.graph(self.alice)["nodes"])
+        self.assertIn("Tramway", node["entities"])
+        self.share_note(nid, [])                                                  # no shared note mentions it any more
+        self.assertNotIn("Tramway", self.entries(self.alice))
+
+    def test_an_entry_shared_on_purpose_stays_without_a_note(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        self.assertEqual(self.entries(self.alice)["Tramway"]["via"], "entry")
+
+    def test_both_accounts_edit_a_shared_entry(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        edit = {**self.tram(), "description": "passe devant l'école", "aliases": ["le tram", "T1"], "shared_with": []}
+        s, body = self.call("/api/registry/preview", {"entry": edit, "previous": "Tramway", "owner": "owner"}, token=self.alice)
+        self.assertEqual(s, 200, body)
+        s, body = self.call("/api/registry/save", {"entry": edit, "previous": "Tramway", "owner": "owner"}, token=self.alice)
+        self.assertEqual(s, 200, body)
+        mine = self.entries(self.owner)["Tramway"]
+        self.assertEqual((mine["description"], mine["aliases"], mine["shared_with"]), ("passe devant l'école", ["le tram", "T1"], ["alice"]))
+        self.assertFalse((self.vault / "users" / "alice" / "registry.json").exists())    # one entry, in the owner's registry
+        self.assertEqual(self.entries(self.alice)["Tramway"]["description"], "passe devant l'école")
+        # she cannot delete it, nor stop the owner sharing it, nor edit one that is not shared with her
+        self.assertEqual(self.call("/api/registry/delete", {"name": "Tramway"}, token=self.alice)[0], 403)
+        self.assertEqual(self.call("/api/registry/save", {"entry": edit, "previous": "Nothing", "owner": "owner"}, token=self.alice)[0], 409)
+        self.assertEqual(self.entries(self.owner)["Tramway"]["shared_with"], ["alice"])
+        # the owner edits it back and she sees it
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"]), "previous": "Tramway"}, token=self.owner)
+        self.assertEqual(self.entries(self.alice)["Tramway"]["description"], "la ligne sous la fenêtre")
+
+    def test_the_preview_of_a_shared_entry_only_counts_the_notes_she_can_see(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        self.call("/api/save", {"text": "Le métro était plein.", "card": self.card()}, token=self.owner)       # hers cannot see it
+        s, mine = self.call("/api/save", {"text": "Le métro était plein ce soir.", "card": self.card()}, token=self.alice)
+        edit = {**self.tram(), "aliases": ["le tram", "métro"], "shared_with": []}
+        _, prev = self.call("/api/registry/preview", {"entry": edit, "previous": "Tramway", "owner": "owner"}, token=self.alice)
+        self.assertEqual([n["id"] for n in prev["gained"]], [mine["id"]])
+
+    def test_simple_differences_merge_without_asking(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        own = {"name": "Tram", "category": "object", "aliases": ["le tram", "T1"], "description": "", "date": ""}
+        self.call("/api/registry/save", {"entry": own}, token=self.alice)
+        reg = self.call("/api/registry", token=self.alice)[1]
+        self.assertEqual(reg["reviews"], [])
+        e = {x["name"]: x for x in reg["entries"]}
+        self.assertNotIn("Tram", e)                                                # one entry, not two
+        self.assertEqual(e["Tramway"]["merged_from"], ["Tram"])
+        self.assertFalse(e["Tramway"]["review"])
+        for a in ("le tram", "T1", "Tram"):
+            self.assertIn(a, e["Tramway"]["aliases"])
+        self.assertIn("Tram", json.loads((self.vault / "users" / "alice" / "registry.json").read_text(encoding="utf-8")))   # hers is kept
+        # the sharing stops: her own entry is back, untouched
+        self.call("/api/registry/save", {"entry": self.tram(), "previous": "Tramway"}, token=self.owner)
+        e = self.entries(self.alice)
+        self.assertEqual((sorted(e), e["Tram"]["aliases"]), (["Tram"], ["le tram", "T1"]))
+
+    def test_real_differences_ask_for_a_decision_and_lose_nothing(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        own = {"name": "Tram", "category": "place", "aliases": ["le tram"], "description": "arrêt devant la boulangerie", "date": ""}
+        self.call("/api/registry/save", {"entry": own}, token=self.alice)
+        reg = self.call("/api/registry", token=self.alice)[1]
+        self.assertEqual(len(reg["reviews"]), 1)
+        r = reg["reviews"][0]
+        self.assertEqual((r["local"], r["foreign"], r["owner_name"]), ("Tram", "Tramway", "Owner"))
+        states = {f["field"]: f["state"] for f in r["fields"]}
+        self.assertEqual(states, {"category": "conflict", "description": "conflict", "date": "same"})
+        self.assertTrue(next(e for e in reg["entries"] if e["name"] == "Tramway")["review"])
+        chosen = {**r["proposal"], "description": "la ligne sous la fenêtre, arrêt devant la boulangerie", "shared_with": []}
+        s, body = self.call("/api/registry/merge", {"local": "Tram", "owner": "owner", "foreign": "Tramway", "action": "same", "entry": chosen}, token=self.alice)
+        self.assertEqual(s, 200, body)
+        self.assertEqual(body["reviews"], [])
+        mine = self.entries(self.owner)["Tramway"]
+        self.assertEqual(mine["description"], chosen["description"])             # the owner's entry holds the result
+        self.assertEqual(mine["shared_with"], ["alice"])
+        self.assertEqual(self.entries(self.alice)["Tramway"]["merged_from"], ["Tram"])
+        self.assertEqual(self.call("/api/registry/merge", {"local": "Tram", "owner": "owner", "foreign": "Tramway", "action": "same", "entry": chosen}, token=self.alice)[0], 200)
+
+    def test_two_entries_that_are_not_the_same_stay_apart(self):
+        self.call("/api/registry/save", {"entry": self.tram(shared_with=["alice"])}, token=self.owner)
+        own = {"name": "Tram", "category": "place", "aliases": ["le tram"], "description": "arrêt devant la boulangerie", "date": ""}
+        self.call("/api/registry/save", {"entry": own}, token=self.alice)
+        s, body = self.call("/api/registry/merge", {"local": "Tram", "owner": "owner", "foreign": "Tramway", "action": "separate"}, token=self.alice)
+        self.assertEqual(s, 200, body)
+        self.assertEqual(body["reviews"], [])
+        self.assertEqual(sorted(e["name"] for e in body["entries"]), ["Tram", "Tramway"])
+        self.assertEqual(self.call("/api/registry/merge", {"local": "Tram", "owner": "owner", "foreign": "Tramway", "action": "separate"}, token=self.alice)[0], 409)   # nothing to settle any more
+        self.assertEqual(self.call("/api/registry/merge", {"local": "Nothing", "owner": "owner", "foreign": "Tramway", "action": "same"}, token=self.alice)[0], 409)
 
 
 if __name__ == "__main__":

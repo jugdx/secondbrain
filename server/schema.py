@@ -79,6 +79,40 @@ def registry_hits(text, registry):
     return out
 
 
+def entry_keys(name, info):
+    """Every way an entry of the registry is written (its name and its aliases), folded: two entries that share one are the same person or thing."""
+    return {fold(name)} | {fold(a) for a in info.get("aliases", []) if fold(a)}
+
+
+def merge_plan(local, foreign):
+    """How two entries of the same person or thing become one. ``foreign`` is the one that stays (its name is kept; ours becomes an alias).
+
+    Returns ``{entry, fields, aliases, simple}``: ``entry`` is the proposal, ``fields`` lists category, description and date with both values
+    and a state (same, local_only, foreign_only, conflict), ``simple`` is true when nothing conflicts: aliases are always added together."""
+    fields, result = [], {"name": foreign["name"]}
+    for f in ("category", "description", "date"):
+        l, g = (local.get(f) or "").strip(), (foreign.get(f) or "").strip()
+        if fold(l) == fold(g):
+            state, value = "same", g or l
+        elif not l:
+            state, value = "foreign_only", g
+        elif not g:
+            state, value = "local_only", l
+        else:
+            state, value = "conflict", g
+        fields.append({"field": f, "local": l, "foreign": g, "state": state})
+        result[f] = value
+    aliases, seen = [], {fold(foreign["name"])}
+    for a in [*foreign.get("aliases", []), local["name"], *local.get("aliases", [])]:
+        if fold(a) and fold(a) not in seen:
+            seen.add(fold(a))
+            aliases.append(a)
+    result["aliases"] = aliases[:REGISTRY_ALIASES]
+    return {"entry": result, "fields": fields,
+            "aliases": {"local": [local["name"], *local.get("aliases", [])], "foreign": [foreign["name"], *foreign.get("aliases", [])]},
+            "simple": all(f["state"] != "conflict" for f in fields)}
+
+
 # ---------------------------------------------------------------- JSON schema and prompt
 def build_schema(themes):
     return {

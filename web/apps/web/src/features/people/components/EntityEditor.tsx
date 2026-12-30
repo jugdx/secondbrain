@@ -55,8 +55,8 @@ export function EntityEditor({
   const { reload } = useBrain();
   const { others } = useSession();
   const { toast } = useToast();
-  /** An entry another account shared with us: it can be read, not changed. */
-  const readOnly = Boolean(entry?.owner);
+  /** An entry of another account that is shared with us: we edit it too, but it stays theirs (they decide who sees it, and delete it). */
+  const theirs = entry?.owner ?? null;
   const ownerName = (id: string) => others.find((a) => a.id === id)?.name ?? id;
   const [name, setName] = useState(entry?.name ?? initial.name);
   const [category, setCategory] = useState(entry?.category ?? initial.category);
@@ -114,7 +114,7 @@ export function EntityEditor({
     const draft: RegistryDraft = { name: name.trim(), category, aliases: typed, description: description.trim(), date: date.trim(), shared_with: shared };
     if (!draft.name) return setError("Give it a name.");
     if (draft.date && !isValidPartialDate(draft.date)) return setError("The date must look like 2024, 2024-05 or 2024-05-17.");
-    const req: RegistrySaveRequest = { entry: draft, ...(entry ? { previous: entry.name } : {}) };
+    const req: RegistrySaveRequest = { entry: draft, ...(entry ? { previous: entry.name } : {}), ...(theirs ? { owner: theirs } : {}) };
     setBusy(true);
     try {
       const preview = await api.registry.preview(req);
@@ -216,7 +216,16 @@ export function EntityEditor({
       )}
       {entry?.owner && (
         <p className="-mt-2 text-[13px] text-ok" data-testid="shared-by">
-          Shared with you by {ownerName(entry.owner)}. You can read it, only they can change it.
+          {entry.via === "note"
+            ? `A note ${ownerName(entry.owner)} shared with you mentions it, so you see it too.`
+            : `Shared with you by ${ownerName(entry.owner)}.`}{" "}
+          You can both edit it. {ownerName(entry.owner)} decides who else sees it.
+        </p>
+      )}
+      {entry && entry.merged_from.length > 0 && (
+        <p className="-mt-2 text-[13px] text-muted" data-testid="merged-from">
+          Merged with your own {entry.merged_from.map((n) => `“${n}”`).join(", ")}. {entry.merged_from.length > 1 ? "Yours stay" : "Yours stays"}{" "}
+          in your registry and come{entry.merged_from.length > 1 ? "" : "s"} back if the sharing stops.
         </p>
       )}
       {entry && !entry.owner && entry.shared_with.length > 0 && (
@@ -224,14 +233,14 @@ export function EntityEditor({
       )}
 
       <Field label="Name" htmlFor="e-name" hint={renamed ? "The new name is written in every note. The old one stays as an alias." : undefined}>
-        <Input id="e-name" maxLength={60} disabled={readOnly} value={name} onChange={(e) => setName(e.target.value)} />
+        <Input id="e-name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
 
       <Field label="Category" htmlFor="e-category">
         <Select
           id="e-category"
           value={category}
-          disabled={readOnly}
+         
           options={categories.map((c) => ({ value: c, label: CATEGORY[c] ?? c }))}
           onChange={(e) => setCategory(e.target.value)}
         />
@@ -244,15 +253,15 @@ export function EntityEditor({
       >
         <div className="flex flex-wrap items-center gap-1.5">
           {aliases.map((a) => (
-            <Chip key={a} onToggle={() => !readOnly && setAliases(aliases.filter((x) => x !== a))} aria-label={`Remove ${a}`}>
-              {a}{readOnly ? "" : " ×"}
+            <Chip key={a} onToggle={() => setAliases(aliases.filter((x) => x !== a))} aria-label={`Remove ${a}`}>
+              {a} ×
             </Chip>
           ))}
           <Input
             id="e-alias"
             className={`${small} min-w-[9rem] flex-1 rounded-full px-3`}
             maxLength={60}
-            disabled={readOnly || aliases.length >= MAX_ALIASES}
+            disabled={aliases.length >= MAX_ALIASES}
             placeholder="Add one, then Enter"
             value={alias}
             onChange={(e) => setAlias(e.target.value)}
@@ -265,7 +274,7 @@ export function EntityEditor({
         <Input
           id="e-description"
           maxLength={200}
-          disabled={readOnly}
+         
           placeholder={category === "person" ? "e.g. my son, 5 years old" : "e.g. the family car"}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -276,14 +285,14 @@ export function EntityEditor({
         <Input
           id="e-date"
           maxLength={10}
-          disabled={readOnly}
+         
           placeholder="YYYY, YYYY-MM or YYYY-MM-DD"
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />
       </Field>
 
-      {!readOnly && <SharePicker value={shared} onChange={setShared} what="this entry" />}
+      {!theirs && <SharePicker value={shared} onChange={setShared} what="this entry" />}
 
       {error && (
         <p role="alert" className="text-danger">
@@ -291,19 +300,17 @@ export function EntityEditor({
         </p>
       )}
 
-      {!readOnly && (
-        <div className="flex gap-2">
-          <Button disabled={busy} onClick={() => void save()}>
-            {busy && <Spinner />}
-            {entry ? "Save" : "Add to the registry"}
-          </Button>
-          <Button variant="quiet" disabled={busy} onClick={onBack}>
-            Cancel
-          </Button>
-        </div>
-      )}
+      <div className="flex gap-2">
+        <Button disabled={busy} onClick={() => void save()}>
+          {busy && <Spinner />}
+          {entry ? "Save" : "Add to the registry"}
+        </Button>
+        <Button variant="quiet" disabled={busy} onClick={onBack}>
+          Cancel
+        </Button>
+      </div>
 
-      {entry && !readOnly && (
+      {entry && !theirs && (
         <div className="border-t border-line pt-3">
           {confirmingDelete ? (
             <div role="alertdialog" aria-label={`Remove ${entry.name}?`}>

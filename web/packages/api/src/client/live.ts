@@ -91,5 +91,6 @@ export const liveApi: BrainApi = {
     preview: (req) => guarded(() => request("/api/registry/preview", req)),
     save: (req) => guarded(() => request("/api/registry/save", req)),
     remove: (name) => guarded(() => request("/api/registry/delete", { name })),
+    merge: (req) => guarded(() => request("/api/registry/merge", req)),
   },
 };

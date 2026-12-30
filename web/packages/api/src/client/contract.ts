@@ -10,7 +10,7 @@ import type {
 } from "../types/compose";
 import type { RawGraph } from "../types/graph";
 import type { RawNote } from "../types/note";
-import type { RegistryList, RegistryPreview, RegistrySaveRequest } from "../types/registry";
+import type { RegistryList, RegistryMergeRequest, RegistryPreview, RegistrySaveRequest } from "../types/registry";
 import type { SearchResponse } from "../types/search";
 import type { SessionInfo } from "../types/session";
 
@@ -53,7 +53,9 @@ export interface BrainApi {
     preview(req: RegistrySaveRequest): Promise<RegistryPreview>;
     /** Adds or edits an entry (a new name is written in the notes that have the old one). Returns the fresh list. */
     save(req: RegistrySaveRequest): Promise<RegistryList>;
-    /** Removes an entry. The notes keep the name as a plain entity. Returns the fresh list. */
+    /** Removes an entry (only its owner can). The notes keep the name as a plain entity. Returns the fresh list. */
     remove(name: string): Promise<RegistryList>;
+    /** Settles one of your entries and a shared one that match: one entry, or two different ones. Returns the fresh list. */
+    merge(req: RegistryMergeRequest): Promise<RegistryList>;
   };
 }

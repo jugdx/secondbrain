@@ -371,9 +371,44 @@ try:
         alice.get_by_role("button", name="People and things").click()
         a_panel.get_by_role("button", name=re.compile("^Tram.*shared by Owner")).click()
         expect(a_panel.get_by_test_id("shared-by")).to_contain_text("Shared with you by Owner")
-        check("the shared entry is read-only", a_panel.get_by_role("button", name="Save", exact=True).count() == 0
-              and a_panel.get_by_role("button", name="Remove from the registry").count() == 0)
+        check("a shared entry is editable by the other account, who cannot delete it or change who sees it",
+              a_panel.get_by_role("button", name="Save", exact=True).count() == 1
+              and a_panel.get_by_role("button", name="Remove from the registry").count() == 0
+              and a_panel.get_by_role("group", name="Share with").count() == 0)
+        a_panel.get_by_label("Other ways to write it").fill("T1")
+        a_panel.get_by_label("Other ways to write it").press("Enter")
+        a_panel.get_by_role("button", name="Save", exact=True).click()
+        alice.wait_for_timeout(800)
+        if a_panel.get_by_role("button", name="Save and link").count():
+            a_panel.get_by_role("button", name="Save and link").click()
+        expect(alice.get_by_text("Saved.")).to_be_visible(timeout=8000)
+        owner.get_by_role("button", name="Close").click()
+        owner.get_by_role("button", name="People and things").click()
+        expect(o_panel.get_by_role("button", name=re.compile("^Tram.*T1"))).to_be_visible(timeout=8000)
+        check("... and the owner sees the change", True)
         alice.screenshot(path=str(SHOTS / "13_shared_entry.png"))
+
+        # her own entry for the same thing: different category, so the two have to be settled
+        alice.goto(base2 + "/")
+        alice.get_by_role("button", name="People and things").click()
+        a_panel.get_by_role("button", name="Add", exact=True).click()
+        a_panel.get_by_label("Name", exact=True).fill("Tramway")
+        a_panel.get_by_label("Category").select_option("place")
+        a_panel.get_by_label("Other ways to write it").fill("le tram")
+        a_panel.get_by_label("Other ways to write it").press("Enter")
+        a_panel.get_by_role("button", name="Add to the registry").click()
+        alice.wait_for_timeout(800)
+        if a_panel.get_by_role("button", name="Save and link").count():
+            a_panel.get_by_role("button", name="Save and link").click()
+        expect(a_panel.locator("section[aria-label='To check']")).to_be_visible(timeout=8000)
+        a_panel.locator("section[aria-label='To check']").get_by_role("button").first.click()
+        expect(a_panel.get_by_role("heading", name="Same person or thing?")).to_be_visible()
+        check("two entries with a real difference ask which one to keep", a_panel.get_by_test_id("merge-category").count() == 1)
+        alice.screenshot(path=str(SHOTS / "14_merge.png"))
+        a_panel.get_by_test_id("merge-category").get_by_text("Yours").click()
+        a_panel.get_by_role("button", name="Merge into one").click()
+        expect(a_panel.get_by_role("button", name=re.compile("^Tram.*merged with yours"))).to_be_visible(timeout=8000)
+        check("... and merge into one entry", a_panel.locator("section[aria-label='To check']").count() == 0)
 
         alice.get_by_role("button", name="Sign out").click()
         expect(alice.get_by_role("heading", name="Sign in")).to_be_visible()

@@ -115,9 +115,24 @@ class App:
                 data = json.loads((vault / "registry.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            for name, info in (data.items() if isinstance(data, dict) else []):
-                if isinstance(info, dict) and me in gs.clean_shared(info.get("shared_with")) and name not in reg:
-                    reg[name] = {**info, "owner": uid}
+            data = {n: i for n, i in (data.items() if isinstance(data, dict) else []) if isinstance(i, dict)}
+            mine = [n for n in notes if n[0] == uid]
+            via = {}                                       # entries mentioned by a note shared with us are visible too
+            for _, _, _, card, text in mine:
+                for hit in schema.registry_hits(text, data):
+                    via.setdefault(hit["name"], "note")
+                for e in card.get("entities") or []:
+                    if isinstance(e, dict) and isinstance(e.get("name"), str):
+                        key = schema.fold(e["name"])
+                        for name, info in data.items():
+                            if key in schema.entry_keys(name, info):
+                                via.setdefault(name, "note")
+            for name, info in data.items():
+                if me in gs.clean_shared(info.get("shared_with")):
+                    via[name] = "entry"                    # shared on purpose: it stays even without a note
+            for name, how in via.items():
+                if name not in reg:
+                    reg[name] = {**data[name], "owner": uid, "via": how}
         return notes, reg
 
     def _changed(self):
@@ -345,7 +360,10 @@ class App:
     # ------------------------------------------------------------ registry: the people and things, edited in the web app
     def registry(self):
         entries, unregistered = self.store.registry_entries()
-        return {"entries": entries, "unregistered": unregistered, "categories": schema.CATEGORIES}
+        reviews = [{"local": m["local"], "owner": m["owner"], "owner_name": self._owner_name(m["owner"]), "foreign": m["foreign"],
+                    "fields": m["plan"]["fields"], "aliases": m["plan"]["aliases"], "proposal": m["plan"]["entry"]}
+                   for m in self.store.pending_merges()]
+        return {"entries": entries, "unregistered": unregistered, "categories": schema.CATEGORIES, "reviews": reviews}
 
     def _entry(self, body):
         try:
@@ -358,19 +376,65 @@ class App:
         entry["shared_with"] = self._shared(entry["shared_with"])
         return entry, previous or None
 
+    def _theirs(self, body, previous):
+        """The account that owns the shared entry being edited (None for an entry of ours). Anyone who sees a shared entry can edit it."""
+        owner = body.get("owner")
+        if owner is None:
+            return None
+        info = self.store.foreign_registry.get(previous) if isinstance(previous, str) else None
+        if not info or info.get("owner") != owner:
+            raise ApiError(409, "This entry is not shared with you any more.")
+        return owner
+
     def registry_preview(self, body):
         entry, previous = self._entry(body)
+        owner = self._theirs(body, previous)
         try:
+            if owner:
+                return self.store.registry_preview_shared(entry, previous)
             return self.store.registry_preview(entry, previous)
         except gs.StoreError as e:
             raise ApiError(409, str(e))
 
     def registry_save(self, body):
         entry, previous = self._entry(body)
+        owner = self._theirs(body, previous)
         try:
-            self.store.registry_save(entry, previous)
+            if owner:                                       # the entry lives in the owner's registry: one entry, edited by both
+                theirs = self.root.view(owner)
+                current = theirs.store.registry.get(previous)
+                if current is None:
+                    raise ApiError(409, "This entry is not shared with you any more.")
+                entry["shared_with"] = gs.clean_shared(current.get("shared_with"))        # only the owner decides who sees it
+                theirs.store.registry_save(entry, previous)
+                self.store.reload()
+            else:
+                self.store.registry_save(entry, previous)
         except gs.StoreError as e:
             raise ApiError(409, str(e))
+        self._changed()
+        return self.registry()
+
+    def registry_merge(self, body):
+        """Settle an entry of ours and a shared one that match: ``same`` with the chosen entry, or ``separate``."""
+        local, owner, foreign = body.get("local"), body.get("owner"), body.get("foreign")
+        if not all(isinstance(x, str) and x for x in (local, owner, foreign)) or body.get("action") not in ("same", "separate"):
+            raise ApiError(400, "Missing or invalid merge request.")
+        if not any(m["local"] == local and m["owner"] == owner and m["foreign"] == foreign for m in self.store._effective()[1]):
+            raise ApiError(409, "These two entries do not match any more.")
+        if body["action"] == "same":
+            body = {"entry": body.get("entry"), "previous": foreign, "owner": owner}
+            self.registry_save(body)                        # what was chosen is written in the shared entry
+            current = next((m["foreign"] for m in self.store._effective()[1] if m["local"] == local and m["owner"] == owner), foreign)
+            try:
+                self.store.registry_settle(local, owner, current, True)
+            except gs.StoreError as e:
+                raise ApiError(409, str(e))
+        else:
+            try:
+                self.store.registry_settle(local, owner, foreign, False)
+            except gs.StoreError as e:
+                raise ApiError(409, str(e))
         self._changed()
         return self.registry()
 
@@ -380,7 +444,7 @@ class App:
             raise ApiError(400, "Missing name.")
         theirs = self.store.foreign_registry.get(name)
         if theirs and name not in self.store.registry:
-            raise ApiError(403, f"This entry is shared with you by {self._owner_name(theirs.get('owner'))}: only they can change it.")
+            raise ApiError(403, f"This entry belongs to {self._owner_name(theirs.get('owner'))}: only they can delete it.")
         try:
             self.store.registry_delete(name)
         except gs.StoreError as e:
@@ -505,7 +569,8 @@ def make_handler(app, fail_delay=1.0, web_dir=None):
                           "/api/update": lambda: me.update(body), "/api/delete": lambda: me.delete(body),
                           "/api/registry/preview": lambda: me.registry_preview(body),
                           "/api/registry/save": lambda: me.registry_save(body),
-                          "/api/registry/delete": lambda: me.registry_delete(body)}
+                          "/api/registry/delete": lambda: me.registry_delete(body),
+                          "/api/registry/merge": lambda: me.registry_merge(body)}
                 fn = routes.get(self.path)
                 if not fn:
                     return self._json(404, {"error": "Not found."})

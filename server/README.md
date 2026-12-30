@@ -87,8 +87,9 @@ All routes except `/healthz` need `Authorization: Bearer <token>`.
 | `POST /api/delete` | deletes a note (`id`): the file moves to `<vault>/trash/`, nothing is erased; put it back in `notes/` to restore it |
 | `GET /api/registry` | the registry with the number of notes of each entry, and the names found in notes but not registered |
 | `POST /api/registry/preview` | `entry`, `previous`: the notes the change would link or unlink, without writing anything |
-| `POST /api/registry/save` | `entry`, `previous` (the old name, for a rename): adds or edits an entry and returns the new list |
-| `POST /api/registry/delete` | `name`: removes an entry; the notes keep the name as a plain entity |
+| `POST /api/registry/save` | `entry`, `previous` (the old name, for a rename), `owner` (for an entry another account shares with you: it is saved in their registry): adds or edits an entry and returns the new list |
+| `POST /api/registry/merge` | `local`, `owner`, `foreign`, `action` (`same` with the chosen `entry`, or `separate`): settles one of your entries and a shared one that match. `GET /api/registry` lists the pending ones under `reviews` |
+| `POST /api/registry/delete` | `name`: removes an entry (only its owner can delete a shared one); the notes keep the name as a plain entity |
 | `GET /api/auth-mode` | `{accounts}`: does this server have accounts? (no token needed) |
 | `POST /api/login` | `username`, `password` → a session token (30 days) |
 | `GET /api/session` | the signed-in account and the other accounts you can share with |
