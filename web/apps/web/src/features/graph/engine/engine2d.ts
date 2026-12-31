@@ -109,11 +109,18 @@ export function createEngine2d({ el, getView, getInsets, onSelect }: EngineDeps)
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.lineJoin = "round";
+    // Boxes of the titles already drawn: a title that would touch one of them is not drawn (the most linked notes go first).
+    const taken: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const free = (x0: number, y0: number, x1: number, y1: number) =>
+      !taken.some((b) => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0);
     const draw = (n: GNode, strong: boolean) => {
       if (n.x === undefined || n.y === undefined || !Number.isFinite(n.x) || !Number.isFinite(n.y)) return;
       const dim = view.focus !== null && !view.focus.has(n.id);
       const t = n.title.length > (strong ? 90 : 46) ? `${n.title.slice(0, strong ? 89 : 45)}…` : n.title;
       const y = n.y + nodeRadius(n.degree) + 4 / k;
+      const half = ctx.measureText(t).width / 2 + 3 / k;
+      if (!strong && !free(n.x - half, y, n.x + half, y + fontSize)) return;
+      if (!strong) taken.push({ x0: n.x - half, y0: y, x1: n.x + half, y1: y + fontSize });
       ctx.globalAlpha = dim && !strong ? 0.2 : 1;
       if (strong) {
         const w = ctx.measureText(t).width;
@@ -130,16 +137,24 @@ export function createEngine2d({ el, getView, getInsets, onSelect }: EngineDeps)
       ctx.fillText(t, n.x, y);
     };
     const priority = new Set([view.selectedId, hover]);
-    for (const n of fg.graphData().nodes) {
-      if (priority.has(n.id)) continue;
-      const dim = view.focus !== null && !view.focus.has(n.id);
-      if (
-        (view.selectedId === null && view.labelIds.has(n.id)) ||
-        (k > 2.6 && !dim && n.degree >= 4) ||
-        (k > 4.5 && !dim)
-      )
-        draw(n, false);
+    // the selection and the hovered note always show their title, so their boxes are reserved first
+    for (const id of priority) {
+      const n = id ? fg.graphData().nodes.find((x) => x.id === id) : null;
+      if (!n || n.x === undefined || n.y === undefined) continue;
+      const t = n.title.length > 90 ? `${n.title.slice(0, 89)}…` : n.title;
+      const y = n.y + nodeRadius(n.degree) + 4 / k;
+      const half = ctx.measureText(t).width / 2 + 3 / k;
+      taken.push({ x0: n.x - half, y0: y, x1: n.x + half, y1: y + fontSize });
     }
+    const shown = fg
+      .graphData()
+      .nodes.filter((n) => {
+        if (priority.has(n.id)) return false;
+        const dim = view.focus !== null && !view.focus.has(n.id);
+        return (view.selectedId === null && view.labelIds.has(n.id)) || (k > 2.6 && !dim && n.degree >= 4) || (k > 4.5 && !dim);
+      })
+      .sort((a, b) => b.degree - a.degree);
+    for (const n of shown) draw(n, false);
     for (const id of priority) {
       const n = id ? fg.graphData().nodes.find((x) => x.id === id) : null;
       if (n) draw(n, true);
